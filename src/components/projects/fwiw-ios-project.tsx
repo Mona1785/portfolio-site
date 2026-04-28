@@ -121,17 +121,23 @@ export function FwiwIOSProject() {
 
         <Reveal delay={120} className="mt-12 md:mt-14">
           <section className="space-y-10 md:space-y-12">
-            <div className="grid grid-cols-2 items-start justify-items-start gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 items-start justify-items-start gap-4 lg:hidden">
+              {[...TOP_ROW, ...BOTTOM_ROW].map((screen) => (
+                <ScreenCard key={screen.src} {...screen} />
+              ))}
+            </div>
+
+            <div className="hidden lg:grid lg:grid-cols-5 lg:items-start lg:justify-items-start lg:gap-4">
               {TOP_ROW.map((screen) => (
                 <ScreenCard key={screen.src} {...screen} />
               ))}
             </div>
 
-            <div className="grid grid-cols-2 items-start justify-items-start gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="hidden lg:grid lg:grid-cols-5 lg:items-start lg:justify-items-start lg:gap-4">
               {BOTTOM_ROW.map((screen) => (
                 <ScreenCard key={screen.src} {...screen} />
               ))}
-              <div className="hidden lg:block" aria-hidden />
+              <div aria-hidden />
             </div>
           </section>
         </Reveal>
