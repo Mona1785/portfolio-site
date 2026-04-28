@@ -42,12 +42,12 @@ export function SiteHeader() {
               LinkedIn
             </a>
           </nav>
-          <Link
-            href="/#contact"
+          <a
+            href="mailto:info@hello-mona.com"
             className="hidden h-10 justify-self-end items-center rounded-full bg-[#151515] px-4 text-sm font-medium text-white transition hover:bg-black hover:text-[#888FFF] active:text-white active:font-bold md:inline-flex"
           >
             Contact me
-          </Link>
+          </a>
           <div className="justify-self-end md:hidden">
             <MobileNav />
           </div>
