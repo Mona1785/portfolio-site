@@ -23,7 +23,7 @@ export function ChaashniBrandProject() {
 
       <Reveal immediate>
         <Image
-          src="/other-projects/Chaashni/1-chaasni-cover.avif"
+          src="/other-projects/chaashni/1-chaasni-cover.avif"
           alt="Chaashni cover composition"
           width={5760}
           height={3916}
@@ -36,7 +36,7 @@ export function ChaashniBrandProject() {
       <main className="mx-auto w-full max-w-3xl px-10 py-10 sm:px-20 md:px-28 md:py-12">
         <Reveal delay={80}>
           <Image
-            src="/other-projects/Chaashni/2.avif"
+            src="/other-projects/chaashni/2.avif"
             alt="Chaashni logo and visual identity details"
             width={2251}
             height={2004}
@@ -49,7 +49,7 @@ export function ChaashniBrandProject() {
       <div className="space-y-0">
         <Reveal delay={120}>
           <Image
-            src="/other-projects/Chaashni/3.avif"
+            src="/other-projects/chaashni/3.avif"
             alt="Chaashni packaging mockup front"
             width={5760}
             height={3444}
@@ -59,7 +59,7 @@ export function ChaashniBrandProject() {
         </Reveal>
         <Reveal delay={160}>
           <Image
-            src="/other-projects/Chaashni/4.avif"
+            src="/other-projects/chaashni/4.avif"
             alt="Chaashni packaging mockup reverse and variants"
             width={5760}
             height={8016}
@@ -69,7 +69,7 @@ export function ChaashniBrandProject() {
         </Reveal>
         <Reveal delay={200}>
           <Image
-            src="/other-projects/Chaashni/5.avif"
+            src="/other-projects/chaashni/5.avif"
             alt="Chaashni visual system applications"
             width={5760}
             height={7316}
@@ -82,7 +82,7 @@ export function ChaashniBrandProject() {
       <main className="mx-auto w-full max-w-6xl px-10 pt-14 pb-24 sm:px-16 sm:pt-16 sm:pb-28 md:px-24 md:pt-20 md:pb-32">
         <Reveal delay={240}>
           <Image
-            src="/other-projects/Chaashni/6.avif"
+            src="/other-projects/chaashni/6.avif"
             alt="Chaashni brand closing layout"
             width={3480}
             height={3040}
