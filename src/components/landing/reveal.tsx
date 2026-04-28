@@ -27,27 +27,38 @@ export function Reveal({
     const node = ref.current;
     if (!node) return;
 
+    let cancelled = false;
+    const safeShow = () => {
+      if (!cancelled) setVisible(true);
+    };
+
     if (typeof window !== "undefined") {
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
       if (prefersReducedMotion) {
-        queueMicrotask(() => setVisible(true));
-        return;
+        queueMicrotask(safeShow);
+        return () => {
+          cancelled = true;
+        };
       }
     }
 
     if (immediate) {
-      const frame = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(frame);
+      const frame = requestAnimationFrame(safeShow);
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(frame);
+      };
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setVisible(true);
             observer.unobserve(entry.target);
+            queueMicrotask(safeShow);
+            break;
           }
         }
       },
@@ -55,7 +66,10 @@ export function Reveal({
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, [immediate, disabled]);
 
   const style: React.CSSProperties = {

@@ -1,5 +1,8 @@
 import Image from "next/image";
 
+/** All marquee logos render at this height (px); width follows aspect ratio. */
+const TRUSTED_LOGO_HEIGHT_PX = 30;
+
 const LOGOS = [
   { src: "/logos/samphire.svg", alt: "Samphire" },
   { src: "/logos/gaia.png", alt: "Gaia" },
@@ -7,13 +10,11 @@ const LOGOS = [
   { src: "/logos/unation.svg", alt: "UNATION" },
   { src: "/logos/gitstart.png", alt: "GitStart" },
   { src: "/logos/fundfluent.svg", alt: "FundFluent" },
-  { src: "/logos/finovance.png", alt: "Finovance" },
+  { src: "/logos/finovance.svg", alt: "Finovance" },
   { src: "/logos/bee.png", alt: "Bee" },
   { src: "/logos/alivebeam.svg", alt: "AliveBeam" },
-  { src: "/logos/blue-wind.png", alt: "Blue Wind Consulting" },
   { src: "/logos/tablepointer.png", alt: "Tablepointer" },
-  { src: "/logos/smart-works.png", alt: "Smart Works" },
-  { src: "/logos/vault.png", alt: "Vault Exchange" },
+  { src: "/logos/smart-works.svg", alt: "Smart Works" },
 ];
 
 const fadeMask =
@@ -49,15 +50,22 @@ export function TrustedBy() {
           {[...LOGOS, ...LOGOS].map((logo, i) => (
             <div
               key={`${logo.src}-${i}`}
-              className="flex h-[30px] shrink-0 items-center justify-center"
+              className="flex shrink-0 items-center justify-center"
+              style={{ height: TRUSTED_LOGO_HEIGHT_PX }}
             >
               <Image
                 src={logo.src}
                 alt={logo.alt}
-                width={120}
-                height={30}
-                style={{ height: "auto", width: "auto", maxHeight: 30 }}
-                className="object-contain opacity-80"
+                width={240}
+                height={TRUSTED_LOGO_HEIGHT_PX}
+                sizes="240px"
+                style={{
+                  height: TRUSTED_LOGO_HEIGHT_PX,
+                  width: "auto",
+                  maxHeight: TRUSTED_LOGO_HEIGHT_PX,
+                  filter: "grayscale(1) brightness(0) invert(58%)",
+                }}
+                className="w-auto object-contain"
                 aria-hidden={i >= LOGOS.length ? true : undefined}
               />
             </div>

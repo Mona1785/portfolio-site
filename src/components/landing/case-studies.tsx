@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { landingPillCtaButtonClass } from "@/components/landing/pill-cta-button";
 import { Reveal } from "@/components/landing/reveal";
 
 type Study = {
@@ -133,7 +134,7 @@ function CaseStudyCard({
         <p className="mt-4 max-w-xl text-base leading-7 text-[#151515]/75">
           {study.body}
         </p>
-        <span className="mt-6 inline-flex rounded-full bg-[#151515] px-4 py-2 text-sm font-medium text-white transition hover:bg-black hover:text-[#888FFF]">
+        <span className={`mt-6 ${landingPillCtaButtonClass}`}>
           View case study
         </span>
       </div>

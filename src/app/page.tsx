@@ -1,4 +1,6 @@
 import { CaseStudies } from "@/components/landing/case-studies";
+import { OtherProjects } from "@/components/landing/other-projects";
+import { SideProjects } from "@/components/landing/side-projects";
 import { AnimatedPhrases } from "@/components/landing/animated-phrases";
 import { TrustedBy } from "@/components/landing/trusted-by";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
@@ -27,6 +29,10 @@ export default function Home() {
         </Reveal>
 
         <CaseStudies />
+
+        <OtherProjects />
+
+        <SideProjects />
       </main>
 
       <SiteFooter />
