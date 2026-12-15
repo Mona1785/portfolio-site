@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Hello Mona | Product Design Portfolio
 
-First, run the development server:
+A personal portfolio website designed and developed from the ground up to showcase my work as a Product Designer with 8+ years of experience.
+
+This project brings together my passion for product design, visual storytelling and front-end development, demonstrating my ability to take a digital experience from concept to production.
+
+**[Explore the live website →](https://www.hello-mona.com)**
+
+## About the Project
+
+I wanted to build a portfolio that goes beyond showcasing design work. Rather than relying on website builders or templates, I designed the experience in Figma and translated it into a fully responsive website using AI-assisted development with Cursor.
+
+The project gave me complete control over the visual experience, interactions, content architecture and future scalability.
+
+## Key Features
+
+- Custom UI designed from scratch in Figma.
+- Responsive layouts across desktop, tablet and mobile.
+- Reusable components for consistency and scalability.
+- Dedicated case study pages showcasing design processes and measurable product outcomes.
+- Modular content structure for adding new projects.
+- Optimised image handling using Next.js.
+- Google Analytics integration.
+- Production deployment through Vercel.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Figma | UI/UX design and prototyping |
+| Next.js 16 | Front-end framework |
+| React 19 | Component-based development |
+| TypeScript | Type-safe development |
+| Tailwind CSS 4 | Styling and responsive layouts |
+| Cursor | AI-assisted development |
+| ESLint | Code quality |
+| Git & GitHub | Version control |
+| Vercel | Hosting and deployment |
+| Google Analytics | Website analytics |
+
+## Design & Development Approach
+
+The project follows a design-first approach, with particular attention to typography, visual hierarchy, spacing, usability and component consistency.
+
+My workflow involved:
+
+1. Defining the information architecture and content strategy.
+2. Designing the visual experience in Figma.
+3. Translating designs into reusable React components.
+4. Implementing responsive layouts and interactions.
+5. Reviewing and refining the coded experience.
+6. Deploying and maintaining the live website.
+
+## Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Mona1785/portfolio-site.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd portfolio-site
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## About Me
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+I'm Momina Rehman, a Product Designer with 8+ years of experience creating digital experiences across web and mobile platforms.
 
-## Learn More
+My interests lie at the intersection of product strategy, user experience, visual design, design systems and emerging technologies. I enjoy bridging the gap between design and engineering by turning ideas into functional digital products.
 
-To learn more about Next.js, take a look at the following resources:
+## Connect With Me
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Portfolio](https://www.hello-mona.com)
+- [LinkedIn](https://www.linkedin.com/in/mominarehman/)
+- Email: info@hello-mona.com
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+Designed in Figma. Built with Cursor. Deployed on Vercel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© 2026 Momina Rehman. All rights reserved.
