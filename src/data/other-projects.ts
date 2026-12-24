@@ -73,16 +73,6 @@ export const otherProjects: OtherProject[] = [
   },
   {
     ...cover,
-    slug: "chaashni-brand",
-    brandName: "Chaashni",
-    brandLogo: "/other-projects/Chaashni_logo.svg",
-    title: "Chocolate brand identity & packaging",
-    description: "Designed a culturally rooted identity and packaging system.",
-    coverImage: "/other-projects/chaashni.avif",
-    coverImageAlt: "Chaashni chocolate brand identity and cocoa imagery",
-  },
-  {
-    ...cover,
     slug: "fundfluent-nda",
     brandName: "FundFluent",
     brandLogo: "/other-projects/FundFluent_logo.svg",
