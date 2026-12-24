@@ -239,6 +239,17 @@
       2376
     ]
   },
+  "/case-studies/sudostudy/onboarding-walkthrough-poster.jpg": {
+    "base": "/optimized/onboarding-walkthrough-poster-09dd9b85df",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1600
+    ]
+  },
   "/case-studies/sudostudy/research-synthesis.avif": {
     "base": "/optimized/research-synthesis-492e30b75f",
     "widths": [

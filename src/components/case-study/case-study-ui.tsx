@@ -88,7 +88,7 @@ export function ImpactBox({
   value,
   label,
 }: {
-  value: string;
+  value: React.ReactNode;
   label: React.ReactNode;
 }) {
   return (
@@ -232,6 +232,36 @@ export function LabeledBlock({
       <div className="mt-3 space-y-3 text-base leading-7 text-[#151515]/80">
         {children}
       </div>
+    </div>
+  );
+}
+
+/** Extra detail that stays closed until the reader asks for it. */
+export function MoreDetail({
+  summary,
+  children,
+}: {
+  summary: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="more-detail border-y border-[#151515]/15">
+      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-6 text-base font-medium text-[#151515]">
+        {summary}
+        <span aria-hidden="true" className="more-detail-icon" />
+      </summary>
+      <div className="pb-8 pt-2 text-base leading-7 text-[#151515]/80">
+        {children}
+      </div>
+    </details>
+  );
+}
+
+/** Lets a visual run wider than the text column on larger screens. */
+export function Wide({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="md:relative md:left-1/2 md:w-[min(100vw,77rem)] md:-translate-x-1/2 md:px-10">
+      {children}
     </div>
   );
 }
