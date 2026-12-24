@@ -1,6 +1,6 @@
 # Design skills
 
-Nine third-party design skills for Claude, copied unchanged from
+Eleven third-party design and writing skills for Claude, copied unchanged from
 https://github.com/wondelai/skills at commit
 `55956ed581988154a0c870f61d29b5bd9ffe81b2` (MIT, see [LICENSE](LICENSE)).
 
