@@ -12,6 +12,17 @@
       3840
     ]
   },
+  "/case-studies/UNATION/create-event-flow-poster.jpg": {
+    "base": "/optimized/create-event-flow-poster-7e08533d3a",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1278
+    ]
+  },
   "/case-studies/UNATION/lucas-greg-milano.png": {
     "base": "/optimized/lucas-greg-milano-b505d994ac",
     "widths": [
@@ -55,6 +66,17 @@
       1920,
       2560,
       3200
+    ]
+  },
+  "/case-studies/UNATION/unity-design-system-poster.jpg": {
+    "base": "/optimized/unity-design-system-poster-c3552796be",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1278
     ]
   },
   "/case-studies/cards/parentify.png": {
