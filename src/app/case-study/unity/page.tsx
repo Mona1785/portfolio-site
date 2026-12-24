@@ -194,7 +194,24 @@ export default async function UnityCaseStudy({
             </Reveal>
             <Reveal>
               <Wide>
-                <MoreDetail summary="Research synthesis">
+                <figure className="flex flex-col gap-4 text-center text-[#5f5f5f]">
+                  <figcaption className="text-xs italic leading-[150%]">
+                    Research synthesis
+                  </figcaption>
+                  <Image
+                    src="/case-studies/UNATION/research-synthesis.png"
+                    alt="Research synthesis board with notes and diagrams"
+                    width={3200}
+                    height={2024}
+                    sizes="(max-width: 1152px) 100vw, 1152px"
+                    className="h-auto w-full"
+                  />
+                </figure>
+              </Wide>
+            </Reveal>
+            <Reveal>
+              <Wide>
+                <MoreDetail summary="See the interview board">
                   <FigmaBoard
                     fileKey="Ne5r5CDFu3lUcX9nJwpciS"
                     fileName="Unation---Interview-Insights"
