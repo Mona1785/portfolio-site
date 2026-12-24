@@ -9,6 +9,7 @@ import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-ot
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { BeforeAfter } from "@/components/case-study/before-after";
 import { CountUp } from "@/components/case-study/count-up";
+import { FigmaBoard } from "@/components/case-study/figma-board";
 import { InViewVideo } from "@/components/case-study/in-view-video";
 import { LitLines } from "@/components/case-study/lit-lines";
 import {
@@ -258,16 +259,18 @@ export default async function SudoStudyCaseStudy({
               </Wide>
             </Reveal>
             <div className="mt-10">
-              <MoreDetail summary="See the research board">
-                <Image
-                  src="/case-studies/sudostudy/research-synthesis.avif"
-                  alt="Research board with interview insights, user testing, PostHog insights and a competitor analysis"
-                  width={4740}
-                  height={2440}
-                  sizes="(max-width: 896px) 100vw, 816px"
-                  className="h-auto w-full"
-                />
-              </MoreDetail>
+              <Wide>
+                <MoreDetail summary="See the research board">
+                  <FigmaBoard
+                    fileKey="k26UZP69yfoEOWNtfupB9C"
+                    fileName="SudoStudy---UX-Research"
+                    nodeId="0-1"
+                    title="SudoStudy UX research board in FigJam"
+                    snapshot="/case-studies/sudostudy/research-synthesis.avif"
+                    snapshotAlt="Research board with interview insights, user testing, PostHog insights and a competitor analysis"
+                  />
+                </MoreDetail>
+              </Wide>
             </div>
           </section>
 
