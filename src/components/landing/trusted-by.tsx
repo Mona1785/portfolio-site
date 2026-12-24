@@ -45,6 +45,7 @@ export function TrustedBy() {
               <Image
                 src={logo.src}
                 alt={logo.alt}
+                unoptimized={logo.src.endsWith(".svg")}
                 width={140}
                 height={TRUSTED_LOGO_HEIGHT_PX}
                 sizes="140px"
