@@ -25,7 +25,7 @@ const studies: Study[] = [
       <>
         I led the full product redesign, from research to UI, focusing on
         simplifying learning workflows. The result was{" "}
-        <strong className="font-bold text-[#151515]">+66.7%</strong> weekly
+        <strong className="font-bold text-[#151515]">+70.9%</strong> weekly
         active users,{" "}
         <strong className="font-bold text-[#151515]">27%</strong> higher session
         usage per user, and a{" "}

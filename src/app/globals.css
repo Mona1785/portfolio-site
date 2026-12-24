@@ -97,3 +97,90 @@ html {
     animation: none;
   }
 }
+
+/* Case study: story lines that darken as the reader reaches them. */
+.lit-line {
+  transition: color 700ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lit-line[data-lit="false"] {
+  color: rgb(21 21 21 / 0.18);
+}
+
+/* Case study: before and after comparison. */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.before-after {
+  border: 0.5px solid #c5deea;
+  box-shadow: 2px 0 17px -3px rgba(0, 0, 0, 0.14);
+}
+
+.before-after-old {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.before-after-handle {
+  left: var(--split);
+}
+
+/* Case study: closed detail rows. */
+.more-detail summary {
+  list-style: none;
+}
+
+.more-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-detail-icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.more-detail-icon::before,
+.more-detail-icon::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: currentColor;
+}
+
+.more-detail-icon::after {
+  transform: rotate(90deg);
+}
+
+.more-detail[open] .more-detail-icon::after {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .before-after[data-glide="true"] {
+    transition: --split 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .more-detail {
+    interpolate-size: allow-keywords;
+  }
+
+  .more-detail-icon::after {
+    transition: transform 300ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .more-detail::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 400ms cubic-bezier(0.25, 1, 0.5, 1),
+      content-visibility 400ms allow-discrete;
+  }
+
+  .more-detail[open]::details-content {
+    height: auto;
+  }
+}

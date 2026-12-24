@@ -1,22 +1,23 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
+import React from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
+import { BeforeAfter } from "@/components/case-study/before-after";
+import { CountUp } from "@/components/case-study/count-up";
+import { InViewVideo } from "@/components/case-study/in-view-video";
+import { LitLines } from "@/components/case-study/lit-lines";
 import {
   CaseQuote,
-  Divider,
   ImpactBox,
-  LabeledBlock,
-  NumberedBet,
-  Prose,
+  MoreDetail,
   SectionHeading,
   StepImage,
-  StepImagePair,
+  Wide,
 } from "@/components/case-study/case-study-ui";
 
 export const metadata: Metadata = {
@@ -24,6 +25,115 @@ export const metadata: Metadata = {
   description:
     "A UX case study on redesigning SudoStudy, an AI-powered ed-tech platform, to help students study smarter.",
 };
+
+const quotes = [
+  {
+    text: "…it’s hard to figure out which topics I should focus on",
+    attribution: "Pugh, 16 years old, O Levels",
+  },
+  {
+    text: "I don’t know where to start next.",
+    attribution: "Cole, 17 years old, A Levels",
+  },
+  {
+    text: "…I prefer external feedback to gauge progress",
+    attribution: "Grace, 16 years old, O Levels",
+  },
+];
+
+function Bet({
+  number,
+  title,
+  problem,
+  changes,
+  tradeOff,
+  result,
+  resultLabel,
+  children,
+}: {
+  number: number;
+  title: string;
+  problem: string;
+  changes: string[];
+  tradeOff: string;
+  result: React.ReactNode;
+  resultLabel: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section>
+      <Reveal>
+        <div
+          aria-hidden="true"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-black text-[1.25rem] font-medium"
+        >
+          {number}
+        </div>
+        <h2 className="mt-4 text-3xl font-medium leading-[115%] tracking-tight text-balance sm:text-4xl">
+          {title}
+        </h2>
+        <p className="mt-5 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+          {problem}
+        </p>
+      </Reveal>
+
+      <div className="mt-10 space-y-12 md:mt-12">
+        {React.Children.map(children, (visual) => (
+          <Reveal>
+            <Wide>{visual}</Wide>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
+        <div>
+          <h3 className="text-base font-bold">What changed</h3>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+            {changes.map((change) => (
+              <li key={change}>{change}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-[2.75rem] font-bold leading-none">{result}</p>
+          <p className="mt-4 text-base leading-7 text-[#151515]/80">
+            {resultLabel}
+          </p>
+          <p className="mt-6 text-base leading-7 text-[#151515]/80">
+            <span className="font-bold text-[#151515]">Trade-off: </span>
+            {tradeOff}
+          </p>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function CtaCard({
+  caption,
+  src,
+  alt,
+}: {
+  caption: string;
+  src: string;
+  alt: string;
+}) {
+  return (
+    <figure>
+      <figcaption className="text-xs italic leading-[150%] text-[#5f5f5f]">
+        {caption}
+      </figcaption>
+      <Image
+        src={src}
+        unoptimized
+        alt={alt}
+        width={825}
+        height={173}
+        className="mt-2 h-auto w-full"
+      />
+    </figure>
+  );
+}
 
 export default async function SudoStudyCaseStudy({
   searchParams,
@@ -62,642 +172,288 @@ export default async function SudoStudyCaseStudy({
       </Reveal>
 
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-16 sm:px-8 md:px-10 md:pt-24">
-        <article className="space-y-20">
-          <Reveal immediate delay={150} as="header" className="space-y-10">
-            <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Redesigning SudoStudy; an AI-powered Ed-tech platform, to help
-              students study smarter
+        <article>
+          <Reveal immediate delay={150} as="header">
+            <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+              Redesigning SudoStudy; an AI-powered{" "}
+              <span className="whitespace-nowrap">Ed-tech</span> platform, to
+              help students study smarter
             </h1>
+            <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+              I led end-to-end design as Senior Product Designer, from research
+              to developer handoff, with the founder, PMs and a small dev team.
+              6 months, then ongoing product consulting.
+            </p>
 
-            <dl className="space-y-2 text-base leading-7 text-[#151515]">
-              <div>
-                <dt className="inline font-bold">Role: </dt>
-                <dd className="inline">Senior Product Designer</dd>
-              </div>
-              <div>
-                <dt className="inline font-bold">Timeframe: </dt>
-                <dd className="inline">
-                  6 months (then ongoing product consulting)
-                </dd>
-              </div>
-              <div>
-                <dt className="inline font-bold">Business goals: </dt>
-                <dd className="inline">
-                  Lift WAU, increase sessions per user and decrease
-                  first-session drop off
-                </dd>
-              </div>
-            </dl>
-
-            <div>
-              <p className="text-base font-bold text-[#151515]">
-                Business impact:
-              </p>
-              <div className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-3">
-                <ImpactBox
-                  value="+66.7%"
-                  label={
-                    <>
-                      WAU
-                      <br />
-                      (from 1,280 to 2,187)
-                    </>
-                  }
-                />
-                <ImpactBox
-                  value="+27%"
-                  label="Sessions per user (practice mode usage)"
-                />
-                <ImpactBox value="-31%" label="In first-session drop-off" />
-              </div>
-            </div>
-          </Reveal>
-
-          <Divider />
-
-          <Reveal>
-          <section>
-            <div
-              className="text-xl leading-[120%] md:text-[2.75rem]"
-              style={{ letterSpacing: "0.3px", marginBottom: "3.75rem" }}
-            >
-              Tyler opens SudoStudy after class. So many subjects to choose
-              from.
-              <br />
-              <br />
-              None answer the only question he cares about:
-              <br />
-              <span className="font-light italic">
-                what should I study next?
-              </span>
-              <br />
-              <br />
-              He clicks a few menus.
-              <br />
-              Closes the tab.
-              <br />
-              Plans to “study later.”
-            </div>
-
-            <div className="text-base leading-[160%]">
-              I saw versions of this across interviews:
-            </div>
-
-            <div className="mt-10 leading-[160%]">
-              <CaseQuote attribution="Pugh, 16 years old, O Levels">
-                I struggle to stay consistent with my schedule…sometimes I
-                don’t even have one...it’s hard to figure out which topics I
-                should focus on
-              </CaseQuote>
-              <div className="mt-10">
-                <CaseQuote attribution="Cole, 17 years old, A Levels">
-                  I get overwhelmed by all the topics and menus…I often skip
-                  sessions...
-                  <br />
-                  I don’t know where to start next.
-                </CaseQuote>
-              </div>
-              <div className="mt-10">
-                <CaseQuote attribution="Grace, 16 years old, O Levels">
-                  I am a bit lenient when self-assessing, I prefer external
-                  feedback to gauge progress…delay in feedback makes I lose
-                  interest
-                </CaseQuote>
-              </div>
-            </div>
-
-            <figure
-              className="mt-[4.0625rem] flex flex-col items-center gap-4 text-center text-[#5f5f5f] md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]"
-            >
-              <figcaption className="text-xs italic leading-[150%]">
-                User interview snapshots
-              </figcaption>
-              <Image
-                src="/case-studies/sudostudy/interview-snapshot.avif"
-                alt="Grid of user interview video call snapshots"
-                width={3201}
-                height={1055}
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="h-auto w-full"
-              />
-            </figure>
-
-            <div
-              className="mt-16 text-xl leading-[120%] md:text-[2rem]"
-            >
-              This became the brief:
-              <br />
-              make the next step obvious and rewarding - <em>fast</em>.
-            </div>
-
-            <figure
-              className="mt-[6.25rem] flex flex-col items-center gap-4 text-center text-[#5f5f5f] md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]"
-            >
-              <figcaption className="text-xs italic leading-[150%]">
-                Research synthesis
-              </figcaption>
-              <Image
-                src="/case-studies/sudostudy/research-synthesis.avif"
-                alt="Research synthesis whiteboard with sticky notes and insights"
-                width={4740}
-                height={2440}
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="h-auto w-full"
-              />
-            </figure>
-          </section>
-          </Reveal>
-
-          <Reveal>
-          <section className="space-y-6">
-            <SectionHeading>What I walked into</SectionHeading>
-            <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
-              <li>
-                No onboarding. New users hit a combined auth modal: sign up,
-                sign in, magic link, password, everything at once. It sometimes
-                failed. Rage-clicks were common. People bounced.
-              </li>
-              <li>
-                Practice mode was cluttered. Competing CTAs (“Give feedback,”
-                “Buy subscription”). Redundant choices. No clear exit.
-                Multi-select topics that didn’t match how students actually
-                study.
-              </li>
-              <li>
-                Home didn’t guide the next session. Students couldn’t see
-                strengths, gaps, or coverage. They felt lost between subjects
-                and topics.
-              </li>
-              <li>
-                Desktop first, but mobile behavior mattered. The UI didn’t
-                respect quick, focused sessions.
-              </li>
-            </ul>
-          </section>
-          </Reveal>
-
-          <Reveal>
-          <section>
-            <h2 className="text-2xl font-normal leading-[120%] text-[#151515] sm:text-[2rem]">
-              The bet:
-              <br />
-              If we reduce choice, surface the next best action, and fix
-              first-run friction, students will activate faster and come back
-              more often.
-            </h2>
-          </section>
-          </Reveal>
-
-          <Reveal>
-          <section className="space-y-4">
-            <SectionHeading>My role and how we worked</SectionHeading>
-            <Prose>
-              <p>
-                I led end-to-end design across research, IA, UI, prototyping,
-                and developer handoff. I joined sprint planning, wrote user
-                stories with acceptance criteria, and partnered tightly with
-                the founder, PMs, and a small dev team. We shipped in two-week
-                increments, with clear “measure next” hooks in each release.
-                Marketing later used the new visuals in campaigns and on the
-                website.
-              </p>
-            </Prose>
-          </section>
-          </Reveal>
-
-          <Reveal>
-          <section className="space-y-6">
-            <SectionHeading>Evidence that shaped the plan</SectionHeading>
-
-            <LabeledBlock label="Session replays & funnels (PostHog):">
-              <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                <li>
-                  Confusing auth modal → immediate drop-offs after
-                  sign-up/sign-in
-                </li>
-                <li>Unclear navigation in practice and quizzes</li>
-                <li>“Too much, too soon” options causing paralysis</li>
-                <li>
-                  UI elements (buttons, instructional cues) needed to be more
-                  explicit
-                </li>
-              </ul>
-            </LabeledBlock>
-
-            <LabeledBlock label="Interviews (20 students):">
-              <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                <li>Students prefer one topic per session.</li>
-                <li>They want external feedback and quick wins.</li>
-                <li>
-                  They need a sense of progress (how am I doing?) and coverage
-                  (what have I touched?).
-                </li>
-              </ul>
-            </LabeledBlock>
-          </section>
-          </Reveal>
-
-          <section className="space-y-16">
-            <Reveal>
-              <SectionHeading>
-                These insights drove three product bets:
-              </SectionHeading>
-            </Reveal>
-
-            <Reveal>
-            <NumberedBet
-              number={1}
-              title="Fix first-run friction - authentication and onboarding"
-            >
-              <LabeledBlock label="Problems">
-                <p>
-                  New users landed in a catch-all modal that mixed sign up,
-                  sign in, magic link, and password flows. It was unreliable
-                  and unclear. Many bounced before seeing value.
-                </p>
-              </LabeledBlock>
-
-              <LabeledBlock label="Decisions">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                  <li>
-                    Separated authentication paths and hardened error states.
-                  </li>
-                  <li>
-                    Introduced a short onboarding that sets intent and
-                    momentum: pick subject(s), set a starting point, get a
-                    clear “Start practicing” CTA.
-                  </li>
-                  <li>Wrote crisp, action-first copy.</li>
-                </ul>
-              </LabeledBlock>
-
-              <LabeledBlock label="Trade-offs">
-                <p>
-                  We kept onboarding short to ship fast and measure impact.
-                  Deeper personalization moved later.
-                </p>
-              </LabeledBlock>
-
-              <LabeledBlock label="Results">
-                <p>
-                  Immediate drop-offs fell{" "}
-                  <strong className="font-medium text-[#151515]">31%</strong>.
-                  More students reached their first real practice session.
-                </p>
-              </LabeledBlock>
-
-              <StepImagePair>
-                <StepImage
-                  src="/case-studies/sudostudy/old-getting-started-modal.png"
-                  alt="Old SudoStudy ‘Getting Started’ modal"
-                  caption="Old ‘Getting Started’ modal"
-                  width={2324}
-                  height={1160}
-                />
-                <StepImage
-                  src="/case-studies/sudostudy/new-getting-started-modal.png"
-                  alt="New SudoStudy ‘Getting Started’ modal"
-                  caption="New ‘Getting Started’ modal"
-                  width={2316}
-                  height={1156}
-                />
-              </StepImagePair>
-              <StepImagePair>
-                <StepImage
-                  src="/case-studies/sudostudy/old-onboarding-user-flow.png"
-                  alt="Old SudoStudy onboarding user flow diagram"
-                  caption="Old onboarding user flow"
-                  width={1493}
-                  height={346}
-                  maxWidth="23.3125rem"
-                />
-                <StepImage
-                  src="/case-studies/sudostudy/new-onboarding-user-flow.png"
-                  alt="New SudoStudy onboarding user flow diagram"
-                  caption="New onboarding user flow"
-                  width={1040}
-                  height={1088}
-                  maxWidth="16.2367rem"
-                />
-              </StepImagePair>
-              <figure className="mt-4 flex flex-col items-center gap-4 text-center text-[#5f5f5f] md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]">
-                <figcaption className="text-xs italic leading-[150%]">
-                  Video walkthrough of onboarding design prototype
-                </figcaption>
-                <div
-                  className="w-full overflow-clip rounded-2xl bg-[#e5e5e3]"
-                  style={{
-                    aspectRatio: "2 / 1",
-                    border: "0.5px solid #c5deea",
-                    boxShadow: "2px 0 17px -3px rgba(0, 0, 0, 0.14)",
-                  }}
-                >
-                  <video
-                    src="/case-studies/sudostudy/onboarding-walkthrough.mov"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </figure>
-            </NumberedBet>
-            </Reveal>
-
-            <Reveal>
-            <NumberedBet
-              number={2}
-              title="Make “what’s next” obvious - the Home reframe"
-            >
-              <LabeledBlock label="Problems">
-                <p>
-                  Home didn’t guide the next action. Students couldn’t see
-                  progress or gaps.
-                </p>
-              </LabeledBlock>
-
-              <LabeledBlock label="Decisions">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                  <li>
-                    Added Health Score (how often you answer correctly) and
-                    Coverage Score (how much of a topic you’ve touched).
-                  </li>
-                  <li>
-                    Surfaced Recommended Topics using those two signals.
-                  </li>
-                  <li>
-                    Added a daily streak to encourage frequent, shorter
-                    sessions.
-                  </li>
-                </ul>
-              </LabeledBlock>
-
-              <LabeledBlock label="Trade-offs">
-                <p>
-                  We deferred advanced recommendation tuning to focus on
-                  activation and return usage first.
-                </p>
-              </LabeledBlock>
-
-              <LabeledBlock label="Results">
-                <p>
-                  Students had a clear next step, and weekly users rose from{" "}
-                  <strong className="font-medium text-[#151515]">1,280</strong>{" "}
-                  to{" "}
-                  <strong className="font-medium text-[#151515]">2,187</strong>
-                  .
-                </p>
-              </LabeledBlock>
-
-              <StepImagePair>
-                <StepImage
-                  src="/case-studies/sudostudy/old-home-dashboard.png"
-                  alt="Old SudoStudy home dashboard"
-                  caption="Old ‘Home Dashboard’"
-                  width={2323}
-                  height={1336}
-                />
-                <StepImage
-                  src="/case-studies/sudostudy/new-home-dashboard.png"
-                  alt="New SudoStudy home dashboard"
-                  caption="New ‘Home Dashboard’"
-                  width={2322}
-                  height={1323}
-                />
-              </StepImagePair>
-            </NumberedBet>
-            </Reveal>
-
-            <Reveal>
-            <NumberedBet
-              number={3}
-              title="Reduce cognitive load - Practice mode, before & after"
-            >
-              <LabeledBlock label="Problems">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                  <li>Competing CTAs distracted from the task.</li>
-                  <li>No obvious exit from a session.</li>
-                  <li>
-                    Multi-select topics didn’t match real study behavior.
-                  </li>
-                  <li>
-                    Redundant options added friction before the first
-                    question.
-                  </li>
-                </ul>
-              </LabeledBlock>
-
-              <LabeledBlock label="Decisions">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                  <li>
-                    Added a clear ‘Exit practice’ control to restore a sense
-                    of safety.
-                  </li>
-                  <li>
-                    Put difficulty and topic choice first, in a simple
-                    left-to-right flow.
-                  </li>
-                  <li>
-                    Switched topic selection to single-select (radio) based on
-                    interviews: one topic per session.
-                  </li>
-                  <li>
-                    Used progressive disclosure. Secondary actions live behind
-                    an options menu.
-                  </li>
-                  <li>
-                    Kept the question area clean: answer → feedback → next.
-                  </li>
-                </ul>
-              </LabeledBlock>
-
-              <LabeledBlock label="Trade-offs">
-                <p>
-                  Single-select limits “batching,” but it aligns with how
-                  students actually work and reduces choice paralysis. We
-                  bookmarked multi-topic practice as a future advanced mode.
-                </p>
-              </LabeledBlock>
-
-              <LabeledBlock label="Results">
-                <p>
-                  Students spent less time deciding and more time practicing,
-                  and practice per user rose{" "}
-                  <strong className="font-medium text-[#151515]">27%</strong>.
-                </p>
-              </LabeledBlock>
-
-              <StepImagePair>
-                <StepImage
-                  src="/case-studies/sudostudy/old-practice-mode.png"
-                  alt="Old SudoStudy practice mode screen"
-                  caption="Old ‘Practice Mode’"
-                  width={2319}
-                  height={1155}
-                />
-                <StepImage
-                  src="/case-studies/sudostudy/new-practice-mode.png"
-                  alt="New SudoStudy practice mode screen"
-                  caption="New ‘Practice Mode’"
-                  width={2323}
-                  height={1343}
-                />
-              </StepImagePair>
-              <StepImagePair>
-                <StepImage
-                  src="/case-studies/sudostudy/old-subject-dashboard.png"
-                  alt="Old SudoStudy subject dashboard"
-                  caption="Old ‘Subject Dashboard’"
-                  width={2376}
-                  height={1414}
-                />
-                <StepImage
-                  src="/case-studies/sudostudy/new-subject-dashboard.png"
-                  alt="New SudoStudy subject dashboard"
-                  caption="New ‘Subject Dashboard’"
-                  width={2323}
-                  height={1322}
-                />
-              </StepImagePair>
-            </NumberedBet>
-            </Reveal>
-          </section>
-
-          <Reveal>
-          <section className="space-y-6">
-            <SectionHeading>
-              What didn’t work (and what I learned)
-            </SectionHeading>
-            <Prose>
-              <p>
-                The initial subject empty state CTA under-performed until I
-                swapped a descriptive card for a clear primary button. Simple
-                beats clever when users are anxious to start.
-              </p>
-            </Prose>
-
-            <div className="flex flex-col gap-5 pt-2">
-              <Image
-                src="/case-studies/sudostudy/enter-practice-mode.svg"
-                unoptimized
-                alt="Old ‘Enter practice mode’ card design"
-                width={825}
-                height={173}
-                sizes="(max-width: 768px) 100vw, 56rem"
-                className="h-auto w-full"
-              />
-              <Image
-                src="/case-studies/sudostudy/start-practicing.svg"
-                unoptimized
-                alt="New ‘Start practicing’ card design"
-                width={825}
-                height={173}
-                sizes="(max-width: 768px) 100vw, 56rem"
-                className="h-auto w-full"
-              />
-            </div>
-          </section>
-          </Reveal>
-
-          <Reveal>
-          <section className="space-y-8">
-            <SectionHeading>Outcomes and measurement</SectionHeading>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3">
               <ImpactBox
-                value="+66.7%"
+                value={<CountUp to={70.9} decimals={1} prefix="+" suffix="%" />}
                 label={
                   <>
-                    WAU
+                    Weekly active users
                     <br />
                     (from 1,280 to 2,187)
                   </>
                 }
               />
               <ImpactBox
-                value="+27%"
+                value={<CountUp to={27} prefix="+" suffix="%" />}
                 label="Sessions per user (practice mode usage)"
               />
               <ImpactBox
-                value="-31%"
-                label={
-                  <>
-                    In first-session
-                    <br />
-                    drop-off
-                  </>
-                }
+                value={<CountUp to={31} prefix="-" suffix="%" />}
+                label="In first-session drop-off"
               />
             </div>
-
-            <LabeledBlock label="How I measured">
-              <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                <li>
-                  Post-release window: ~2–4 weeks, all active users.
-                </li>
-                <li>Baseline: the prior 2–4 weeks.</li>
-                <li>
-                  No major promos or unrelated product changes during this
-                  period.
-                </li>
-              </ul>
-            </LabeledBlock>
-          </section>
+            <div className="mt-8">
+              <MoreDetail summary="How I measured">
+                <p className="max-w-[38rem]">
+                  I compared all active users in the ~2–4 weeks after release
+                  with the 2–4 weeks before. There were no major promos or
+                  unrelated product changes during this period.
+                </p>
+              </MoreDetail>
+            </div>
           </Reveal>
 
-          <Reveal>
-          <section className="space-y-6">
-            <SectionHeading>How I work</SectionHeading>
-            <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
-              <li>
-                Translate user signal into product bets with clear guardrails.
-              </li>
-              <li>
-                Ship in small, measurable slices; instrument the next answer
-                into each release.
-              </li>
-              <li>
-                Keep copy, layout, and controls brutally simple, especially
-                for first-run flows.
-              </li>
-              <li>
-                Treat design as a team sport: I co-planned sprints and wrote
-                user stories with acceptance criteria; handoffs were detailed
-                and predictable.
-              </li>
-            </ul>
-          </section>
-          </Reveal>
+          <section className="mt-28 md:mt-40">
+            <LitLines
+              className="space-y-6 text-[1.75rem] leading-[120%] tracking-tight md:space-y-8 md:text-[2.75rem]"
+              lines={[
+                "Tyler opens SudoStudy after class. So many subjects to choose from.",
+                <>
+                  None answer the only question he cares about:{" "}
+                  <span className="italic">what should I study next?</span>
+                </>,
+                "He clicks a few menus. Closes the tab.",
+                "Plans to “study later.”",
+              ]}
+            />
 
-          <Reveal>
-          <section className="md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]">
-            <div className="rounded-lg bg-[#f8f8fd] px-6 py-10 sm:px-10 sm:py-12 lg:px-[11.875rem] lg:py-[4.375rem]">
-              <div className="flex flex-col gap-[1.875rem]">
-                <h3 className="text-[1.5rem] font-semibold leading-[1.3] text-[#151515]">
-                  🤔 Reflections
-                </h3>
-                <div className="flex flex-col gap-6 text-base leading-7 text-[#333334] lg:grid lg:grid-cols-3 lg:gap-x-[3.5625rem] lg:gap-y-0">
-                  <p>
-                    This project reminded me that great UX isn’t just about
-                    cleaner screens, it’s about building systems that support
-                    users end-to-end.
-                  </p>
-                  <p>
-                    Grounding every decision in research and real behavior
-                    helped turn scattered features into a more focused, usable
-                    learning experience.
-                  </p>
-                  <p>
-                    Even small friction points can pile up, but thoughtful
-                    design rooted in user needs makes a measurable difference.
-                  </p>
-                </div>
-              </div>
+            <Reveal className="mt-24 md:mt-32">
+              <p className="text-base leading-[160%]">
+                I saw versions of this across 20 student interviews:
+              </p>
+            </Reveal>
+            <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+              {quotes.map((quote, index) => (
+                <Reveal key={quote.attribution} delay={index * 120}>
+                  <CaseQuote attribution={quote.attribution}>
+                    {quote.text}
+                  </CaseQuote>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal className="mt-16">
+              <Wide>
+                <Image
+                  src="/case-studies/sudostudy/interview-snapshot.avif"
+                  alt="Six video calls from the student interviews, with the students blurred"
+                  width={3201}
+                  height={1055}
+                  sizes="(max-width: 1152px) 100vw, 1152px"
+                  className="h-auto w-full"
+                />
+              </Wide>
+            </Reveal>
+            <div className="mt-10">
+              <MoreDetail summary="See the research board">
+                <Image
+                  src="/case-studies/sudostudy/research-synthesis.avif"
+                  alt="Research board with interview insights, user testing, PostHog insights and a competitor analysis"
+                  width={4740}
+                  height={2440}
+                  sizes="(max-width: 896px) 100vw, 816px"
+                  className="h-auto w-full"
+                />
+              </MoreDetail>
             </div>
           </section>
-          </Reveal>
 
+          <section className="mt-28 md:mt-40">
+            <LitLines
+              className="text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem]"
+              lines={[
+                "This became the brief:",
+                <>
+                  make the next step obvious and rewarding - <em>fast</em>.
+                </>,
+              ]}
+            />
+            <Reveal>
+              <p className="mt-8 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+                Together with PostHog session replays, the interviews drove
+                three product bets.
+              </p>
+            </Reveal>
+          </section>
+
+          <div className="mt-24 space-y-28 md:mt-32 md:space-y-40">
+            <Bet
+              number={1}
+              title="Fix first-run friction"
+              problem="Sign up, sign in, magic link and password all lived in one modal. It sometimes failed, and many people bounced before seeing value."
+              changes={[
+                "Separate paths for sign up and sign in",
+                "A short onboarding that ends on “Start practicing”",
+                "Crisp, action-first copy",
+              ]}
+              tradeOff="We kept onboarding short to ship fast. Deeper personalization moved later."
+              result={<CountUp to={31} prefix="-" suffix="%" />}
+              resultLabel="Immediate drop-offs. More students reached their first real practice session."
+            >
+              <BeforeAfter
+                label="‘Getting Started’ modal"
+                before={{
+                  src: "/case-studies/sudostudy/old-getting-started-modal.png",
+                  alt: "Old modal with email, magic link, password, Google and Microsoft in one place",
+                }}
+                after={{
+                  src: "/case-studies/sudostudy/new-getting-started-modal.png",
+                  alt: "New modal for signing up only, with a separate link to sign in",
+                }}
+                width={2316}
+                height={1156}
+              />
+              <InViewVideo
+                src="/case-studies/sudostudy/onboarding-walkthrough.mp4"
+                poster="/case-studies/sudostudy/onboarding-walkthrough-poster.jpg"
+                label="Walkthrough of the onboarding prototype"
+                width={1600}
+                height={798}
+              />
+              <MoreDetail summary="Compare the old and new user flows">
+                <div className="grid items-start gap-10 sm:grid-cols-2">
+                  <StepImage
+                    src="/case-studies/sudostudy/old-onboarding-user-flow.png"
+                    alt="Old flow: the landing page leads to a Get Started modal or straight to the dashboard"
+                    caption="Before"
+                    width={1493}
+                    height={346}
+                    maxWidth="23.3125rem"
+                  />
+                  <StepImage
+                    src="/case-studies/sudostudy/new-onboarding-user-flow.png"
+                    alt="New flow: sign up, choose student or teacher, study level, subjects and school, then the dashboard"
+                    caption="After"
+                    width={1040}
+                    height={1088}
+                    maxWidth="16.2367rem"
+                  />
+                </div>
+              </MoreDetail>
+            </Bet>
+
+            <Bet
+              number={2}
+              title="Make “what’s next” obvious"
+              problem="Home didn’t guide the next action. Students couldn’t see progress or gaps."
+              changes={[
+                "Health Score: how often you answer correctly",
+                "Coverage Score: how much of a topic you’ve touched",
+                "Recommended Topics, based on those two signals",
+                "A daily streak for frequent, shorter sessions",
+              ]}
+              tradeOff="We deferred advanced recommendation tuning to focus on activation and return usage first."
+              result={<CountUp from={1280} to={2187} />}
+              resultLabel="Weekly users, up from 1,280. Students had a clear next step."
+            >
+              <BeforeAfter
+                label="Home dashboard"
+                before={{
+                  src: "/case-studies/sudostudy/old-home-dashboard.png",
+                  alt: "Old home: a long list of subjects for every level",
+                }}
+                after={{
+                  src: "/case-studies/sudostudy/new-home-dashboard.png",
+                  alt: "New home: assigned quizzes, subject health, a streak and the student’s own subjects",
+                }}
+                width={2322}
+                height={1323}
+              />
+              <BeforeAfter
+                label="Subject dashboard"
+                before={{
+                  src: "/case-studies/sudostudy/old-subject-dashboard.png",
+                  alt: "Old physics page, with a separate report of red and green bars per topic",
+                }}
+                after={{
+                  src: "/case-studies/sudostudy/new-subject-dashboard.png",
+                  alt: "New physics dashboard with Health Score, Coverage Score and Recommended Topics",
+                }}
+                width={2323}
+                height={1322}
+              />
+            </Bet>
+
+            <Bet
+              number={3}
+              title="Reduce cognitive load in practice"
+              problem="Competing CTAs, redundant options and no obvious exit got in the way of the first question."
+              changes={[
+                "Difficulty and topic first, one topic per session",
+                "A clear ‘Exit practice’ control",
+                "Secondary actions behind an options menu",
+                "A clean question area: answer → feedback → next",
+              ]}
+              tradeOff="One topic at a time limits “batching,” but it matches how students actually work. Multi-topic practice is bookmarked as an advanced mode."
+              result={<CountUp to={27} prefix="+" suffix="%" />}
+              resultLabel="Practice per user. Students spent less time deciding and more time practicing."
+            >
+              <BeforeAfter
+                label="Practice mode"
+                before={{
+                  src: "/case-studies/sudostudy/old-practice-mode.png",
+                  alt: "Old practice mode: banners, tabs and a wall of filters around the question",
+                }}
+                after={{
+                  src: "/case-studies/sudostudy/new-practice-mode.png",
+                  alt: "New practice mode: difficulty and topic on the left, one question on the right",
+                }}
+                width={2323}
+                height={1343}
+              />
+            </Bet>
+          </div>
+
+          <section className="mt-28 md:mt-40">
+            <Reveal>
+              <SectionHeading>What didn’t work</SectionHeading>
+              <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+                This card under-performed until I gave it a clear primary
+                button. Simple beats clever when users are anxious to start.
+              </p>
+            </Reveal>
+            <div className="mt-10 grid gap-8">
+              <Reveal>
+                <CtaCard
+                  caption="Before"
+                  src="/case-studies/sudostudy/enter-practice-mode.svg"
+                  alt="Old card, titled ‘Enter practice mode’, with a small arrow"
+                />
+              </Reveal>
+              <Reveal delay={150}>
+                <CtaCard
+                  caption="After"
+                  src="/case-studies/sudostudy/start-practicing.svg"
+                  alt="New card with a ‘Start practicing’ button"
+                />
+              </Reveal>
+            </div>
+          </section>
+
+          <Reveal className="mt-28 md:mt-40">
+            <section className="rounded-lg bg-[#f8f8fd] px-6 py-10 sm:px-10 sm:py-14">
+              <h2 className="text-base font-medium text-[#151515]">
+                🤔 Reflections
+              </h2>
+              <p className="mt-5 text-2xl leading-[130%] tracking-tight text-[#151515] sm:text-[2rem]">
+                Even small friction points can pile up, but thoughtful design
+                rooted in user needs makes a measurable difference.
+              </p>
+            </section>
+          </Reveal>
         </article>
       </main>
 
