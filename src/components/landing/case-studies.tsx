@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { CardVideo } from "@/components/landing/card-video";
 import { landingPillCtaButtonClass } from "@/components/landing/pill-cta-button";
 import { Reveal } from "@/components/landing/reveal";
 
@@ -13,6 +14,8 @@ type Study = {
   external?: boolean;
   image: string;
   imageAlt: string;
+  /** Silent loop that plays over `image`, which should match its first frame. */
+  video?: string;
 };
 
 const studies: Study[] = [
@@ -34,8 +37,10 @@ const studies: Study[] = [
       </>
     ),
     href: "/case-study/sudostudy",
-    image: "/case-studies/cards/sudostudy.png",
-    imageAlt: "SudoStudy case study cover",
+    image: "/case-studies/cards/sudostudy-loop-poster.jpg",
+    imageAlt:
+      "The redesigned SudoStudy Physics dashboard, with scores and recommended topics",
+    video: "/case-studies/cards/sudostudy-loop.mp4",
   },
   {
     brandName: "UNATION",
@@ -99,17 +104,18 @@ function BrandChip({ logo, name }: { logo: string; name: string }) {
   );
 }
 
-function CardImage({ src, alt }: { src: string; alt: string }) {
+function CardMedia({ study }: { study: Study }) {
   return (
-    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#e5e5e3]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#e5e5e3]">
       <Image
-        src={src}
-        alt={alt}
+        src={study.image}
+        alt={study.imageAlt}
         width={1600}
         height={1200}
         sizes="(max-width: 768px) 100vw, 50vw"
         className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
       />
+      {study.video && <CardVideo src={study.video} name={study.brandName} />}
     </div>
   );
 }
@@ -121,44 +127,44 @@ function CaseStudyCard({
   study: Study;
   imageOnRight: boolean;
 }) {
-  const content = (
-    <article className="group grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 cursor-pointer">
+  // The title's link stretches over the whole card, so the video's pause
+  // button can sit on top of it instead of inside it.
+  const linkClass = "after:absolute after:inset-0 after:z-10";
+
+  return (
+    <article className="group relative grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
       <div className={`${imageOnRight ? "md:order-2" : "md:order-1"}`}>
-        <CardImage src={study.image} alt={study.imageAlt} />
+        <CardMedia study={study} />
       </div>
 
       <div className={`${imageOnRight ? "md:order-1" : "md:order-2"}`}>
         <BrandChip logo={study.brandLogo} name={study.brandName} />
         <h3 className="mt-4 text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
-          {study.title}
+          {study.external ? (
+            <a
+              href={study.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              {study.title}
+            </a>
+          ) : (
+            <Link href={study.href} className={linkClass}>
+              {study.title}
+            </Link>
+          )}
         </h3>
         <p className="mt-4 max-w-xl text-base leading-7 text-[#151515]/75">
           {study.body}
         </p>
-        <span className={`mt-6 ${landingPillCtaButtonClass}`}>
+        <span
+          className={`mt-6 ${landingPillCtaButtonClass} group-hover:border-[#1A25C5] group-hover:text-[#1A25C5]`}
+        >
           View case study
         </span>
       </div>
     </article>
-  );
-
-  if (study.external) {
-    return (
-      <a
-        href={study.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block"
-      >
-        {content}
-      </a>
-    );
-  }
-
-  return (
-    <Link href={study.href} className="block">
-      {content}
-    </Link>
   );
 }
 
