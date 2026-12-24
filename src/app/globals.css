@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Reference text for Claude, not site code: keep its examples out of the CSS. */
+@source not "../../.claude";
+
 :root {
   --background: #ffffff;
   --foreground: #151515;
