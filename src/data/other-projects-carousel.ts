@@ -44,33 +44,6 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
   },
 ];
 
-const sideProjectCarouselCards: OtherProjectStyleCardProps[] = [
-  {
-    href: "/side-projects/portfolio-site",
-    brandName: "",
-    brandLogo: "",
-    hideBrand: true,
-    title: "Designed and coded my portfolio website",
-    description:
-      "From design to code: building and launching my portfolio website from concept to live site.",
-    coverImage: "/side_projects/Group 5766.png",
-    coverImageAlt: "Portfolio website shown on laptop and phone mockups",
-    ctaLabel: "View project",
-  },
-  {
-    href: "/side-projects/love-of-type",
-    brandName: "",
-    brandLogo: "",
-    hideBrand: true,
-    title: "For the love of type",
-    description:
-      "An exploration of letterforms, spacing, and visual rhythm through bold typographic compositions.",
-    coverImage: "/side_projects/Love_of_type.png",
-    coverImageAlt: "Love of Type side project cover",
-    ctaLabel: "View project",
-  },
-];
-
 function otherProjectEntriesToCards(): OtherProjectStyleCardProps[] {
   return otherProjects.map((p) => ({
     href: `/projects/${p.slug}`,
@@ -108,7 +81,7 @@ export function getOtherProjectPageCarouselItems(
       ctaLabel: "View project" as const,
     }));
 
-  return [...caseStudyCarouselCards, ...fromOtherProjects, ...sideProjectCarouselCards];
+  return [...caseStudyCarouselCards, ...fromOtherProjects];
 }
 
 /**
@@ -121,5 +94,5 @@ export function getCaseStudyPageCarouselItems(
   const studies = caseStudyCarouselCards.filter(
     (c) => c.href !== omitCaseStudyHref,
   );
-  return [...studies, ...otherProjectEntriesToCards(), ...sideProjectCarouselCards];
+  return [...studies, ...otherProjectEntriesToCards()];
 }

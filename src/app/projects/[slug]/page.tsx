@@ -11,7 +11,6 @@ import { FreaknFastIOSProject } from "@/components/projects/freakn-fast-ios-proj
 import { SmartaWorkWebProject } from "@/components/projects/smarta-work-web-project";
 import { FwiwIOSProject } from "@/components/projects/fwiw-ios-project";
 import { GaiaEbookProject } from "@/components/projects/gaia-ebook-project";
-import { ChaashniBrandProject } from "@/components/projects/chaashni-brand-project";
 import { FundfluentNdaProject } from "@/components/projects/fundfluent-nda-project";
 import { getOtherProjectBySlug, otherProjects } from "@/data/other-projects";
 
@@ -92,17 +91,6 @@ export default async function ProjectPlaceholderPage({ params }: PageProps) {
         <SmoothScroll />
         <SiteHeader />
         <GaiaEbookProject />
-        <SiteFooter />
-      </div>
-    );
-  }
-
-  if (slug === "chaashni-brand") {
-    return (
-      <div id="top" className="bg-white text-[#151515]">
-        <SmoothScroll />
-        <SiteHeader />
-        <ChaashniBrandProject />
         <SiteFooter />
       </div>
     );
