@@ -1,8 +1,28 @@
 import type { NextConfig } from "next";
+import { deviceSizes, imageSizes } from "./image-sizes.json";
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Images are resized ahead of time by scripts/optimize-images.mjs, so the
+    // site never uses Vercel's metered Image Optimization.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes,
+    imageSizes,
+  },
+  async headers() {
+    return [
+      {
+        // File names contain a content hash, so they can be cached forever.
+        source: "/optimized/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
   },
 };
 

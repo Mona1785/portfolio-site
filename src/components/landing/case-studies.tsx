@@ -88,6 +88,7 @@ function BrandChip({ logo, name }: { logo: string; name: string }) {
       <Image
         src={logo}
         alt=""
+        unoptimized={logo.endsWith(".svg")}
         width={24}
         height={24}
         aria-hidden="true"
