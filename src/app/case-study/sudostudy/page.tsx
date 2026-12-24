@@ -581,6 +581,7 @@ export default async function SudoStudyCaseStudy({
             <div className="flex flex-col gap-5 pt-2">
               <Image
                 src="/case-studies/sudostudy/enter-practice-mode.svg"
+                unoptimized
                 alt="Old ‘Enter practice mode’ card design"
                 width={825}
                 height={173}
@@ -589,6 +590,7 @@ export default async function SudoStudyCaseStudy({
               />
               <Image
                 src="/case-studies/sudostudy/start-practicing.svg"
+                unoptimized
                 alt="New ‘Start practicing’ card design"
                 width={825}
                 height={173}
