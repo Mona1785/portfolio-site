@@ -13,8 +13,6 @@ const jobs = [
   ["FreaknFast.png", "freakn-fast.avif"],
   ["SmartaWork_web_design.png", "smarta-work-web.avif"],
   ["FWIW.png", "fwiw.avif"],
-  ["Gaia_2_ebook.png", "gaia-2-ebook.avif"],
-  ["Chaashni.png", "chaashni.avif"],
   ["FundFluent.png", "fundfluent.avif"],
 ];
 

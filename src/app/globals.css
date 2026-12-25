@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
+/* Reference text for Claude, not site code: keep its examples out of the CSS. */
+@source not "../../.claude";
+
 :root {
-  --background: #ffffff;
-  --foreground: #151515;
+  --background: #08080a;
+  --foreground: #f5f5f7;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -20,7 +24,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-switzer), Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would stop position: sticky from working. */
+  overflow-x: clip;
 }
 
 html {
@@ -33,27 +38,12 @@ html {
   }
 }
 
-@keyframes blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.animate-blink {
-  animation: blink 1s step-end infinite;
-}
-
 @keyframes marqueeScroll {
   0% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(2.75rem, 0, 0);
   }
   100% {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(calc(2.75rem - 50%), 0, 0);
   }
 }
 
@@ -61,21 +51,23 @@ html {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 12%,
-    #000 88%,
+    #000 2.75rem,
+    #000 calc(100% - 2.75rem),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 12%,
-    #000 88%,
+    #000 2.75rem,
+    #000 calc(100% - 2.75rem),
     transparent 100%
   );
 }
 
+/* Starts clear of the faded edge, so the first logo is readable at once. */
 .logo-marquee-track {
-  animation: marqueeScroll 40s linear infinite;
+  transform: translate3d(2.75rem, 0, 0);
+  animation: marqueeScroll 60s linear infinite;
   will-change: transform;
 }
 
@@ -92,5 +84,472 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee-track {
     animation: none;
+  }
+}
+
+/* A soft light that stays put while the page scrolls over it, so the
+   translucent surfaces always have something to show. */
+.page-backdrop {
+  isolation: isolate;
+}
+
+.page-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      64rem 44rem at 88% -6%,
+      rgb(136 150 200 / 0.24),
+      transparent 72%
+    ),
+    radial-gradient(
+      52rem 36rem at 62% 112%,
+      rgb(136 150 200 / 0.13),
+      transparent 72%
+    );
+}
+
+/* Liquid glass, after Apple's design. Apple keeps its own material for apps, so
+   this is plain CSS: a clear body, light caught on the rim, and colour that
+   spills in from the picture on the card (--tint, see lib/brand-tint). */
+.glass-card {
+  --spill: 70% 95% at 12% 50%;
+  position: relative;
+  background:
+    radial-gradient(
+      var(--spill),
+      color-mix(in srgb, var(--tint, #8896c8) 30%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.1),
+      rgb(255 255 255 / 0.045) 45%,
+      rgb(255 255 255 / 0.07)
+    );
+  box-shadow:
+    inset 0 1px 12px rgb(255 255 255 / 0.05),
+    0 16px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+.glass-card-top {
+  --spill: 110% 60% at 50% 20%;
+}
+
+/* The rim: a 1px ring, brightest where light would enter and leave. */
+.glass-card::before,
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.45),
+    rgb(255 255 255 / 0.1) 28%,
+    rgb(255 255 255 / 0.06) 65%,
+    rgb(255 255 255 / 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The nav bar. Darkening what is behind keeps white text readable even over a
+   white screenshot. --lens bends the edges in browsers that support it. */
+.liquid-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgb(40 40 48 / 0.5),
+    rgb(18 18 22 / 0.5)
+  );
+  box-shadow:
+    inset 0 1px 10px rgb(255 255 255 / 0.1),
+    inset 0 -6px 14px -8px rgb(255 255 255 / 0.12),
+    0 10px 30px -8px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.5);
+  backdrop-filter: blur(10px) saturate(180%) brightness(0.5);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: #1c1c20;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none !important;
+  }
+}
+
+/* The footer: a steamed-up window. This still version shows until the canvas is
+   ready, and wherever it can't run. Both stay dark enough for the text on top,
+   see components/layout/misty-glass. */
+.misty-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* Up and down swipes scroll the page. Sideways ones wipe the glass. */
+  touch-action: pan-y pinch-zoom;
+  background: linear-gradient(100deg, #343e51, #3b465a 45%, #374257);
+}
+
+/* Clear glass: what shows is the page behind the footer. */
+.misty-glass:has(> .misty-glass-canvas[data-ready="true"]) {
+  background: none;
+}
+
+.misty-glass a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.misty-glass-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.misty-glass-canvas[data-ready="true"] {
+  visibility: visible;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .misty-glass {
+    background: #1c1c20;
+  }
+}
+
+@media (forced-colors: active) {
+  .misty-glass-canvas {
+    display: none;
+  }
+}
+
+/* A light sheet for drawings with dark ink and no background of their own. */
+.paper {
+  border-radius: 0.75rem;
+  background: #f5f5f7;
+}
+
+/* Light grey logos on black. Inverting keeps the cut-out shapes readable. */
+.logo-on-dark {
+  filter: grayscale(1) invert(1) brightness(1.5);
+  opacity: 0.7;
+}
+
+.logo-light {
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+
+/* Case study: story lines that brighten as the reader reaches them. */
+.lit-line {
+  transition: color 700ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lit-line[data-lit="false"] {
+  color: rgb(255 255 255 / 0.25);
+}
+
+/* Case study: before and after comparison. */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.before-after {
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.before-after-old {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.before-after-handle {
+  left: var(--split);
+}
+
+/* Case study: closed detail rows. */
+.more-detail summary {
+  list-style: none;
+}
+
+.more-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-detail-icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.more-detail-icon::before,
+.more-detail-icon::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: currentColor;
+}
+
+.more-detail-icon::after {
+  transform: rotate(90deg);
+}
+
+.more-detail[open] .more-detail-icon::after {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .before-after[data-glide="true"] {
+    transition: --split 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .more-detail {
+    interpolate-size: allow-keywords;
+  }
+
+  .more-detail-icon::after {
+    transition: transform 300ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .more-detail::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 400ms cubic-bezier(0.25, 1, 0.5, 1),
+      content-visibility 400ms allow-discrete;
+  }
+
+  .more-detail[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Case study: motion that plays once in view. See PlayInView. */
+[data-played="false"] .screen-row-item {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+
+[data-played="true"] .screen-row-item {
+  transition:
+    opacity 700ms cubic-bezier(0.25, 1, 0.5, 1),
+    transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: calc(var(--order) * 140ms);
+}
+
+.screen-row-swipe {
+  scrollbar-width: none;
+}
+
+.screen-row-swipe::-webkit-scrollbar {
+  display: none;
+}
+
+[data-played="false"] .result-bar {
+  transform: translate3d(-101%, 0, 0);
+}
+
+[data-played="true"] .result-bar {
+  transition: transform 1100ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: calc(var(--order) * 120ms);
+}
+
+/* Parentify: quiz screens that swap when an answer is picked. The new screen
+   fades in on top of the old one, so the phone never turns see-through. */
+.quiz-screen {
+  z-index: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s 250ms, opacity 0s 250ms;
+}
+
+.quiz-screen[data-current="true"] {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 250ms ease-out;
+}
+
+.quiz-screen ~ button {
+  z-index: 2;
+}
+
+/* Parentify: mood sliders. Sizes follow the width of the screen. */
+/* The faces are moved with full-width layers, so clip what hangs outside. */
+.mood-screen {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.mood-row {
+  position: absolute;
+  height: 11cqw;
+  transform: translateY(-50%);
+}
+
+.mood-track {
+  position: absolute;
+  inset: calc(50% - 0.53cqw) 0 auto;
+  height: 1.06cqw;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.mood-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #005df2;
+  transform: translate3d(calc(var(--mood) - 100%), 0, 0);
+}
+
+.mood-thumb {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--mood), 0, 0);
+}
+
+.mood-thumb img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7.44cqw;
+  height: 7.44cqw;
+  max-width: none;
+  transform: translate(-50%, -57%);
+  transition: scale 200ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Invisible, and half a face wider at each end so the pointer and the face
+   line up along the whole track. */
+.mood-input {
+  position: absolute;
+  inset: 0 -3.72cqw;
+  width: calc(100% + 7.44cqw);
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.mood-input:active {
+  cursor: grabbing;
+}
+
+.mood-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 7.44cqw;
+  height: 11cqw;
+}
+
+.mood-input::-moz-range-thumb {
+  width: 7.44cqw;
+  height: 11cqw;
+  border: 0;
+}
+
+.mood-row:has(.mood-input:hover) img,
+.mood-row:has(.mood-input:active) img {
+  scale: 1.15;
+}
+
+.mood-row:has(.mood-input:focus-visible) img {
+  border-radius: 9999px;
+  outline: 2px solid #1a25c5;
+  outline-offset: 2px;
+}
+
+[data-played="false"] .mood-fill {
+  transform: translate3d(-100%, 0, 0);
+}
+
+[data-played="false"] .mood-thumb {
+  transform: translate3d(0, 0, 0);
+}
+
+[data-played="true"] .mood-row:not([data-moved]) .mood-fill,
+[data-played="true"] .mood-row:not([data-moved]) .mood-thumb {
+  transition: transform 1200ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: calc(var(--order) * 90ms);
+}
+
+/* Testimonials: one slow loop made of two identical sets of cards. */
+.testimonials {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.testimonials-track {
+  animation: marqueeScroll 90s linear infinite;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.testimonials-track:active {
+  cursor: grabbing;
+}
+
+.testimonials[data-paused="true"] .testimonials-track,
+.testimonials-track:active {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .testimonials:hover .testimonials-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Without motion it is a plain row that scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .testimonials {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .testimonials-track {
+    animation: none;
+    touch-action: auto;
+    cursor: auto;
+  }
+
+  .testimonials-copy,
+  .testimonials-pause {
+    display: none;
   }
 }

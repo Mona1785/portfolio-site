@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { CardVideo } from "@/components/landing/card-video";
+import { brandTint } from "@/lib/brand-tint";
 import { landingPillCtaButtonClass } from "@/components/landing/pill-cta-button";
 
 export type OtherProjectStyleCardProps = {
@@ -13,7 +15,8 @@ export type OtherProjectStyleCardProps = {
   description: string;
   coverImage: string;
   coverImageAlt: string;
-  ctaLabel: "View project" | "View case study";
+  /** Silent loop that plays over `coverImage`, which should match its first frame. */
+  coverVideo?: string;
   /** Heading line clamp; defaults to 3. */
   headingMaxLines?: 2 | 3;
   /**
@@ -36,7 +39,7 @@ function BrandChip({ logo, name }: { logo: string; name: string }) {
         aria-hidden="true"
         className="h-6 w-6 object-contain"
       />
-      <span className="text-sm font-medium text-[#151515]">{name}</span>
+      <span className="text-sm font-medium text-foreground">{name}</span>
     </div>
   );
 }
@@ -50,55 +53,60 @@ export function OtherProjectStyleCard({
   description,
   coverImage,
   coverImageAlt,
-  ctaLabel,
+  coverVideo,
   headingMaxLines = 3,
   scroll = true,
 }: OtherProjectStyleCardProps) {
   return (
-    <Link
-      href={href}
-      scroll={scroll}
-      onClick={
-        scroll
-          ? undefined
-          : () => {
-              document.documentElement.style.scrollBehavior = "auto";
-              document.body.style.scrollBehavior = "auto";
-            }
-      }
-      className="group flex h-full min-h-0 flex-1 flex-col rounded-2xl"
+    <article
+      style={brandTint(brandName)}
+      className="glass-card glass-card-top group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
     >
-      <article className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-solid border-[0.2px] border-[#C8C8C8] bg-white">
-        <div className="relative aspect-[2/1] w-full shrink-0 overflow-hidden bg-[#e5e5e3]">
-          <Image
-            src={coverImage}
-            alt={coverImageAlt}
-            fill
-            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 300px"
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-          />
-        </div>
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-6 pt-7 pb-[30px] sm:px-7 sm:pt-8">
-          <div className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden">
-            {hideBrand ? null : <BrandChip logo={brandLogo} name={brandName} />}
-            <h3
+      <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden bg-white/5">
+        <Image
+          src={coverImage}
+          alt={coverImageAlt}
+          fill
+          sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 300px"
+          className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+        />
+        {coverVideo ? (
+          <CardVideo src={coverVideo} name={brandName} outline={false} />
+        ) : null}
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-6 pt-7 pb-[30px] sm:px-7 sm:pt-8">
+        <div className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden">
+          {hideBrand ? null : <BrandChip logo={brandLogo} name={brandName} />}
+          <h3
+            className={`${headingMaxLines === 2 ? "line-clamp-2" : "line-clamp-3"} text-lg font-medium leading-snug tracking-tight text-foreground`}
+          >
+            {/* The link stretches over the whole card, so the video's pause
+                button can sit on top of it instead of inside it. */}
+            <Link
+              href={href}
+              scroll={scroll}
               title={title}
-              className={`${headingMaxLines === 2 ? "line-clamp-2" : "line-clamp-3"} text-lg font-medium leading-snug tracking-tight text-[#151515]`}
+              onClick={
+                scroll
+                  ? undefined
+                  : () => {
+                      document.documentElement.style.scrollBehavior = "auto";
+                      document.body.style.scrollBehavior = "auto";
+                    }
+              }
+              className="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[#888FFF]"
             >
               {title}
-            </h3>
-            <p
-              title={description}
-              className="line-clamp-3 text-base leading-7 text-[#151515]/75"
-            >
-              {description}
-            </p>
-          </div>
-          <div className="mt-auto shrink-0 pt-[20px]">
-            <span className={landingPillCtaButtonClass}>{ctaLabel}</span>
-          </div>
+            </Link>
+          </h3>
+          <p className="line-clamp-3 text-base leading-7 text-white/75">
+            {description}
+          </p>
         </div>
-      </article>
-    </Link>
+        <div className="mt-auto shrink-0 pt-[20px]">
+          <span className={landingPillCtaButtonClass}>View project</span>
+        </div>
+      </div>
+    </article>
   );
 }
