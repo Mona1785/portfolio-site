@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer id="contact" className="border-t border-white/10 text-white">
       <div className="mx-auto w-full max-w-7xl px-5 pt-14 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8 md:px-10">
         <p className="text-sm italic text-white/70">
-          Crafted in Figma. Built with Cursor.
+          Crafted in Figma. Built with Claude.
         </p>
 
         <div className="mt-10 flex flex-col gap-5 text-base">
