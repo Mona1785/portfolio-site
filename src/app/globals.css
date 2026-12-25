@@ -233,6 +233,36 @@ html:has(.contact-dialog[open]) {
   }
 }
 
+/* The pop-ups on the homepage's industries. IndustryPopover sets left and top. */
+.industry-popover {
+  width: min(20rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  inset: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.industry-popover-content {
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .industry-popover:popover-open {
+    animation: contactRise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .industry-popover:popover-open .liquid-glass,
+  .industry-popover:popover-open .industry-popover-content {
+    animation: contactFade 160ms ease-out;
+  }
+}
+
 @keyframes contactRise {
   from {
     transform: translateY(12px) scale(0.97);
