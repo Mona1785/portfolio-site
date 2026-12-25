@@ -241,11 +241,11 @@ export default async function UnityCaseStudy({
             <Reveal>
               <Wide>
                 <InViewVideo
-                  src="/case-studies/UNATION/unity-design-system-walkthrough.mp4"
-                  poster="/case-studies/UNATION/unity-design-system-poster.jpg"
+                  src="/case-studies/UNATION/unity-design-system-loop.mp4"
+                  poster="/case-studies/UNATION/unity-design-system-loop-poster.jpg"
                   label="Video walkthrough of the Unity design system prototype"
-                  width={1278}
-                  height={720}
+                  width={1920}
+                  height={1080}
                 />
               </Wide>
             </Reveal>
@@ -303,11 +303,11 @@ export default async function UnityCaseStudy({
             <Reveal>
               <Wide>
                 <InViewVideo
-                  src="/case-studies/UNATION/create-event-flow-prototype.mp4"
-                  poster="/case-studies/UNATION/create-event-flow-poster.jpg"
+                  src="/case-studies/UNATION/create-event-flow-loop.mp4"
+                  poster="/case-studies/UNATION/create-event-flow-loop-poster.jpg"
                   label="Video walkthrough of the ‘create event flow’ prototype"
-                  width={1278}
-                  height={720}
+                  width={1920}
+                  height={1080}
                 />
               </Wide>
             </Reveal>
