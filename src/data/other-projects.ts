@@ -52,11 +52,14 @@ export const otherProjects: OtherProject[] = [
     slug: "smarta-work-web",
     brandName: "Smarta Work",
     brandLogo: "/other-projects/Smarta_Work_logo.svg",
+    coverWidth: 1280,
+    coverHeight: 640,
     title: "Freelance marketplace web design",
     description:
       "Designed a streamlined freelance marketplace experience for the web.",
-    coverImage: "/other-projects/smarta-work-web.avif",
-    coverImageAlt: "Smarta Work freelance marketplace web dashboard screens",
+    coverImage: "/other-projects/Smarta_Work/smarta-work-loop-poster.jpg",
+    coverImageAlt: "Smarta Work landing page for finding freelance services",
+    coverVideo: "/other-projects/Smarta_Work/smarta-work-loop.mp4",
   },
   {
     ...cover,

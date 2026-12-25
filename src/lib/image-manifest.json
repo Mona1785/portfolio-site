@@ -588,97 +588,85 @@
       3840
     ]
   },
-  "/other-projects/Smarta_Work/client-job-posting.avif": {
-    "base": "/optimized/client-job-posting-6b28848b14",
+  "/other-projects/Smarta_Work/account-loop-poster.jpg": {
+    "base": "/optimized/account-loop-poster-84d85e8a8b",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1920
     ]
   },
-  "/other-projects/Smarta_Work/freelancer-job-application.avif": {
-    "base": "/optimized/freelancer-job-application-793f1192ba",
+  "/other-projects/Smarta_Work/application-loop-poster.jpg": {
+    "base": "/optimized/application-loop-poster-d53bd72d61",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1920
     ]
   },
-  "/other-projects/Smarta_Work/freelancer-profile-set-up.avif": {
-    "base": "/optimized/freelancer-profile-set-up-69409e4e5f",
+  "/other-projects/Smarta_Work/job-posting-loop-poster.jpg": {
+    "base": "/optimized/job-posting-loop-poster-ef9a39bda0",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1920
     ]
   },
-  "/other-projects/Smarta_Work/landing-page.avif": {
-    "base": "/optimized/landing-page-2f26505d17",
+  "/other-projects/Smarta_Work/landing-loop-poster.jpg": {
+    "base": "/optimized/landing-loop-poster-542d8349a8",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1920
     ]
   },
-  "/other-projects/Smarta_Work/messages.avif": {
-    "base": "/optimized/messages-ffe47e28c1",
+  "/other-projects/Smarta_Work/messages-loop-poster.jpg": {
+    "base": "/optimized/messages-loop-poster-944baf4967",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1920
     ]
   },
-  "/other-projects/Smarta_Work/smarta-work-cover.avif": {
-    "base": "/optimized/smarta-work-cover-0f03834db7",
+  "/other-projects/Smarta_Work/profile-loop-poster.jpg": {
+    "base": "/optimized/profile-loop-poster-1b261795b6",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1920
+    ]
+  },
+  "/other-projects/Smarta_Work/smarta-work-loop-poster.jpg": {
+    "base": "/optimized/smarta-work-loop-poster-30a735198e",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1280
     ]
   },
   "/other-projects/fundfluent.avif": {
     "base": "/optimized/fundfluent-fe4e0972f3",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
-    ]
-  },
-  "/other-projects/smarta-work-web.avif": {
-    "base": "/optimized/smarta-work-web-07c2163885",
     "widths": [
       256,
       384,
