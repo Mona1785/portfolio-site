@@ -178,6 +178,8 @@ const GLASS_FRAGMENT = `
     float sky = 1.0 - abs(p.y / uSize.y - 0.55) * 1.8;
     mist += mix(vec3(0.05, 0.08, 0.19), vec3(0.13, 0.20, 0.37), sky)
       * mix(0.4, 0.1, grid.a);
+    // A shade deeper, losing less blue than red so it never turns grey.
+    mist *= vec3(0.78, 0.82, 0.89);
     // Turned, so the squares the beads sit in never line up into rows.
     float grain = beads(mat2(0.80, 0.60, -0.60, 0.80) * p, 3.2)
       + 0.8 * beads(mat2(0.39, -0.92, 0.92, 0.39) * p, 5.3);

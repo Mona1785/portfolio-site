@@ -202,7 +202,7 @@ html {
   overflow: clip;
   /* Up and down swipes scroll the page. Sideways ones wipe the glass. */
   touch-action: pan-y pinch-zoom;
-  background: linear-gradient(100deg, #434c5b, #4b5565 45%, #465062);
+  background: linear-gradient(100deg, #343e51, #3b465a 45%, #374257);
 }
 
 /* Clear glass: what shows is the page behind the footer. */
