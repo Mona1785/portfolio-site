@@ -184,3 +184,153 @@ html {
     height: auto;
   }
 }
+
+/* Case study: motion that plays once in view. See PlayInView. */
+[data-played="false"] .screen-row-item {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+
+[data-played="true"] .screen-row-item {
+  transition:
+    opacity 700ms cubic-bezier(0.25, 1, 0.5, 1),
+    transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: calc(var(--order) * 140ms);
+}
+
+.screen-row-swipe {
+  scrollbar-width: none;
+}
+
+.screen-row-swipe::-webkit-scrollbar {
+  display: none;
+}
+
+[data-played="false"] .result-bar {
+  transform: translate3d(-101%, 0, 0);
+}
+
+[data-played="true"] .result-bar {
+  transition: transform 1100ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: calc(var(--order) * 120ms);
+}
+
+/* Parentify: quiz screens that swap when an answer is picked. The new screen
+   fades in on top of the old one, so the phone never turns see-through. */
+.quiz-screen {
+  z-index: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s 250ms, opacity 0s 250ms;
+}
+
+.quiz-screen[data-current="true"] {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 250ms ease-out;
+}
+
+.quiz-screen ~ button {
+  z-index: 2;
+}
+
+/* Parentify: mood sliders. Sizes follow the width of the screen. */
+/* The faces are moved with full-width layers, so clip what hangs outside. */
+.mood-screen {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.mood-row {
+  position: absolute;
+  height: 11cqw;
+  transform: translateY(-50%);
+}
+
+.mood-track {
+  position: absolute;
+  inset: calc(50% - 0.53cqw) 0 auto;
+  height: 1.06cqw;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.mood-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #005df2;
+  transform: translate3d(calc(var(--mood) - 100%), 0, 0);
+}
+
+.mood-thumb {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--mood), 0, 0);
+}
+
+.mood-thumb img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7.44cqw;
+  height: 7.44cqw;
+  max-width: none;
+  transform: translate(-50%, -57%);
+  transition: scale 200ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Invisible, and half a face wider at each end so the pointer and the face
+   line up along the whole track. */
+.mood-input {
+  position: absolute;
+  inset: 0 -3.72cqw;
+  width: calc(100% + 7.44cqw);
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.mood-input:active {
+  cursor: grabbing;
+}
+
+.mood-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 7.44cqw;
+  height: 11cqw;
+}
+
+.mood-input::-moz-range-thumb {
+  width: 7.44cqw;
+  height: 11cqw;
+  border: 0;
+}
+
+.mood-row:has(.mood-input:hover) img,
+.mood-row:has(.mood-input:active) img {
+  scale: 1.15;
+}
+
+.mood-row:has(.mood-input:focus-visible) img {
+  border-radius: 9999px;
+  outline: 2px solid #1a25c5;
+  outline-offset: 2px;
+}
+
+[data-played="false"] .mood-fill {
+  transform: translate3d(-100%, 0, 0);
+}
+
+[data-played="false"] .mood-thumb {
+  transform: translate3d(0, 0, 0);
+}
+
+[data-played="true"] .mood-row:not([data-moved]) .mood-fill,
+[data-played="true"] .mood-row:not([data-moved]) .mood-thumb {
+  transition: transform 1200ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: calc(var(--order) * 90ms);
+}
