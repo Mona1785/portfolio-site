@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
  * away and leaves beads of water. Heavy ones run down, then the mist returns.
  *
  * Legibility: the shaders never let a pixel near the parent's text get brighter
- * than TEXT_CAP, whatever the mist, glow or drops are doing. If it changes,
+ * than TEXT_CAP, whatever the mist or drops are doing. If it changes,
  * check the footer's text colours against it.
  */
 
@@ -18,25 +18,33 @@ const OPEN_CAP = 0.42;
 
 /** Size of one square of the mist grid, in CSS px. */
 const CELL = 4;
-/** Seconds a wiped patch stays clear, then seconds it takes to mist over. */
-const CLEAR_TIME = 0.7;
-const RETURN_TIME = 4.6;
-/** Clearness runs from 0 (misted) to 1 (clear). The extra is the clear time. */
-const FULLY_CLEAR = 1 + CLEAR_TIME / RETURN_TIME;
 /**
- * While someone is still taking mist off, it returns at this fraction of its
- * speed, so clearing all of the glass is possible. Moving over glass that is
- * already clear doesn't count, or mist would never return under a cursor.
+ * Mist returns in the order it was wiped: a front follows the path of the wipe,
+ * and each spot mists over once the front has passed it.
  */
-const WIPING_PACE = 0.04;
-/** Seconds a wipe still counts for, which covers lifting a finger between swipes. */
-const WIPING_PAUSE = 0.6;
+/** Seconds for one spot to mist over. */
+const RETURN_TIME = 1.4;
+/** Seconds for the front to follow a wipe across the full width, at most. */
+const CROSSING_TIME = 2.4;
+/** Seconds for the front to follow the whole wipe, however long it was. */
+const LONGEST_WAVE = 3.8;
+/**
+ * The front waits this long after someone last took mist off. That covers
+ * lifting a finger between swipes, so clearing all of the glass is possible.
+ * Moving over glass that is already clear doesn't count, or mist would never
+ * return under a cursor.
+ */
+const WIPING_PAUSE = 0.8;
 /**
  * Mist squares a wipe must clear for it to count. An idling cursor stays below
  * its limit. Fingers don't idle, and their swipes are shorter.
  */
 const CURSOR_EFFORT = 260;
 const FINGER_EFFORT = 40;
+/** Clearness of a running drop's trail. Above 1, so it lingers for a moment. */
+const TRAIL = 1.8;
+/** Marks trails, which mist over by themselves instead of waiting in order. */
+const NO_TURN = -1;
 /** How far a wipe reaches from the cursor or finger, in CSS px. */
 const CURSOR_REACH = 70;
 const FINGER_REACH = 50;
@@ -62,27 +70,6 @@ const COMMON = `
   precision highp float;
   uniform vec2 uSize;
   uniform sampler2D uGrid;
-  uniform float uTime;
-
-  float glow(vec2 p, vec2 center, vec2 reach) {
-    vec2 d = (p - center * uSize) / reach;
-    return exp(-dot(d, d));
-  }
-
-  // Behind the glass: the site's own near-black, with a slow drift of its
-  // accent colours. A full drift takes about a minute.
-  vec3 view(vec2 p) {
-    float t = uTime * 0.1;
-    vec2 reach = vec2(max(uSize.x * 0.3, 190.0), uSize.y * 0.62);
-    vec3 color = vec3(0.040, 0.042, 0.062);
-    color += vec3(0.400, 0.420, 0.900) * 0.62
-      * glow(p, vec2(0.74 + 0.10 * sin(t), 0.92 + 0.14 * cos(t * 0.8)), reach);
-    color += vec3(0.420, 0.480, 0.720) * 0.42
-      * glow(p, vec2(0.40 + 0.12 * cos(t * 0.7), 0.05 + 0.12 * sin(t)), reach);
-    color += vec3(0.330, 0.290, 0.760) * 0.36
-      * glow(p, vec2(0.06 + 0.08 * sin(t * 0.9 + 2.0), 0.80), reach * 0.8);
-    return color;
-  }
 
   // Scales a colour down until its luminance is within the limit for this spot.
   vec3 capped(vec3 color, float nearText) {
@@ -137,18 +124,15 @@ const GLASS_FRAGMENT = `
 
     // Uneven edges, the way a hand leaves them.
     float ragged = noise(p * 0.05) * 0.65 + noise(p * 0.16) * 0.35 - 0.5;
-    clear += ragged * 0.3 * smoothstep(0.0, 0.5, clear);
+    clear += ragged * 0.16 * smoothstep(0.0, 0.5, clear);
     float wiped = smoothstep(0.05, 0.95, clear);
 
-    vec3 behind = view(p);
     float dither = hash(gl_FragCoord.xy) - 0.5;
 
     float cloud = noise(p * 0.006 + 3.0) * 0.6 + noise(p * 0.019) * 0.4;
-    vec3 mist = mix(vec3(0.155, 0.185, 0.235), vec3(0.225, 0.262, 0.32), cloud);
+    vec3 mist = mix(vec3(0.185, 0.188, 0.192), vec3(0.262, 0.266, 0.27), cloud);
     // Frostier away from the text.
-    mist = mix(mist * 1.2 + 0.015, mist, grid.a);
-    // The glow fades out before it reaches the text, so the limit never shows.
-    mist += behind * mix(0.32, 0.1, grid.a);
+    mist = mix(mist * 1.28 + 0.02, mist, grid.a);
     // Turned, so the squares the beads sit in never line up into rows.
     float grain = beads(mat2(0.80, 0.60, -0.60, 0.80) * p, 3.2)
       + 0.8 * beads(mat2(0.39, -0.92, 0.92, 0.39) * p, 5.3);
@@ -156,9 +140,11 @@ const GLASS_FRAGMENT = `
 
     // Water gathers in a thin bright line where the mist stops.
     float rim = wiped * (1.0 - wiped) * 4.0;
-    vec3 color = mix(mist, behind + dither * 0.008, wiped) + rim * vec3(0.035, 0.042, 0.05);
+    float cover = 1.0 - wiped;
+    vec3 color = capped(mist, grid.a) * cover + rim * 0.02;
 
-    gl_FragColor = vec4(capped(color, grid.a), 1.0);
+    // See-through where it's wiped, so the page itself is what shows.
+    gl_FragColor = vec4(color, max(cover, rim * 0.02));
   }
 `;
 
@@ -203,16 +189,16 @@ const DROP_FRAGMENT = `
     float alpha = 1.0 - smoothstep(1.0 - edge, 1.0 + edge, d);
     if (alpha <= 0.0) discard;
 
-    // A drop is a tiny lens: it shows the view upside down.
-    vec3 color = view(vCenter - q * (vRadius * 14.0 + 40.0)) * 1.4;
+    // A drop is a tiny lens. It shows the dark page, lit along its lower edge.
+    vec3 color = vec3(0.075, 0.076, 0.08) + 0.09 * max(q.y, 0.0);
     float inside = clamp(1.0 - d * d, 0.0, 1.0);
-    color += vec3(0.38, 0.43, 0.50) * smoothstep(-0.1, 1.0, q.y) * (1.0 - inside * 0.6);
+    color += vec3(0.44, 0.445, 0.45) * smoothstep(-0.1, 1.0, q.y) * (1.0 - inside * 0.6);
     color *= mix(0.45, 1.0, smoothstep(0.0, 0.45, inside + max(q.y, 0.0) * 0.5));
     float glint = 1.0 - smoothstep(0.0, 0.34, length(q - vec2(-0.34, -0.42)));
     color += glint * 0.85;
 
     float nearText = texture2D(uGrid, (vCenter + offset) / uSize).a;
-    gl_FragColor = vec4(capped(color, nearText), alpha);
+    gl_FragColor = vec4(capped(color, nearText) * alpha, alpha);
   }
 `;
 
@@ -238,7 +224,7 @@ function buildProgram(
 
 /** Runs the glass until the returned function is called. */
 function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+  const gl = canvas.getContext("webgl", { antialias: false });
   if (!gl) return;
   const glass = buildProgram(gl, GLASS_VERTEX, GLASS_FRAGMENT);
   const water = buildProgram(gl, DROP_VERTEX, DROP_FRAGMENT);
@@ -265,11 +251,9 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   const positionAt = gl.getAttribLocation(glass, "aPosition");
-  const glassTime = gl.getUniformLocation(glass, "uTime");
-  const waterTime = gl.getUniformLocation(water, "uTime");
   const dropAt = gl.getAttribLocation(water, "aDrop");
   const shapeAt = gl.getAttribLocation(water, "aShape");
 
@@ -277,16 +261,21 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   let height = 0;
   let columns = 0;
   let rows = 0;
-  /** How clear each square is, from 0 (misted) to FULLY_CLEAR. */
+  /** How clear each square is, from 0 (misted) to 1, or TRAIL. */
   let clearness = new Float32Array(0);
+  /** How far along the wipe's path each square was last wiped, in px. */
+  let wipedAt = new Float32Array(0);
+  /** Length of everything wiped so far, and how far the front has got. */
+  let path = 0;
+  let front = 0;
+  /** Of the front, in px per second. Zero until it sets off. */
+  let frontSpeed = 0;
   /** What the shaders read: clearness, then closeness to text. */
   let gridPixels = new Uint8Array(0);
   let drops: Drop[] = [];
 
   let frame = 0;
   let last = performance.now();
-  /** Seconds the glow has been drifting. */
-  let time = 0;
   let visible = false;
   let untilNextDrip = 0.6;
   let pointer: { x: number; y: number } | null = null;
@@ -309,7 +298,10 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     });
   }
 
-  /** Clears a soft-edged line from a to b. Returns how much mist came off. */
+  /**
+   * Clears a soft-edged line from a to b, and marks it as wiped at that point of
+   * the path. Returns how much mist came off.
+   */
   function clearLine(
     ax: number,
     ay: number,
@@ -317,6 +309,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     by: number,
     radius: number,
     amount: number,
+    at: number,
   ) {
     let removed = 0;
     const fromX = Math.max(0, Math.floor((Math.min(ax, bx) - radius) / CELL));
@@ -334,11 +327,19 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
           by,
         );
         if (distance >= radius) continue;
-        const falloff = Math.min(1, (1 - distance / radius) * 3.2);
+        // Trails are only a few squares wide, so they need the softer edge.
+        const slope = amount === TRAIL ? 1.2 : 3.2;
+        const falloff = Math.min(1, (1 - distance / radius) * slope);
         const i = row * columns + column;
         const before = clearness[i];
-        clearness[i] = Math.max(before, amount * falloff);
-        removed += Math.min(1, clearness[i]) - Math.min(1, before);
+        // Drops don't change the order of glass that is waiting its turn.
+        if (amount === TRAIL && before > 0.5 && wipedAt[i] > front) continue;
+        const after = Math.max(before, amount * falloff);
+        clearness[i] = after;
+        removed += Math.max(0, Math.min(1, after) - before);
+        // A second wipe moves a spot to the back of the queue, but the faint
+        // edge of a stroke doesn't.
+        if (after > before || falloff === 1) wipedAt[i] = at;
       }
     }
     return removed;
@@ -351,10 +352,13 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     const tapped = !pointer;
     pointer = { x, y };
     const distance = Math.hypot(x - from.x, y - from.y);
-    effort += clearLine(from.x, from.y, x, y, radius, FULLY_CLEAR);
+    const before = path;
+    path += distance;
+    effort += clearLine(from.x, from.y, x, y, radius, 1, path);
     if (effort > enough) {
       effort = 0;
       rested = 0;
+      front = Math.min(front, before);
     }
 
     // The hand takes the water it passes over with it.
@@ -409,7 +413,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     drop.x += (Math.sin(drop.y * 0.045 + drop.seed * 40) * 0.2 +
         Math.sin(drop.y * 0.13 + drop.seed * 90) * 0.16) *
       step;
-    clearLine(fromX, fromY, drop.x, drop.y, drop.r + CELL, 0.95);
+    clearLine(fromX, fromY, drop.x, drop.y, drop.r + CELL * 1.6, TRAIL, NO_TURN);
 
     for (const other of drops) {
       if (other === drop || other.age < 0 || other.runs || other.r <= 0) continue;
@@ -437,22 +441,48 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (drop.r < 1.7) drop.runs = false;
   }
 
+  /** Starts the front where the oldest clear glass is. */
+  function sendFront() {
+    let oldest = path;
+    for (let i = 0; i < clearness.length; i++) {
+      if (clearness[i] > 0 && wipedAt[i] > front) {
+        oldest = Math.min(oldest, wipedAt[i]);
+      }
+    }
+    front = Math.max(front, oldest);
+    frontSpeed = Math.max(width / CROSSING_TIME, (path - front) / LONGEST_WAVE);
+  }
+
   /**
    * Lets mist return and drops age by the time that really passed. It isn't
    * capped like the motion is, so slow computers and pauses don't delay it.
    */
   function settle(seconds: number) {
-    const slowed = Math.min(seconds, Math.max(0, WIPING_PAUSE - rested));
+    const moving = seconds - Math.min(seconds, Math.max(0, WIPING_PAUSE - rested));
     rested += seconds;
     effort *= Math.exp(-seconds * 2);
-    const fade = (slowed * WIPING_PACE + seconds - slowed) / RETURN_TIME;
+    if (moving > 0) {
+      if (!frontSpeed) sendFront();
+      front += frontSpeed * moving;
+    } else {
+      frontSpeed = 0;
+    }
     let active = false;
     for (let i = 0; i < clearness.length; i++) {
       if (clearness[i] > 0) {
-        clearness[i] = Math.max(0, clearness[i] - fade);
+        // Only for the time since the front passed, in case this is a long step.
+        let passed = 0;
+        if (wipedAt[i] === NO_TURN) {
+          passed = seconds;
+        } else if (front > wipedAt[i]) {
+          passed = frontSpeed
+            ? Math.min(moving, (front - wipedAt[i]) / frontSpeed)
+            : seconds;
+        }
+        clearness[i] = Math.max(0, clearness[i] - passed / RETURN_TIME);
         active = true;
       }
-      gridPixels[i * 2] = Math.min(255, clearness[i] * 127.5);
+      gridPixels[i * 2] = clearness[i] * 127.5;
     }
     for (const drop of drops) drop.age += seconds;
     return active;
@@ -461,7 +491,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   /** Moves the water. */
   function flow(dt: number) {
     if (!reducedMotion.matches) {
-      time += dt;
       // Now and then a drop runs by itself, which hints that the glass is wet.
       untilNextDrip -= dt;
       if (untilNextDrip <= 0) {
@@ -504,7 +533,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
 
     gl.disable(gl.BLEND);
     gl.useProgram(glass);
-    gl.uniform1f(glassTime, time);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.enableVertexAttribArray(positionAt);
     gl.vertexAttribPointer(positionAt, 2, gl.FLOAT, false, 0, 0);
@@ -527,7 +555,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (!count) return;
     gl.enable(gl.BLEND);
     gl.useProgram(water);
-    gl.uniform1f(waterTime, time);
     gl.bindBuffer(gl.ARRAY_BUFFER, dropBuffer);
     gl.bufferSubData(
       gl.ARRAY_BUFFER,
@@ -604,6 +631,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       columns = Math.ceil(width / CELL);
       rows = Math.ceil(height / CELL);
       clearness = new Float32Array(columns * rows);
+      wipedAt = new Float32Array(columns * rows);
       gridPixels = new Uint8Array(columns * rows * 2);
       drops = [];
 
