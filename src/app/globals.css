@@ -198,7 +198,7 @@ html {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: linear-gradient(100deg, #434c5b, #4b5565 45%, #465062);
+  background: linear-gradient(100deg, #333b48, #3c4553 45%, #373f4e);
 }
 
 /* Light caught on the top edge of the pane. */

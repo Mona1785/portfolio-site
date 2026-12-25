@@ -19,7 +19,17 @@ const OPEN_CAP = 0.42;
 /** Size of one square of the mist grid, in CSS px. */
 const CELL = 4;
 /** Seconds for a fully wiped patch to steam up again. */
-const RETURN_TIME = 13;
+const RETURN_TIME = 17;
+/**
+ * While someone is wiping, and for this many seconds after, mist returns at only
+ * REST_RATE of its usual speed. That makes it possible to clear all of the glass
+ * and enjoy it for a moment.
+ */
+const REST_TIME = 2.5;
+const REST_RATE = 0.1;
+/** How far a wipe reaches from the cursor or finger, in CSS px. */
+const CURSOR_REACH = 70;
+const FINGER_REACH = 50;
 /** Above 1, so a wiped patch stays clear for a while before it mists over. */
 const FULLY_CLEAR = 1.7;
 const MAX_DROPS = 700;
@@ -126,11 +136,11 @@ const GLASS_FRAGMENT = `
     float dither = hash(gl_FragCoord.xy) - 0.5;
 
     float cloud = noise(p * 0.006 + 3.0) * 0.6 + noise(p * 0.019) * 0.4;
-    vec3 mist = mix(vec3(0.205, 0.245, 0.305), vec3(0.285, 0.33, 0.395), cloud);
+    vec3 mist = mix(vec3(0.155, 0.185, 0.235), vec3(0.225, 0.262, 0.32), cloud);
     // Frostier away from the text.
-    mist = mix(mist * 1.22 + 0.02, mist, grid.a);
+    mist = mix(mist * 1.2 + 0.015, mist, grid.a);
     // The glow fades out before it reaches the text, so the limit never shows.
-    mist += behind * mix(0.38, 0.1, grid.a);
+    mist += behind * mix(0.32, 0.1, grid.a);
     // Turned, so the squares the beads sit in never line up into rows.
     float grain = beads(mat2(0.80, 0.60, -0.60, 0.80) * p, 3.2)
       + 0.8 * beads(mat2(0.39, -0.92, 0.92, 0.39) * p, 5.3);
@@ -272,6 +282,8 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   let visible = false;
   let untilNextDrip = 0.6;
   let pointer: { x: number; y: number } | null = null;
+  /** Seconds since the last wipe. */
+  let rested = REST_TIME;
   let sinceBead = 0;
   let sinceRunner = 0;
 
@@ -322,6 +334,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   function wipe(x: number, y: number, radius: number) {
     const from = pointer ?? { x, y };
     pointer = { x, y };
+    rested = 0;
     const distance = Math.hypot(x - from.x, y - from.y);
     clearLine(from.x, from.y, x, y, radius, FULLY_CLEAR);
 
@@ -420,7 +433,9 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       }
     }
 
-    const fade = (dt * FULLY_CLEAR) / RETURN_TIME;
+    rested += dt;
+    const pace = rested < REST_TIME ? REST_RATE : 1;
+    const fade = (dt * pace * FULLY_CLEAR) / RETURN_TIME;
     let active = false;
     for (let i = 0; i < clearness.length; i++) {
       if (clearness[i] > 0) {
@@ -582,12 +597,17 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   function handlePointer(event: PointerEvent) {
     // Fingers are handled below: once a page scrolls, the browser stops sending
     // pointer events for them.
-    if (event.pointerType !== "touch") wipeAt(event.clientX, event.clientY, 44);
+    if (event.pointerType !== "touch") wipeAt(event.clientX, event.clientY, CURSOR_REACH);
   }
   function handleTouch(event: TouchEvent) {
     const touch = event.touches[0];
     if (event.type === "touchstart") pointer = null;
-    if (touch) wipeAt(touch.clientX, touch.clientY, 32);
+    if (touch) wipeAt(touch.clientX, touch.clientY, FINGER_REACH);
+  }
+  function handleLeave(event: PointerEvent) {
+    // Carries the wipe past the edge, so a quick exit leaves no mist behind.
+    handlePointer(event);
+    lift();
   }
   function lift() {
     pointer = null;
@@ -614,7 +634,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   // Passive, so wiping never holds up scrolling.
   const passive = { passive: true };
   host.addEventListener("pointermove", handlePointer, passive);
-  host.addEventListener("pointerleave", lift);
+  host.addEventListener("pointerleave", handleLeave);
   host.addEventListener("touchstart", handleTouch, passive);
   host.addEventListener("touchmove", handleTouch, passive);
   host.addEventListener("touchend", lift);
@@ -628,7 +648,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     sizes.disconnect();
     views.disconnect();
     host.removeEventListener("pointermove", handlePointer);
-    host.removeEventListener("pointerleave", lift);
+    host.removeEventListener("pointerleave", handleLeave);
     host.removeEventListener("touchstart", handleTouch);
     host.removeEventListener("touchmove", handleTouch);
     host.removeEventListener("touchend", lift);
