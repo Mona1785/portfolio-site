@@ -58,7 +58,7 @@ const WEBSITE_LAYOUTS = [
 export function GaiaRecruitmentSiteProject() {
   return (
     <>
-      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-16 sm:px-8 md:px-10 md:pt-24">
+      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate as="header" className="space-y-10">
             <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
