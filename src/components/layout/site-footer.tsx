@@ -9,7 +9,7 @@ export function SiteFooter({ tone = "light" }: { tone?: Tone }) {
     <footer id="contact" className={`text-white ${dark ? "border-t border-white/10" : "mt-8 bg-[#0c0c0c]"}`}>
       <div className={`mx-auto w-full px-5 pt-14 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8 md:px-10 ${dark ? "max-w-7xl" : "max-w-6xl"}`}>
         <p className="text-sm italic text-white/70">
-          Crafted in Figma. Built with Cursor.
+          Crafted in Figma. Built with Claude.
         </p>
 
         <div className="mt-10 flex flex-col gap-5 text-base">
