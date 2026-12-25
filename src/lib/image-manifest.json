@@ -453,6 +453,17 @@
       3840
     ]
   },
+  "/other-projects/Freakn_Fast/customer-flow-loop-poster.jpg": {
+    "base": "/optimized/customer-flow-loop-poster-074a6c6b02",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
   "/other-projects/Freakn_Fast/customer-tracking-order.avif": {
     "base": "/optimized/customer-tracking-order-f8373d29cd",
     "widths": [
@@ -477,6 +488,17 @@
       1920,
       2560,
       3840
+    ]
+  },
+  "/other-projects/Freakn_Fast/freakn-fast-loop-poster.jpg": {
+    "base": "/optimized/freakn-fast-loop-poster-49ab587fb4",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1280
     ]
   },
   "/other-projects/Freakn_Fast/high-fidelity-screens-ready-for-dev-hand-off.avif": {
@@ -542,6 +564,17 @@
       1920,
       2560,
       3840
+    ]
+  },
+  "/other-projects/Freakn_Fast/rider-flow-loop-poster.jpg": {
+    "base": "/optimized/rider-flow-loop-poster-2db6700b3b",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
     ]
   },
   "/other-projects/Freakn_Fast/sign-up-screens-v2.avif": {
@@ -761,17 +794,6 @@
       1920,
       2560,
       3840
-    ]
-  },
-  "/other-projects/freakn-fast.avif": {
-    "base": "/optimized/freakn-fast-3a96f048a7",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
     ]
   },
   "/other-projects/fundfluent.avif": {

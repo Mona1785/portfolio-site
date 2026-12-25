@@ -37,11 +37,15 @@ export const otherProjects: OtherProject[] = [
     slug: "freakn-fast-ios",
     brandName: "Freakn Fast",
     brandLogo: "/other-projects/FreaknFast_logo.svg",
+    coverWidth: 1280,
+    coverHeight: 640,
     title: "Food delivery app for iOS",
     description:
       "Designed a fast and intuitive food ordering experience for iOS.",
-    coverImage: "/other-projects/freakn-fast.avif",
-    coverImageAlt: "Freakn Fast food delivery app on iPhone mockups",
+    coverImage: "/other-projects/Freakn_Fast/freakn-fast-loop-poster.jpg",
+    coverImageAlt:
+      "Freakn Fast on three phones: choosing a store, waiting for an order as a rider, and tracking a delivery",
+    coverVideo: "/other-projects/Freakn_Fast/freakn-fast-loop.mp4",
   },
   {
     ...cover,
