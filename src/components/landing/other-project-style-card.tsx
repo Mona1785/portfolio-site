@@ -64,7 +64,7 @@ export function OtherProjectStyleCard({
       style={brandTint(brandName)}
       className="glass-card glass-card-top group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
     >
-      <div className="relative aspect-[2/1] w-full shrink-0 overflow-hidden bg-white/5">
+      <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden bg-white/5">
         <Image
           src={coverImage}
           alt={coverImageAlt}
