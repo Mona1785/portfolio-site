@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { InViewVideo } from "@/components/case-study/in-view-video";
 import { PictureBands } from "@/components/case-study/picture-bands";
 import { ScreenRow } from "@/components/case-study/screen-row";
@@ -9,13 +8,6 @@ import { getOtherProjectPageCarouselItems } from "@/data/other-projects-carousel
 
 const OVERVIEW =
   "Freakn Fast is a food delivery app for iOS focused on making ordering feel quick, clear, and intuitive. I designed and prototyped both the customer journey, from searching for food to checkout and rating, and the rider journey for picking up and delivering orders. I also delivered high-fidelity screens and a style guide with reusable components.";
-
-const COVER = {
-  src: "/other-projects/Freakn_Fast/freakfast-cover.avif",
-  alt: "Freakn Fast iOS food delivery mockups",
-  width: 5760,
-  height: 4096,
-} as const;
 
 const PROTOTYPE_VIDEOS = [
   {
@@ -116,22 +108,7 @@ export function FreaknFastIOSProject() {
             {OVERVIEW}
           </p>
         </Reveal>
-      </main>
-
-      <Reveal delay={80}>
-        <Image
-          src={COVER.src}
-          alt={COVER.alt}
-          width={COVER.width}
-          height={COVER.height}
-          priority
-          sizes="100vw"
-          className="h-auto w-full object-contain"
-        />
-      </Reveal>
-
-      <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-14 sm:px-8 md:px-10 md:pb-12 md:pt-16">
-        <section className="space-y-14">
+        <section className="mt-12 space-y-14 md:mt-16">
           {PROTOTYPE_VIDEOS.map((video) => (
             <Reveal key={video.src}>
               <InViewVideo {...video} width={1920} height={1080} />
