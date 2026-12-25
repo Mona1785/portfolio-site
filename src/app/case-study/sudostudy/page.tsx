@@ -10,14 +10,15 @@ import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { BeforeAfter } from "@/components/case-study/before-after";
 import { CountUp } from "@/components/case-study/count-up";
 import { FigmaBoard } from "@/components/case-study/figma-board";
+import { FlowDiagram } from "@/components/case-study/flow-diagram";
 import { InViewVideo } from "@/components/case-study/in-view-video";
 import { LitLines } from "@/components/case-study/lit-lines";
 import {
   CaseQuote,
   ImpactBox,
+  LabeledBlock,
   MoreDetail,
   SectionHeading,
-  StepImage,
   Wide,
 } from "@/components/case-study/case-study-ui";
 
@@ -192,13 +193,13 @@ export default async function SudoStudyCaseStudy({
               />
             </div>
             <div className="mt-8">
-              <MoreDetail summary="How I measured">
+              <LabeledBlock label="How I measured">
                 <p className="max-w-[38rem]">
                   I compared all active users in the ~2–4 weeks after release
                   with the 2–4 weeks before. There were no major promos or
                   unrelated product changes during this period.
                 </p>
-              </MoreDetail>
+              </LabeledBlock>
             </div>
           </Reveal>
 
@@ -313,23 +314,23 @@ export default async function SudoStudyCaseStudy({
               />
               <MoreDetail summary="Compare the old and new user flows">
                 <div className="grid items-start gap-10 sm:grid-cols-2">
-                  <StepImage
-                    src="/case-studies/sudostudy/old-onboarding-user-flow.png"
+                  <FlowDiagram
+                    src="/case-studies/sudostudy/old-onboarding-user-flow.svg"
                     alt="Old flow: the landing page leads to a Get Started modal or straight to the dashboard"
                     caption="Before"
+                    label="old user flow"
                     width={1493}
                     height={346}
                     maxWidth="25.8125rem"
-                    onPaper
                   />
-                  <StepImage
-                    src="/case-studies/sudostudy/new-onboarding-user-flow.png"
+                  <FlowDiagram
+                    src="/case-studies/sudostudy/new-onboarding-user-flow.svg"
                     alt="New flow: sign up, choose student or teacher, study level, subjects and school, then the dashboard"
                     caption="After"
+                    label="new user flow"
                     width={1040}
                     height={1088}
                     maxWidth="18.7367rem"
-                    onPaper
                   />
                 </div>
               </MoreDetail>

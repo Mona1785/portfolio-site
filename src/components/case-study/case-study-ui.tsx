@@ -8,7 +8,6 @@ export function StepImage({
   width,
   height,
   maxWidth,
-  onPaper = false,
 }: {
   src: string;
   alt: string;
@@ -16,8 +15,6 @@ export function StepImage({
   width: number;
   height: number;
   maxWidth?: string;
-  /** For drawings with dark ink and a see-through background. */
-  onPaper?: boolean;
 }) {
   return (
     <figure className="flex flex-col items-center gap-4 text-center text-white/60">
@@ -30,7 +27,7 @@ export function StepImage({
         width={width}
         height={height}
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
-        className={`h-auto w-full object-contain ${onPaper ? "paper p-5" : ""}`}
+        className="h-auto w-full object-contain"
         style={maxWidth ? { maxWidth } : undefined}
       />
     </figure>
