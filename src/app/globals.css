@@ -553,3 +553,65 @@ html {
     display: none;
   }
 }
+
+/* The homepage's left column stays put while the cards scroll. Browser windows
+   differ in height (Chrome's toolbars take more room than Safari's), so shorter
+   windows get tighter spacing instead of losing the effect. */
+@media (min-width: 64rem) {
+  .home-columns {
+    --intro-padding: 3rem;
+    /* The column's tallest height at this spacing. Update it if the headline,
+       logos or industries list grow. */
+    --intro-height: 641px;
+    padding-top: var(--intro-padding);
+  }
+
+  .home-intro {
+    position: sticky;
+    /* Rests where it starts, below the 88px header space. In a window too short
+       for all of it, it scrolls up until its end shows, then stays. */
+    top: min(88px + var(--intro-padding), 100vh - var(--intro-height) - 0.75rem);
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 789.98px) {
+  .home-columns {
+    --intro-padding: 1.5rem;
+    --intro-height: 613px;
+  }
+
+  .home-intro-block {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 739.98px) {
+  .home-columns {
+    --intro-padding: 1rem;
+    --intro-height: 517px;
+  }
+
+  .home-intro h1 {
+    font-size: 2.125rem;
+  }
+
+  .home-intro-block {
+    margin-top: 1.25rem;
+  }
+
+  .home-intro li {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .home-intro ul {
+    row-gap: 0.125rem;
+  }
+}
+
+/* The wider column fits the small headline on fewer lines. */
+@media (min-width: 80rem) and (max-height: 739.98px) {
+  .home-columns {
+    --intro-height: 481px;
+  }
+}
