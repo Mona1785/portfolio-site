@@ -84,8 +84,10 @@ const studies: Study[] = [
       </>
     ),
     href: "/case-study/parentify",
-    image: "/case-studies/cards/parentify.png",
-    imageAlt: "Parentify case study cover",
+    image: "/case-studies/cards/parentify-loop-poster.jpg",
+    imageAlt:
+      "The Parentify home screen, with a mood check-in and quizzes for parents",
+    video: "/case-studies/cards/parentify-loop.mp4",
   },
 ];
 
