@@ -160,8 +160,23 @@ export function HoverEnlarge({
 
   const close = useCallback((style: "shrink" | "fade" = "shrink") => {
     closeStyle.current = style;
-    const thumb = thumbRef.current?.getBoundingClientRect();
-    blocked.current = Boolean(thumb && isInside(cursor.current, thumb));
+    const isOnThumb = (point: Point) => {
+      const thumb = thumbRef.current?.getBoundingClientRect();
+      return Boolean(thumb && isInside(point, thumb));
+    };
+    blocked.current = isOnThumb(cursor.current);
+    if (blocked.current) {
+      // On the document, because a fast cursor can skip the thumbnail's own
+      // leave event.
+      const onMove = (event: globalThis.PointerEvent) => {
+        const point = { x: event.clientX, y: event.clientY };
+        if (isOnThumb(point)) return;
+        cursor.current = point;
+        blocked.current = false;
+        document.removeEventListener("pointermove", onMove);
+      };
+      document.addEventListener("pointermove", onMove);
+    }
     setPhase((now) => (now === "open" ? "closing" : now));
   }, []);
 
@@ -309,9 +324,9 @@ export function HoverEnlarge({
     setPhase("ready");
   };
 
-  const onThumbLeave = () => {
+  const onThumbLeave = (event: PointerEvent<HTMLDivElement>) => {
     if (phase === "open") return;
-    blocked.current = false;
+    cursor.current = { x: event.clientX, y: event.clientY };
     stopWaiting();
   };
 
