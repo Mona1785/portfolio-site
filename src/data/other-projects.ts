@@ -63,11 +63,15 @@ export const otherProjects: OtherProject[] = [
     slug: "fwiw-ios",
     brandName: "FWIW",
     brandLogo: "/other-projects/FWIW_logo.svg",
+    coverWidth: 1280,
+    coverHeight: 640,
     title: "Survey application app for iOS",
     description:
       "Designed a clear and intuitive survey experience for an iOS application.",
-    coverImage: "/other-projects/fwiw.avif",
-    coverImageAlt: "FWIW survey application on iPhone mockups",
+    coverImage: "/other-projects/FWIW/fwiw-loop-poster.jpg",
+    coverImageAlt:
+      "FWIW survey app on three iPhones: a hospitality survey, the survey list, and rewards",
+    coverVideo: "/other-projects/FWIW/fwiw-loop.mp4",
   },
   {
     ...cover,
