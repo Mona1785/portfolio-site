@@ -8,7 +8,16 @@ import { prefersReducedMotion } from "@/components/case-study/motion-ok";
  * while the card is on screen, and stays hidden until its first frame shows.
  * With reduced motion on, the still image stays until the visitor presses play.
  */
-export function CardVideo({ src, name }: { src: string; name: string }) {
+export function CardVideo({
+  src,
+  name,
+  outline = true,
+}: {
+  src: string;
+  name: string;
+  /** A thin edge for clips that sit straight on the page, not in a bordered card. */
+  outline?: boolean;
+}) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const stoppedByVisitor = useRef(false);
   const [started, setStarted] = useState(false);
@@ -57,10 +66,12 @@ export function CardVideo({ src, name }: { src: string; name: string }) {
         className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-300 ease-out group-hover:scale-105 ${started ? "opacity-100" : "opacity-0"}`}
       />
       {/* The clip has white scenes, so this keeps the card's edge visible. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_1px_rgba(21,21,21,0.1)]"
-      />
+      {outline ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_1px_rgba(21,21,21,0.1)]"
+        />
+      ) : null}
       {/* Sits above the link that covers the whole card. With a mouse, it shows
           on hover or keyboard focus while the clip plays. */}
       <button

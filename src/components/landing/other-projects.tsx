@@ -29,6 +29,7 @@ export function OtherProjects() {
               description={project.description}
               coverImage={project.coverImage}
               coverImageAlt={project.coverImageAlt}
+              coverVideo={project.coverVideo}
               ctaLabel="View project"
             />
           </Reveal>

@@ -6,6 +6,8 @@ export type OtherProject = {
   description: string;
   coverImage: string;
   coverImageAlt: string;
+  /** Silent loop for the homepage card; coverImage should match its first frame. */
+  coverVideo?: string;
   /** Intrinsic pixel size of coverImage (for layout / no cropping). */
   coverWidth: number;
   coverHeight: number;
@@ -20,12 +22,15 @@ export const otherProjects: OtherProject[] = [
     slug: "gaia-recruitment-site",
     brandName: "Gaia",
     brandLogo: "/other-projects/Gaia_logo.svg",
-    title: "Website design for a recruitment marketing platform",
+    coverWidth: 1280,
+    coverHeight: 640,
+    title: "SaaS dashboard and website for an AI recruitment platform",
     description:
-      "Designed a scalable website for an AI-powered recruitment marketing platform.",
-    coverImage: "/other-projects/gaia-1-website-design.avif",
+      "Designed Gaia’s SaaS product end to end, and a marketing site that cut bounce rate from 63.6% to 14.2%.",
+    coverImage: "/other-projects/Gaia/gaia-loop-poster.jpg",
     coverImageAlt:
-      "Gaia recruitment marketing platform website on desktop and mobile",
+      "Gaia's recruitment dashboard, with its marketing website beside it",
+    coverVideo: "/other-projects/Gaia/gaia-loop.mp4",
   },
   {
     ...cover,
