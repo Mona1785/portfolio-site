@@ -497,3 +497,62 @@ html {
   transition: transform 1200ms cubic-bezier(0.25, 1, 0.5, 1);
   transition-delay: calc(var(--order) * 90ms);
 }
+
+/* Testimonials: one slow loop made of two identical sets of cards. */
+.testimonials {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.testimonials-track {
+  animation: marqueeScroll 90s linear infinite;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.testimonials-track:active {
+  cursor: grabbing;
+}
+
+.testimonials[data-paused="true"] .testimonials-track,
+.testimonials-track:active {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .testimonials:hover .testimonials-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Without motion it is a plain row that scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .testimonials {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .testimonials-track {
+    animation: none;
+    touch-action: auto;
+    cursor: auto;
+  }
+
+  .testimonials-copy,
+  .testimonials-pause {
+    display: none;
+  }
+}
