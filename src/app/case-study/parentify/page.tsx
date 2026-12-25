@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import type React from "react";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -6,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
+import { CaseStudyCover } from "@/components/case-study/case-study-cover";
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { BeforeAfter } from "@/components/case-study/before-after";
 import { LitLines } from "@/components/case-study/lit-lines";
@@ -153,22 +153,14 @@ export default async function ParentifyCaseStudy({
       <SmoothScroll />
       <SiteHeader />
 
-      <Reveal immediate>
-        <div className="w-full bg-[#d9d9d9]">
-          <Image
-            src="/case-studies/Parentify/parentify-hero.png"
-            alt="Parentify app screens and brand"
-            width={5760}
-            height={1640}
-            priority
-            quality={90}
-            sizes="100vw"
-            className="h-auto w-full"
-          />
-        </div>
-      </Reveal>
+      <CaseStudyCover
+        name="Parentify"
+        video="/case-studies/cards/parentify-loop.mp4"
+        poster="/case-studies/cards/parentify-loop-poster.jpg"
+        alt="The Parentify home screen, with a mood check-in and quizzes for parents"
+      />
 
-      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-16 sm:px-8 md:px-10 md:pt-24">
+      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate delay={150} as="header" className="space-y-10">
             <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">

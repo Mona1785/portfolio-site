@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
+import { CaseStudyCover } from "@/components/case-study/case-study-cover";
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { BeforeAfter } from "@/components/case-study/before-after";
 import { CountUp } from "@/components/case-study/count-up";
@@ -157,22 +158,14 @@ export default async function SudoStudyCaseStudy({
       <SmoothScroll />
       <SiteHeader />
 
-      <Reveal immediate>
-        <div className="w-full bg-[#d9d9d9]">
-          <Image
-            src="/case-studies/sudostudy/hero.png"
-            alt="SudoStudy physics dashboard on an iPad"
-            width={9600}
-            height={2728}
-            priority
-            quality={90}
-            sizes="100vw"
-            className="h-auto w-full"
-          />
-        </div>
-      </Reveal>
+      <CaseStudyCover
+        name="SudoStudy"
+        video="/case-studies/cards/sudostudy-loop.mp4"
+        poster="/case-studies/cards/sudostudy-loop-poster.jpg"
+        alt="The redesigned SudoStudy Physics dashboard, with scores and recommended topics"
+      />
 
-      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-16 sm:px-8 md:px-10 md:pt-24">
+      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article>
           <Reveal immediate delay={150} as="header">
             <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">

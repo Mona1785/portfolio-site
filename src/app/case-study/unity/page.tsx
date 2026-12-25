@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
+import { CaseStudyCover } from "@/components/case-study/case-study-cover";
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { CountUp } from "@/components/case-study/count-up";
 import { FigmaBoard } from "@/components/case-study/figma-board";
@@ -68,21 +69,14 @@ export default async function UnityCaseStudy({
       <SmoothScroll />
       <SiteHeader />
 
-      <Reveal immediate>
-        <div className="w-full bg-[#d9d9d9]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/case-studies/UNATION/unation-hero.svg"
-            alt="UNATION Unity design system hero"
-            width={1440}
-            height={410}
-            className="mx-auto block h-auto w-full max-w-[90rem]"
-            decoding="async"
-          />
-        </div>
-      </Reveal>
+      <CaseStudyCover
+        name="UNATION"
+        video="/case-studies/cards/unation-loop.mp4"
+        poster="/case-studies/cards/unation-loop-poster.jpg"
+        alt="The Unity design system on desktop beside UNATION's redesigned create event screen on a phone"
+      />
 
-      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-16 sm:px-8 md:px-10 md:pt-24">
+      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate delay={150} as="header" className="space-y-10">
             <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
