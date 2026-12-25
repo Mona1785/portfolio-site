@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CardVideo } from "@/components/landing/card-video";
+import { CardMedia } from "@/components/landing/card-media";
 import { Reveal } from "@/components/landing/reveal";
 import { brandTint } from "@/lib/brand-tint";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
@@ -107,29 +107,6 @@ export function getStudy(href: string): Study {
   return study;
 }
 
-function CardMedia({ study }: { study: Study }) {
-  return (
-    <div
-      className={`relative w-full overflow-hidden rounded-xl bg-white/5 ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
-    >
-      <Image
-        src={study.coverImage}
-        alt={study.coverImageAlt}
-        fill
-        sizes="(max-width: 640px) 100vw, 320px"
-        className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-      />
-      {study.coverVideo ? (
-        <CardVideo src={study.coverVideo} name={study.brandName} outline={false} />
-      ) : null}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
-      />
-    </div>
-  );
-}
-
 function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
     <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
@@ -155,7 +132,17 @@ function StudyCard({ study }: { study: Study }) {
     <article
       style={brandTint(study.brandName)}
       className="glass-card group relative grid grid-cols-1 gap-5 rounded-[1.25rem] p-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:items-center sm:gap-7 sm:p-5">
-      <CardMedia study={study} />
+      <CardMedia
+        href={study.href}
+        name={study.brandName}
+        image={study.coverImage}
+        imageAlt={study.coverImageAlt}
+        video={study.coverVideo}
+        shape={study.shape}
+        className={`rounded-xl ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
+        sizes="(max-width: 640px) 100vw, 320px"
+        outline
+      />
 
       <div className="px-1 pb-2 sm:px-0 sm:py-1 sm:pr-2">
         <div className="flex items-center gap-2">

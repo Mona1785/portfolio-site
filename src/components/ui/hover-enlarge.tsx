@@ -95,6 +95,8 @@ type Props = {
    * click or tap on the thumbnail opens the panel, and one on the panel closes it.
    */
   href?: string;
+  /** Passed to that link. False skips Next's own scroll to the top. */
+  scroll?: boolean;
   /** Classes for the thumbnail. */
   className?: string;
   /** Classes for the enlarged panel, such as its background and padding. */
@@ -113,6 +115,7 @@ export function HoverEnlarge({
   ratio,
   enlarged,
   href,
+  scroll = true,
   className = "",
   panelClassName = "bg-[#111114]",
   children,
@@ -160,8 +163,23 @@ export function HoverEnlarge({
 
   const close = useCallback((style: "shrink" | "fade" = "shrink") => {
     closeStyle.current = style;
-    const thumb = thumbRef.current?.getBoundingClientRect();
-    blocked.current = Boolean(thumb && isInside(cursor.current, thumb));
+    const isOnThumb = (point: Point) => {
+      const thumb = thumbRef.current?.getBoundingClientRect();
+      return Boolean(thumb && isInside(point, thumb));
+    };
+    blocked.current = isOnThumb(cursor.current);
+    if (blocked.current) {
+      // On the document, because a fast cursor can skip the thumbnail's own
+      // leave event.
+      const onMove = (event: globalThis.PointerEvent) => {
+        const point = { x: event.clientX, y: event.clientY };
+        if (isOnThumb(point)) return;
+        cursor.current = point;
+        blocked.current = false;
+        document.removeEventListener("pointermove", onMove);
+      };
+      document.addEventListener("pointermove", onMove);
+    }
     setPhase((now) => (now === "open" ? "closing" : now));
   }, []);
 
@@ -258,6 +276,13 @@ export function HoverEnlarge({
     const onScroll = () => {
       if (Math.abs(window.scrollY - startY) > SCROLL_PX) close("fade");
     };
+    // A carousel under the panel can't scroll until it closes, so watch the
+    // wheel itself for sideways scrolling.
+    let sideways = 0;
+    const onWheel = (event: WheelEvent) => {
+      sideways += event.shiftKey ? event.deltaY || event.deltaX : event.deltaX;
+      if (Math.abs(sideways) > SCROLL_PX) close("fade");
+    };
     const onResize = () => close("fade");
 
     const root = document.documentElement;
@@ -266,6 +291,7 @@ export function HoverEnlarge({
     document.addEventListener("keydown", onKey);
     document.addEventListener("focusin", onFocus);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("pointermove", onMove);
@@ -273,15 +299,26 @@ export function HoverEnlarge({
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("focusin", onFocus);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
     };
   }, [phase, box, close]);
 
-  // Scrolling the page under a still cursor isn't resting on the thumbnail.
+  // A thumbnail moving under the cursor, with the page or in a carousel, isn't
+  // being rested on.
   useEffect(() => {
     if (phase !== "ready") return;
-    window.addEventListener("scroll", stopWaiting, { passive: true });
-    return () => window.removeEventListener("scroll", stopWaiting);
+    const onScroll = (event: Event) => {
+      if ((event.target as Node).contains(thumbRef.current)) stopWaiting();
+    };
+    const options = { passive: true, capture: true };
+    document.addEventListener("scroll", onScroll, options);
+    // Turning the wheel means scrolling, even before anything has moved.
+    document.addEventListener("wheel", stopWaiting, options);
+    return () => {
+      document.removeEventListener("scroll", onScroll, options);
+      document.removeEventListener("wheel", stopWaiting, options);
+    };
   }, [phase, stopWaiting]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -309,9 +346,9 @@ export function HoverEnlarge({
     setPhase("ready");
   };
 
-  const onThumbLeave = () => {
+  const onThumbLeave = (event: PointerEvent<HTMLDivElement>) => {
     if (phase === "open") return;
-    blocked.current = false;
+    cursor.current = { x: event.clientX, y: event.clientY };
     stopWaiting();
   };
 
@@ -342,12 +379,14 @@ export function HoverEnlarge({
         {children}
         {href ? (
           // The card's own link is the one keyboards and screen readers use.
+          // This sits just above it, so the mouse can reach the thumbnail.
           <Link
             href={href}
+            scroll={scroll}
             aria-hidden="true"
             tabIndex={-1}
             draggable={false}
-            className="absolute inset-0 z-10"
+            className="absolute inset-0 z-[15]"
           />
         ) : null}
         <button
@@ -379,7 +418,7 @@ export function HoverEnlarge({
         role="dialog"
         aria-label={label}
         onClick={onLayerClick}
-        className={`fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-white ${isOpen ? "" : "pointer-events-none"}`}
+        className={`fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden overscroll-x-contain border-0 bg-transparent p-0 text-white ${isOpen ? "" : "pointer-events-none"}`}
       >
         <div ref={dimRef} className="absolute inset-0 bg-[#08080a]/85" />
         <div
@@ -394,6 +433,7 @@ export function HoverEnlarge({
             <Link
               ref={linkRef}
               href={href}
+              scroll={scroll}
               aria-hidden="true"
               tabIndex={-1}
               draggable={false}

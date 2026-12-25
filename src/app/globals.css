@@ -636,6 +636,71 @@ html:has(.contact-dialog[open]) {
   }
 }
 
+/* "Explore more": runs to both screen edges like the testimonials, but rests
+   with the first card under the heading. Only an edge with more cards past it
+   fades. */
+@property --fade-left {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --fade-right {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.explore-more {
+  /* Matches the heading: a 72rem column with 1.25, 2 or 2.5rem of padding. */
+  --page-padding: 1.25rem;
+  --edge: calc(max(0px, (100% - 72rem) / 2) + var(--page-padding));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent
+  );
+  transition:
+    --fade-left 250ms ease-out,
+    --fade-right 250ms ease-out;
+}
+
+.explore-more::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-more[data-more-left="true"] {
+  --fade-left: 6%;
+}
+
+.explore-more[data-more-right="true"] {
+  --fade-right: 6%;
+}
+
+@media (min-width: 40rem) {
+  .explore-more {
+    --page-padding: 2rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .explore-more {
+    --page-padding: 2.5rem;
+  }
+}
+
 /* The homepage's left column stays put while the cards scroll. Browser windows
    differ in height (Chrome's toolbars take more room than Safari's), so shorter
    windows get tighter spacing instead of losing the effect. */

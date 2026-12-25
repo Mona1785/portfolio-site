@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { prefersReducedMotion } from "@/components/case-study/motion-ok";
 
 /**
@@ -12,37 +12,40 @@ export function CardVideo({
   src,
   name,
   outline = true,
+  videoRef,
 }: {
   src: string;
   name: string;
   /** A thin edge for clips that sit straight on the page, not in a bordered card. */
   outline?: boolean;
+  /** For a parent that enlarges the clip. `data-stopped` on it says if the visitor paused it. */
+  videoRef?: RefObject<HTMLVideoElement | null>;
 }) {
-  const ref = useRef<HTMLVideoElement | null>(null);
-  const stoppedByVisitor = useRef(false);
+  const ownRef = useRef<HTMLVideoElement>(null);
+  const ref = videoRef ?? ownRef;
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (prefersReducedMotion()) stoppedByVisitor.current = true;
+    if (prefersReducedMotion()) video.dataset.stopped = "true";
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) video.pause();
-        else if (!stoppedByVisitor.current) video.play().catch(() => {});
+        else if (video.dataset.stopped !== "true") video.play().catch(() => {});
       },
       { threshold: 0.35 },
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [ref]);
 
   const toggle = () => {
     const video = ref.current;
     if (!video) return;
-    stoppedByVisitor.current = !video.paused;
+    video.dataset.stopped = String(!video.paused);
     if (video.paused) video.play().catch(() => {});
     else video.pause();
   };
@@ -76,6 +79,7 @@ export function CardVideo({
           on hover or keyboard focus while the clip plays. */}
       <button
         type="button"
+        data-no-enlarge
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${name} video`}
         className={`absolute top-1.5 right-1.5 z-20 grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-opacity duration-200 ${playing ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100" : ""}`}

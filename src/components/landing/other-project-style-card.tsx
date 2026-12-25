@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CardVideo } from "@/components/landing/card-video";
+import { CardMedia } from "@/components/landing/card-media";
 import { brandTint } from "@/lib/brand-tint";
 import { landingPillCtaButtonClass } from "@/components/landing/pill-cta-button";
 
@@ -17,6 +17,8 @@ export type OtherProjectStyleCardProps = {
   coverImageAlt: string;
   /** Silent loop that plays over `coverImage`, which should match its first frame. */
   coverVideo?: string;
+  /** Shape of the clip. The card crops it, and the enlarged view shows all of it. */
+  coverShape: "4:3" | "2:1";
   /** Heading line clamp; defaults to 3. */
   headingMaxLines?: 2 | 3;
   /**
@@ -54,6 +56,7 @@ export function OtherProjectStyleCard({
   coverImage,
   coverImageAlt,
   coverVideo,
+  coverShape,
   headingMaxLines = 3,
   scroll = true,
 }: OtherProjectStyleCardProps) {
@@ -62,18 +65,17 @@ export function OtherProjectStyleCard({
       style={brandTint(brandName)}
       className="glass-card glass-card-top group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
     >
-      <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden bg-white/5">
-        <Image
-          src={coverImage}
-          alt={coverImageAlt}
-          fill
-          sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 300px"
-          className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-        />
-        {coverVideo ? (
-          <CardVideo src={coverVideo} name={brandName} outline={false} />
-        ) : null}
-      </div>
+      <CardMedia
+        href={href}
+        name={brandName}
+        image={coverImage}
+        imageAlt={coverImageAlt}
+        video={coverVideo}
+        shape={coverShape}
+        className="aspect-[3/2] shrink-0"
+        sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 300px"
+        scroll={scroll}
+      />
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-6 pt-7 pb-[30px] sm:px-7 sm:pt-8">
         <div className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden">
           {hideBrand ? null : <BrandChip logo={brandLogo} name={brandName} />}

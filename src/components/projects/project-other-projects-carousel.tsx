@@ -143,28 +143,29 @@ export function ProjectOtherProjectsCarousel({ items }: Props) {
               </div>
             ) : null}
           </div>
+        </div>
 
-          <div
-            ref={scrollRef}
-            className="snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden w-[calc(100%+1.25rem)] sm:w-[calc(100%+2rem)] md:w-[calc(100%+2.5rem)] min-[72rem]:w-[calc(100vw-(100vw-72rem)/2-2.5rem)]"
-          >
-            <ul className="flex flex-nowrap items-stretch gap-4 pb-4">
-              {items.map((item, index) => (
-                <li
-                  key={`${item.href}-${item.title}`}
-                  className="flex min-h-0 w-[min(78vw,300px)] shrink-0 snap-start flex-col overflow-hidden"
+        <div
+          ref={scrollRef}
+          data-more-left={canLeft}
+          data-more-right={canRight}
+          className="explore-more snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain pb-2"
+        >
+          <ul className="flex w-max flex-nowrap items-stretch gap-4 pb-4">
+            {items.map((item, index) => (
+              <li
+                key={`${item.href}-${item.title}`}
+                className="flex min-h-0 w-[min(78vw,300px)] shrink-0 snap-start flex-col overflow-hidden"
+              >
+                <Reveal
+                  delay={60 + index * 40}
+                  className="flex min-h-0 flex-1 flex-col"
                 >
-                  <Reveal
-                    delay={60 + index * 40}
-                    className="flex min-h-0 flex-1 flex-col"
-                  >
-                      <OtherProjectStyleCard {...item} scroll={false} />
-                  </Reveal>
-                </li>
-              ))}
-              <li className="w-5 shrink-0" aria-hidden />
-            </ul>
-          </div>
+                  <OtherProjectStyleCard {...item} scroll={false} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
