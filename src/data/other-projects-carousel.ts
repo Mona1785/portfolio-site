@@ -9,9 +9,9 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
     brandName: "SudoStudy",
     brandLogo: "/logos/sudostudy-brand.svg",
     title:
-      "Redesigning SudoStudy; an AI-powered Ed-tech platform, to help students study smarter",
+      "Redesigning SudoStudy, an AI-powered ed-tech platform, to help students study smarter",
     description:
-      "Led the full redesign from research to UI—stronger engagement, longer sessions, and fewer first-session exits.",
+      "Led the full redesign from research to UI – stronger engagement, longer sessions, and fewer first-session exits.",
     ...caseStudyCovers.sudostudy,
     headingMaxLines: 2,
   },
@@ -20,9 +20,9 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
     brandName: "UNATION",
     brandLogo: "/logos/unation-brand.svg",
     title:
-      "Solving fragmentation with the Unity Design System for UNATION; an event discovery platform",
+      "Solving fragmentation with the Unity Design System for UNATION, an event discovery platform",
     description:
-      "Unity Design System, redesigned flows, PWAs, and Experiences—faster publishing, stronger engagement, and new revenue.",
+      "Unity Design System, redesigned flows, PWAs, and Experiences – faster publishing, stronger engagement, and new revenue.",
     ...caseStudyCovers.unation,
     headingMaxLines: 2,
   },

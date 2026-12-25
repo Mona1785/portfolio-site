@@ -68,7 +68,7 @@ export const otherProjects: OtherProject[] = [
     brandLogo: "/other-projects/FWIW_logo.svg",
     coverWidth: 1280,
     coverHeight: 640,
-    title: "Survey application app for iOS",
+    title: "Survey app for iOS",
     description:
       "Designed a clear and intuitive survey experience for an iOS application.",
     coverImage: "/other-projects/FWIW/fwiw-loop-poster.jpg",

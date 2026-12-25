@@ -130,16 +130,6 @@
       2322
     ]
   },
-  "/case-studies/sudostudy/new-onboarding-user-flow.png": {
-    "base": "/optimized/new-onboarding-user-flow-ff3d62fafd",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1040
-    ]
-  },
   "/case-studies/sudostudy/new-practice-mode.png": {
     "base": "/optimized/new-practice-mode-b8c820cdd1",
     "widths": [
@@ -186,17 +176,6 @@
       1200,
       1920,
       2323
-    ]
-  },
-  "/case-studies/sudostudy/old-onboarding-user-flow.png": {
-    "base": "/optimized/old-onboarding-user-flow-8ba70fe28d",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1493
     ]
   },
   "/case-studies/sudostudy/old-practice-mode.png": {

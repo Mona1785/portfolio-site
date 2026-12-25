@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MobileNav } from "@/components/landing/mobile-nav";
+import { ContactButton, ContactDialog } from "@/components/layout/contact-dialog";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 
 export function SiteHeader() {
@@ -17,7 +18,7 @@ export function SiteHeader() {
           >
             <Image
               src="/mona.avif"
-              alt="Mona profile"
+              alt="Mona’s profile photo"
               width={600}
               height={600}
               className="h-10 w-10 rounded-full object-cover"
@@ -28,12 +29,6 @@ export function SiteHeader() {
             </span>
           </Link>
           <nav className="hidden items-center justify-center gap-8 text-sm font-medium md:flex">
-            <Link
-              href="/#work"
-              className="transition-colors hover:text-[#A5AAFF] active:font-bold"
-            >
-              Work
-            </Link>
             <a
               href="https://www.linkedin.com/in/mominarehman/"
               target="_blank"
@@ -43,17 +38,13 @@ export function SiteHeader() {
               LinkedIn
             </a>
           </nav>
-          <a
-            href="mailto:info@hello-mona.com"
-            className="hidden h-10 items-center justify-self-end rounded-full bg-foreground px-4 text-sm font-medium text-[#151515] transition hover:bg-white hover:text-[#1A25C5] active:font-bold md:inline-flex"
-          >
-            Contact me
-          </a>
+          <ContactButton className="hidden h-10 items-center justify-self-end rounded-full bg-foreground px-4 text-sm font-medium text-[#151515] transition hover:bg-white hover:text-[#1A25C5] active:font-bold md:inline-flex" />
           <div className="justify-self-end md:hidden">
             <MobileNav />
           </div>
         </div>
       </header>
+      <ContactDialog />
       <div aria-hidden="true" className="h-[88px]" />
     </>
   );

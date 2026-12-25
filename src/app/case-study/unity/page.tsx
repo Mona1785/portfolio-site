@@ -8,8 +8,8 @@ import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { CountUp } from "@/components/case-study/count-up";
 import { FigmaBoard } from "@/components/case-study/figma-board";
 import { InViewVideo } from "@/components/case-study/in-view-video";
-import { LitLines } from "@/components/case-study/lit-lines";
 import { ScreenRow } from "@/components/case-study/screen-row";
+import { UnityShift } from "@/components/case-study/unity-shift";
 import {
   Divider,
   ImpactBox,
@@ -69,9 +69,9 @@ export default async function UnityCaseStudy({
 
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
-          <Reveal immediate delay={150} as="header" className="space-y-10">
+          <Reveal immediate delay={150} as="header" className="mb-0 space-y-10">
             <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Solving fragmentation with the Unity Design System for UNATION; an
+              Solving fragmentation with the Unity Design System for UNATION, an
               event discovery platform
             </h1>
 
@@ -88,7 +88,7 @@ export default async function UnityCaseStudy({
               <ul className="mt-2 list-disc space-y-1 pl-6 marker:text-white/40">
                 <li>Reduce friction in event creation flow</li>
                 <li>Lift cross-platform engagement</li>
-                <li>Launch a new revenue surface; &lsquo;Experiences&rsquo;</li>
+                <li>Launch a new revenue surface: &lsquo;Experiences&rsquo;</li>
                 <li>Reduce design/dev rework</li>
               </ul>
             </div>
@@ -103,61 +103,27 @@ export default async function UnityCaseStudy({
             </div>
 
             <p className="text-base leading-7 text-white/75">
-              Unity design system adopted by design and engineering, cutting
-              rework, speeding handoff, and quicker QA.
+              Unity Design System adopted by design and engineering, cutting
+              rework, speeding up handoff, and making QA quicker.
             </p>
           </Reveal>
 
           <Divider />
 
-          <LitLines
-            className="space-y-6 text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem] md:space-y-8"
-            lines={[
-              "Most creators built events on their phones. The creation screen had become a single, endless form.",
-              "New fields kept being bolted on. No progress indicator. Confusing links out to other pages.",
-              "People abandoned drafts or opened support tickets. Our local community managers confirmed the pain.",
-            ]}
-          />
-
           <Reveal>
-            <section className="space-y-6">
-              <SectionHeading>What I walked into</SectionHeading>
-              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
-                <li>
-                  Fragmentation everywhere. Multiple designers over time, no
-                  shared tokens, inconsistent components across web, iOS, and
-                  Android. Disorganized Figma files. Hard to scale, hard to hand
-                  off.
-                </li>
-                <li>
-                  Event creation caused cognitive overload. Long form. Unclear
-                  navigation. No accessibility guardrails. Users dropped midway.
-                </li>
-                <li>
-                  Slow delivery. Higher support/design overhead. Lower trust and
-                  engagement.
-                </li>
-              </ul>
+            <section className="space-y-8">
+              <SectionHeading>What I walked into, and the bet</SectionHeading>
+              <UnityShift />
             </section>
           </Reveal>
-
-          <LitLines
-            className="text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem]"
-            lines={[
-              "The bet:",
-              "If we unify the system and redesign event creation around progressive disclosure and clear copy, creators will finish faster and number of support tickets will decrease.",
-            ]}
-          />
 
           <Reveal>
             <section className="space-y-4">
               <SectionHeading>My role and how we worked</SectionHeading>
               <Prose>
                 <p>
-                  I led research, IA, UI, prototypes, and dev handoff. Weekly
-                  design reviews with PM (and often the CTO). Mid-sprint
-                  check-ins with engineers to spot blockers early. I also helped
-                  write user stories to keep delivery smooth.
+                  I led research, IA, UI, prototypes, and dev handoff, with
+                  weekly design reviews and mid-sprint check-ins with engineers.
                 </p>
               </Prose>
             </section>
@@ -195,17 +161,17 @@ export default async function UnityCaseStudy({
 
           <section className="space-y-10">
             <Reveal className="space-y-10">
-              <SubHeading>Unity Design System - the foundation</SubHeading>
+              <SubHeading>Unity Design System – the foundation</SubHeading>
 
               <LabeledBlock label="What I shipped">
                 <ul className="list-disc space-y-2 pl-6 marker:text-white/40">
                   <li>
-                    Tokens: brand, text, background, status colors; typography;
+                    Tokens: brand, text, background, status colours; typography;
                     iconography.
                   </li>
                   <li>
                     Components: alerts, buttons, forms, dropdowns, search, grid
-                    system; platforms organized by Desktop/iOS/Android.
+                    system; platforms organised by Desktop/iOS/Android.
                   </li>
                   <li>
                     Documentation & governance: published on ZeroHeight with
@@ -228,7 +194,7 @@ export default async function UnityCaseStudy({
                 <InViewVideo
                   src="/case-studies/UNATION/unity-design-system-loop.mp4"
                   poster="/case-studies/UNATION/unity-design-system-loop-poster.jpg"
-                  label="Video walkthrough of the Unity design system prototype"
+                  label="Video walkthrough of the Unity Design System prototype"
                   width={1920}
                   height={1080}
                 />
@@ -239,7 +205,7 @@ export default async function UnityCaseStudy({
           <section className="space-y-10">
             <Reveal className="space-y-10">
               <SubHeading>
-                Event creation - from endless form to guided steps
+                Event creation – from endless form to guided steps
               </SubHeading>
 
               <div>
@@ -256,7 +222,7 @@ export default async function UnityCaseStudy({
               <ScreenRow
                 src="/case-studies/UNATION/old-single-page-event-form.png"
                 alt="Old single-page UNATION event creation form"
-                caption="Old single page event form"
+                caption="Old single-page event form"
                 width={3200}
                 height={2078}
                 cuts={[1058, 2140]}
@@ -266,7 +232,7 @@ export default async function UnityCaseStudy({
             <Wide>
               <ScreenRow
                 src="/case-studies/UNATION/paper-mockups-create-event-flow.png"
-                alt="Paper mockups of main screens and create an event flow"
+                alt="Paper mockups of main screens and the ‘create an event’ flow"
                 caption="Paper mockups of main screens and ‘create an event’ flow"
                 width={3200}
                 height={1510}
@@ -321,7 +287,7 @@ export default async function UnityCaseStudy({
                   To reach creators on the go and reduce cost, we shipped a PWA
                   and updated iOS/Android apps to the Unity system so the event
                   creation flow feels the same on phone and desktop. This
-                  resulted in 18% lift in engagement in the post-launch window.
+                  resulted in an 18% lift in engagement in the post-launch window.
                 </p>
               </Prose>
             </section>
@@ -347,13 +313,13 @@ export default async function UnityCaseStudy({
               <SectionHeading>Outcomes and measurement</SectionHeading>
               <ImpactBoxes />
               <p className="text-base leading-7 text-white/75">
-                Unity design system adopted by design and engineering, cutting
-                rework, speeding handoff, and quicker QA.
+                Unity Design System adopted by design and engineering, cutting
+                rework, speeding up handoff, and making QA quicker.
               </p>
               <LabeledBlock label="How I measured">
                 <ul className="list-disc space-y-2 pl-6 marker:text-white/40">
-                  <li>Post-release window: ~2-4 weeks, all active users.</li>
-                  <li>Baseline: the prior 2-4 weeks.</li>
+                  <li>Post-release window: ~2–4 weeks, all active users.</li>
+                  <li>Baseline: the prior 2–4 weeks.</li>
                   <li>
                     No major promos or unrelated product changes during this
                     period.

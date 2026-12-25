@@ -28,7 +28,7 @@ const FACTS = [
 const DASHBOARD_POINTS = [
   {
     title: "Results first",
-    body: "Applications, cost per application and cost per hire sit at the top, with the best performing campaigns right below.",
+    body: "Applications, cost per application and cost per hire sit at the top, with the best-performing campaigns right below.",
   },
   {
     title: "Detail on request",
@@ -62,7 +62,7 @@ export function GaiaRecruitmentSiteProject() {
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate as="header" className="space-y-10">
             <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Designing Gaia end to end; an{" "}
+              Designing Gaia end to end: an{" "}
               <span className="whitespace-nowrap">AI-powered</span> recruitment
               platform, from SaaS dashboard to marketing website
             </h1>
