@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
-import { CaseStudyCover } from "@/components/case-study/case-study-cover";
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { BeforeAfter } from "@/components/case-study/before-after";
 import { LitLines } from "@/components/case-study/lit-lines";
@@ -152,13 +151,6 @@ export default async function ParentifyCaseStudy({
       <InstantScrollTop />
       <SmoothScroll />
       <SiteHeader />
-
-      <CaseStudyCover
-        name="Parentify"
-        video="/case-studies/cards/parentify-loop.mp4"
-        poster="/case-studies/cards/parentify-loop-poster.jpg"
-        alt="The Parentify home screen, with a mood check-in and quizzes for parents"
-      />
 
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">

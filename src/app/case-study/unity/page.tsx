@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
-import { CaseStudyCover } from "@/components/case-study/case-study-cover";
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { CountUp } from "@/components/case-study/count-up";
 import { FigmaBoard } from "@/components/case-study/figma-board";
@@ -68,13 +67,6 @@ export default async function UnityCaseStudy({
       <InstantScrollTop />
       <SmoothScroll />
       <SiteHeader />
-
-      <CaseStudyCover
-        name="UNATION"
-        video="/case-studies/cards/unation-loop.mp4"
-        poster="/case-studies/cards/unation-loop-poster.jpg"
-        alt="The Unity design system on desktop beside UNATION's redesigned create event screen on a phone"
-      />
 
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">

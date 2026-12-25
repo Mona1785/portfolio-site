@@ -8,15 +8,7 @@ import { prefersReducedMotion } from "@/components/case-study/motion-ok";
  * while the card is on screen, and stays hidden until its first frame shows.
  * With reduced motion on, the still image stays until the visitor presses play.
  */
-export function CardVideo({
-  src,
-  name,
-  zoomOnHover = true,
-}: {
-  src: string;
-  name: string;
-  zoomOnHover?: boolean;
-}) {
+export function CardVideo({ src, name }: { src: string; name: string }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const stoppedByVisitor = useRef(false);
   const [started, setStarted] = useState(false);
@@ -62,7 +54,7 @@ export function CardVideo({
           setPlaying(true);
         }}
         onPause={() => setPlaying(false)}
-        className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-300 ease-out ${zoomOnHover ? "group-hover:scale-105" : ""} ${started ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-300 ease-out group-hover:scale-105 ${started ? "opacity-100" : "opacity-0"}`}
       />
       {/* The clip has white scenes, so this keeps the card's edge visible. */}
       <span
