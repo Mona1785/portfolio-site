@@ -15,6 +15,7 @@ import { LitLines } from "@/components/case-study/lit-lines";
 import {
   CaseQuote,
   ImpactBox,
+  LabeledBlock,
   MoreDetail,
   SectionHeading,
   StepImage,
@@ -192,13 +193,13 @@ export default async function SudoStudyCaseStudy({
               />
             </div>
             <div className="mt-8">
-              <MoreDetail summary="How I measured">
+              <LabeledBlock label="How I measured">
                 <p className="max-w-[38rem]">
                   I compared all active users in the ~2–4 weeks after release
                   with the 2–4 weeks before. There were no major promos or
                   unrelated product changes during this period.
                 </p>
-              </MoreDetail>
+              </LabeledBlock>
             </div>
           </Reveal>
 
@@ -314,7 +315,7 @@ export default async function SudoStudyCaseStudy({
               <MoreDetail summary="Compare the old and new user flows">
                 <div className="grid items-start gap-10 sm:grid-cols-2">
                   <StepImage
-                    src="/case-studies/sudostudy/old-onboarding-user-flow.png"
+                    src="/case-studies/sudostudy/old-onboarding-user-flow.svg"
                     alt="Old flow: the landing page leads to a Get Started modal or straight to the dashboard"
                     caption="Before"
                     width={1493}
@@ -323,7 +324,7 @@ export default async function SudoStudyCaseStudy({
                     onPaper
                   />
                   <StepImage
-                    src="/case-studies/sudostudy/new-onboarding-user-flow.png"
+                    src="/case-studies/sudostudy/new-onboarding-user-flow.svg"
                     alt="New flow: sign up, choose student or teacher, study level, subjects and school, then the dashboard"
                     caption="After"
                     width={1040}

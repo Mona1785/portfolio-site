@@ -30,7 +30,7 @@ export function StepImage({
         width={width}
         height={height}
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
-        className={`h-auto w-full object-contain ${onPaper ? "paper p-5" : ""}`}
+        className={`h-auto w-full object-contain ${onPaper ? "rounded-xl bg-white p-5" : ""}`}
         style={maxWidth ? { maxWidth } : undefined}
       />
     </figure>
