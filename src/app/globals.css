@@ -23,7 +23,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-switzer), Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would stop position: sticky from working. */
+  overflow-x: clip;
 }
 
 html {
@@ -34,21 +35,6 @@ html {
   html {
     scroll-behavior: auto;
   }
-}
-
-@keyframes blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.animate-blink {
-  animation: blink 1s step-end infinite;
 }
 
 @keyframes marqueeScroll {
@@ -78,7 +64,7 @@ html {
 }
 
 .logo-marquee-track {
-  animation: marqueeScroll 40s linear infinite;
+  animation: marqueeScroll 60s linear infinite;
   will-change: transform;
 }
 
@@ -96,6 +82,67 @@ html {
   .logo-marquee-track {
     animation: none;
   }
+}
+
+/* Dark pages. The canvas follows, so overscroll and scrollbars are dark too. */
+html:has([data-theme="dark"]) {
+  --background: #08080a;
+  --foreground: #f5f5f7;
+  color-scheme: dark;
+}
+
+/* A soft light that stays put while the page scrolls over it, so the
+   translucent surfaces always have something to show. */
+.home-backdrop {
+  isolation: isolate;
+}
+
+.home-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      64rem 44rem at 88% -6%,
+      rgb(136 150 200 / 0.24),
+      transparent 72%
+    ),
+    radial-gradient(
+      52rem 36rem at 62% 112%,
+      rgb(136 150 200 / 0.13),
+      transparent 72%
+    );
+}
+
+.glass-card {
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.085),
+    rgb(255 255 255 / 0.05)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
+  transition: background-color 300ms ease-out;
+}
+
+.glass-card:hover {
+  background-color: rgb(255 255 255 / 0.035);
+}
+
+.glass-bar {
+  background: rgb(14 14 17 / 0.68);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Light grey logos on black. Inverting keeps the cut-out shapes readable. */
+.logo-on-dark {
+  filter: grayscale(1) invert(1) brightness(1.5);
+  opacity: 0.7;
 }
 
 /* Case study: story lines that darken as the reader reaches them. */

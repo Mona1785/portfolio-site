@@ -1,10 +1,13 @@
 import Link from "next/link";
+import type { Tone } from "@/components/layout/site-header";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 
-export function SiteFooter() {
+export function SiteFooter({ tone = "light" }: { tone?: Tone }) {
+  const dark = tone === "dark";
+
   return (
-    <footer id="contact" className="mt-8 bg-[#0c0c0c] text-white">
-      <div className="mx-auto w-full max-w-6xl px-5 pt-14 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8 md:px-10">
+    <footer id="contact" className={`text-white ${dark ? "border-t border-white/10" : "mt-8 bg-[#0c0c0c]"}`}>
+      <div className={`mx-auto w-full px-5 pt-14 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8 md:px-10 ${dark ? "max-w-7xl" : "max-w-6xl"}`}>
         <p className="text-sm italic text-white/70">
           Crafted in Figma. Built with Cursor.
         </p>
