@@ -1,3 +1,4 @@
+import localFont from "next/font/local";
 import { CaseStudies } from "@/components/landing/case-studies";
 import { Industries } from "@/components/landing/industries";
 import { Reveal } from "@/components/landing/reveal";
@@ -5,6 +6,17 @@ import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { TrustedBy } from "@/components/landing/trusted-by";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+
+// Headline only. Cut from the variable font at weight 400 and optical size 40,
+// so the browser downloads one small file.
+const newsreader = localFont({
+  src: "./fonts/Newsreader-Display-Regular.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+  fallback: ["Georgia", "serif"],
+});
 
 export default function Home() {
   return (
@@ -17,7 +29,9 @@ export default function Home() {
             show all of it. */}
         <div className="min-w-0 self-start lg:[@media(min-height:790px)]:sticky lg:[@media(min-height:790px)]:top-[8.5rem]">
           <Reveal immediate>
-            <h1 className="text-[2.25rem] leading-[1.08] font-medium tracking-[-0.025em] text-balance sm:text-[2.75rem] lg:text-[2.125rem] xl:text-[2.5rem]">
+            <h1
+              className={`${newsreader.className} text-[2.25rem] leading-[1.08] tracking-[-0.015em] text-balance sm:text-[2.75rem] lg:text-[2.125rem] xl:text-[2.5rem]`}
+            >
               A professional product designer,{" "}
               <span className="block text-white/55">helping you ship faster</span>
             </h1>
