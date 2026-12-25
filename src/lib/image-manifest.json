@@ -589,6 +589,63 @@
       240
     ]
   },
+  "/other-projects/Gaia/campaign-metrics.png": {
+    "base": "/optimized/campaign-metrics-bd99a0cd4e",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920,
+      1924
+    ]
+  },
+  "/other-projects/Gaia/dashboard-loop-poster.jpg": {
+    "base": "/optimized/dashboard-loop-poster-c761079f51",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
+  "/other-projects/Gaia/dashboard.png": {
+    "base": "/optimized/dashboard-568e6847c5",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920,
+      1921
+    ]
+  },
+  "/other-projects/Gaia/gaia-loop-poster.jpg": {
+    "base": "/optimized/gaia-loop-poster-029c2b7d74",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1280
+    ]
+  },
+  "/other-projects/Gaia/website-loop-poster.jpg": {
+    "base": "/optimized/website-loop-poster-356b8c574e",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
   "/other-projects/Gaia_1_website/1.png": {
     "base": "/optimized/1-9b3caa2e45",
     "widths": [
@@ -730,17 +787,6 @@
   },
   "/other-projects/fwiw.avif": {
     "base": "/optimized/fwiw-2cca302010",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
-    ]
-  },
-  "/other-projects/gaia-1-website-design.avif": {
-    "base": "/optimized/gaia-1-website-design-fc2d9c665f",
     "widths": [
       256,
       384,
