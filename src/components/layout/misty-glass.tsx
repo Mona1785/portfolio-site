@@ -61,7 +61,7 @@ const NO_TURN = -1;
  */
 const CURSOR_REACH = 120;
 const FINGER_REACH = 84;
-const MAX_DROPS = 400;
+const MAX_DROPS = 700;
 const FLOATS_PER_DROP = 5;
 
 type Point = { x: number; y: number };
@@ -169,14 +169,20 @@ const GLASS_FRAGMENT = `
 
     float dither = hash(gl_FragCoord.xy) - 0.5;
 
-    vec3 mist = mix(vec3(0.185, 0.188, 0.192), vec3(0.262, 0.266, 0.27), cloud);
+    // Cold blue-grey, uneven like breath on a window at night.
+    float patches = noise(p * 0.006 + 3.0) * 0.6 + noise(p * 0.019) * 0.4;
+    vec3 mist = mix(vec3(0.205, 0.245, 0.305), vec3(0.285, 0.33, 0.395), patches);
     // Frostier away from the text.
-    mist = mix(mist * 1.28 + 0.02, mist, grid.a);
+    mist = mix(mist * 1.22 + 0.02, mist, grid.a);
+    // Night sky, deepest at the top and bottom, seen through the mist.
+    float sky = 1.0 - abs(p.y / uSize.y - 0.55) * 1.8;
+    mist += mix(vec3(0.05, 0.08, 0.19), vec3(0.13, 0.20, 0.37), sky)
+      * mix(0.4, 0.1, grid.a);
     // Turned, so the squares the beads sit in never line up into rows.
     float grain = beads(mat2(0.80, 0.60, -0.60, 0.80) * p, 3.2)
       + 0.8 * beads(mat2(0.39, -0.92, 0.92, 0.39) * p, 5.3);
     // Beads only show once the mist is thick.
-    mist += grain * 0.032 * smoothstep(0.55, 1.0, mistiness) + dither * 0.012;
+    mist += grain * 0.06 * smoothstep(0.55, 1.0, mistiness) + dither * 0.018;
 
     // See-through where it's wiped, so the page itself is what shows.
     gl_FragColor = vec4(capped(mist, grid.a) * cover, cover);
@@ -224,16 +230,16 @@ const DROP_FRAGMENT = `
     float alpha = 1.0 - smoothstep(1.0 - edge * 2.0, 1.0, d);
     if (alpha <= 0.0) discard;
 
-    // Clear water: a faint shade above, and light caught along the lower edge.
+    // A drop is a tiny lens. It holds the cold colour of the mist around it,
+    // with light caught along its lower edge.
     float inside = clamp(1.0 - d * d, 0.0, 1.0);
-    float light = 0.5 * smoothstep(-0.1, 1.0, q.y) * (1.0 - inside * 0.6);
-    light += 0.75 * (1.0 - smoothstep(0.0, 0.36, length(q - vec2(-0.32, -0.4))));
-    float shade = 0.5 * (1.0 - 0.5 * inside) * smoothstep(0.7, -0.7, q.y);
-    float body = clamp(light + shade, 0.001, 1.0);
+    vec3 color = vec3(0.12, 0.17, 0.29);
+    color += vec3(0.38, 0.43, 0.50) * smoothstep(-0.1, 1.0, q.y) * (1.0 - inside * 0.6);
+    color *= mix(0.45, 1.0, smoothstep(0.0, 0.45, inside + max(q.y, 0.0) * 0.5));
+    color += (1.0 - smoothstep(0.0, 0.34, length(q - vec2(-0.34, -0.42)))) * 0.85;
 
     float nearText = readGrid(vCenter + offset).a;
-    vec3 color = capped(vec3(light / body), nearText);
-    gl_FragColor = vec4(color, 1.0) * body * alpha;
+    gl_FragColor = vec4(capped(color, nearText), 1.0) * alpha;
   }
 `;
 
@@ -331,7 +337,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (drops.length >= MAX_DROPS) return;
     drops.push({
       age: 0,
-      life: 3.5 + Math.random() * 3,
+      life: 5 + Math.random() * 3,
       speed: 0,
       runs: false,
       shed: 0,
@@ -442,25 +448,25 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     // A tap leaves water behind too, as if it had moved a little.
     const travelled = tapped ? radius : distance;
     sinceBead += travelled;
-    for (; sinceBead > 15; sinceBead -= 15) {
+    for (; sinceBead > 8; sinceBead -= 8) {
       const at = along();
       const angle = Math.random() * Math.PI * 2;
       const reach = Math.sqrt(Math.random()) * radius * 0.6;
       addDrop({
         x: at.x + Math.cos(angle) * reach,
         y: at.y + Math.sin(angle) * reach,
-        r: 1.2 + Math.random() ** 2.4 * 3.4,
+        r: 1.1 + Math.random() ** 2.6 * 4.4,
         age: -0.25 - Math.random() * 0.9,
       });
     }
     // Water pushed to the lower edge is heavy enough to run.
     sinceRunner += travelled;
-    for (; sinceRunner > 480; sinceRunner -= 480) {
+    for (; sinceRunner > 240; sinceRunner -= 240) {
       const at = along();
       addDrop({
         x: at.x + (Math.random() - 0.5) * radius,
         y: at.y + radius * (0.35 + Math.random() * 0.25),
-        r: 3 + Math.random() * 1.6,
+        r: 3.8 + Math.random() * 2,
         age: -0.3 - Math.random() * 1.6,
         runs: !reducedMotion.matches,
       });
@@ -622,7 +628,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
         addDrop({
           x: width * (0.04 + Math.random() * 0.92),
           y: height * Math.random() * 0.35,
-          r: 3 + Math.random() * 1.2,
+          r: 3.6 + Math.random() * 1.8,
           runs: true,
         });
       }
