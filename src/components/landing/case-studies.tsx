@@ -9,7 +9,7 @@ import { otherProjects, type OtherProject } from "@/data/other-projects";
 
 type Metric = { value: string; label: string };
 
-type Study = {
+export type Study = {
   brandName: string;
   brandLogo: string;
   title: string;
@@ -99,6 +99,13 @@ const caseStudies: Study[] = [
 const moreProjects = otherProjects
   .filter((project) => project.slug !== GAIA_SLUG)
   .map(fromProject);
+
+/** Every card on the homepage, for other places that show a smaller version. */
+export function getStudy(href: string): Study {
+  const study = [...caseStudies, ...moreProjects].find((s) => s.href === href);
+  if (!study) throw new Error(`No project card links to ${href}`);
+  return study;
+}
 
 function CardMedia({ study }: { study: Study }) {
   return (
