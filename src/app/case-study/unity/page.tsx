@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -385,48 +384,6 @@ export default async function UnityCaseStudy({
                   PMs; reduce back-and-forth.
                 </li>
               </ul>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section>
-              <SectionHeading>Testimonial</SectionHeading>
-
-              <div className="mt-6 flex items-start gap-4 sm:mt-8 sm:gap-5">
-                <Image
-                  src="/case-studies/UNATION/lucas-greg-milano.png"
-                  alt="Lucas Greg Milano"
-                  width={240}
-                  height={240}
-                  className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
-                />
-                <div className="min-w-0 pt-0.5">
-                  <p className="text-lg font-bold leading-tight text-foreground sm:text-xl">
-                    Lucas Greg Milano
-                  </p>
-                  <p className="mt-0.5 text-sm font-normal leading-snug text-white/60 sm:text-base">
-                    Product Manager
-                  </p>
-                </div>
-              </div>
-
-              <blockquote className="m-0 mt-10 max-w-none text-left text-base leading-[1.65] font-normal italic text-foreground sm:mt-14 sm:text-lg sm:leading-[1.6]">
-                <p>
-                  &ldquo;Momina is a truly spectacular product designer. She has
-                  in-depth knowledge and passion for an intuitive user
-                  experience and has very advanced UI skills, always keeping up
-                  with design trends. She has also been a great team member,
-                  with great communication, reliability and consistently
-                  evolving her skillset.
-                </p>
-                <p className="mt-5 sm:mt-6">
-                  Momina&apos;s attention to detail, user empathy and product
-                  instincts helped us develop an entire brand identity and
-                  design system for our product. She is an invaluable asset to
-                  any product team that values aesthetics and first-class design
-                  🙌.&rdquo;
-                </p>
-              </blockquote>
             </section>
           </Reveal>
         </article>
