@@ -129,7 +129,7 @@ export function QuizDemo({ src, alt }: { src: string; alt: string }) {
           );
         })}
       </div>
-      <p className="mt-4 text-center text-xs italic leading-[150%] text-[#5f5f5f]">
+      <p className="mt-4 text-center text-xs italic leading-[150%] text-white/60">
         Tap an answer to see what might happen.
       </p>
       <p className="sr-only" aria-live="polite">

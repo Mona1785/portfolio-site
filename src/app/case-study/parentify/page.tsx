@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 function Caption({ children }: { children: React.ReactNode }) {
   return (
-    <figcaption className="mb-4 text-center text-xs italic leading-[150%] text-[#5f5f5f]">
+    <figcaption className="mb-4 text-center text-xs italic leading-[150%] text-white/60">
       {children}
     </figcaption>
   );
@@ -100,7 +100,7 @@ function VersionLabel({
   const left = side === "left";
   return (
     <div
-      className={`flex flex-col justify-between gap-2 text-[#5f5f5f] md:row-start-1 md:mt-72 md:justify-start ${
+      className={`flex flex-col justify-between gap-2 text-white/60 md:row-start-1 md:mt-72 md:justify-start ${
         left
           ? "items-start md:col-start-1 md:items-end md:text-right"
           : "items-end text-right md:col-start-3 md:items-start md:text-left"
@@ -145,7 +145,7 @@ export default async function ParentifyCaseStudy({
   return (
     <div
       id="top"
-      className="bg-white text-[#151515]"
+      className="page-backdrop"
       data-disable-reveal={disableReveal ? "true" : undefined}
     >
       <InstantScrollTop />
@@ -160,7 +160,7 @@ export default async function ParentifyCaseStudy({
               aware design
             </h1>
 
-            <dl className="space-y-2 text-base leading-7 text-[#151515]">
+            <dl className="space-y-2 text-base leading-7 text-foreground">
               <div>
                 <dt className="inline font-bold">Role: </dt>
                 <dd className="inline">Product Designer</dd>
@@ -184,7 +184,7 @@ export default async function ParentifyCaseStudy({
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>What I set out to change</SectionHeading>
-              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   In interviews (6 parents, 4 young adults), many defaulted to
                   logic and discipline, not emotion coaching. They wanted simple
@@ -368,14 +368,14 @@ export default async function ParentifyCaseStudy({
               </Reveal>
 
               <Reveal className="space-y-6">
-                <h4 className="text-lg font-medium tracking-tight text-[#151515]">
+                <h4 className="text-lg font-medium tracking-tight text-foreground">
                   How we summarize growth
                 </h4>
-                <p className="text-base leading-7 text-[#151515]/80">
+                <p className="text-base leading-7 text-white/75">
                   At the end of a quiz, show a five-bar profile instead of a
                   pass/fail:
                 </p>
-                <ul className="mt-3 list-disc space-y-2 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+                <ul className="mt-3 list-disc space-y-2 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                   <li>Empathy</li>
                   <li>Validation</li>
                   <li>Emotion regulation</li>
@@ -392,7 +392,7 @@ export default async function ParentifyCaseStudy({
             </div>
 
             <Reveal>
-              <div className="space-y-10 border-t border-[#151515]/10 pt-12">
+              <div className="space-y-10 border-t border-white/15 pt-12">
                 <SubHeading>Mixed-emotion mood tracker</SubHeading>
                 <LabeledBlock label="Problem">
                   <p>
@@ -412,9 +412,9 @@ export default async function ParentifyCaseStudy({
             </Reveal>
 
             <Reveal>
-              <div className="space-y-6 border-t border-[#151515]/10 pt-12">
+              <div className="space-y-6 border-t border-white/15 pt-12">
                 <SubHeading>A safe, lightweight community</SubHeading>
-                <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+                <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                   <li>Pre-post reminder: keep it kind and specific.</li>
                   <li>Report / mute / block built in.</li>
                   <li>
@@ -473,7 +473,7 @@ export default async function ParentifyCaseStudy({
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>Evidence & validation</SectionHeading>
-              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   10 qualitative interviews informed scenarios, language, and
                   safety defaults.
@@ -494,7 +494,7 @@ export default async function ParentifyCaseStudy({
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>How I worked</SectionHeading>
-              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   Solo end-to-end: research, IA, UI, Urdu/English variants,
                   prototypes, and testing.
@@ -525,7 +525,7 @@ export default async function ParentifyCaseStudy({
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>What I&apos;d do next</SectionHeading>
-              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   Clinician review loop; build a tiny editor so psychologists
                   can refine scenario outcomes.

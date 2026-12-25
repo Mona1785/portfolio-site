@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CardVideo } from "@/components/landing/card-video";
+import { brandTint } from "@/lib/brand-tint";
 import { landingPillCtaButtonClass } from "@/components/landing/pill-cta-button";
 
 export type OtherProjectStyleCardProps = {
@@ -39,7 +40,7 @@ function BrandChip({ logo, name }: { logo: string; name: string }) {
         aria-hidden="true"
         className="h-6 w-6 object-contain"
       />
-      <span className="text-sm font-medium text-[#151515]">{name}</span>
+      <span className="text-sm font-medium text-foreground">{name}</span>
     </div>
   );
 }
@@ -59,8 +60,11 @@ export function OtherProjectStyleCard({
   scroll = true,
 }: OtherProjectStyleCardProps) {
   return (
-    <article className="group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-solid border-[0.2px] border-[#C8C8C8] bg-white">
-      <div className="relative aspect-[2/1] w-full shrink-0 overflow-hidden bg-[#e5e5e3]">
+    <article
+      style={brandTint(brandName)}
+      className="glass-card glass-card-top group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
+    >
+      <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden bg-white/5">
         <Image
           src={coverImage}
           alt={coverImageAlt}
@@ -76,7 +80,7 @@ export function OtherProjectStyleCard({
         <div className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden">
           {hideBrand ? null : <BrandChip logo={brandLogo} name={brandName} />}
           <h3
-            className={`${headingMaxLines === 2 ? "line-clamp-2" : "line-clamp-3"} text-lg font-medium leading-snug tracking-tight text-[#151515]`}
+            className={`${headingMaxLines === 2 ? "line-clamp-2" : "line-clamp-3"} text-lg font-medium leading-snug tracking-tight text-foreground`}
           >
             {/* The link stretches over the whole card, so the video's pause
                 button can sit on top of it instead of inside it. */}
@@ -92,12 +96,12 @@ export function OtherProjectStyleCard({
                       document.body.style.scrollBehavior = "auto";
                     }
               }
-              className="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[#1A25C5]"
+              className="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[#888FFF]"
             >
               {title}
             </Link>
           </h3>
-          <p className="line-clamp-3 text-base leading-7 text-[#151515]/75">
+          <p className="line-clamp-3 text-base leading-7 text-white/75">
             {description}
           </p>
         </div>

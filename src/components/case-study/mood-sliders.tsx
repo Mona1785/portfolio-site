@@ -83,7 +83,7 @@ export function MoodSliders({ alt }: { alt: string }) {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-center text-xs italic leading-[150%] text-[#5f5f5f]">
+      <p className="mt-4 text-center text-xs italic leading-[150%] text-white/60">
         Drag the faces to try it.
       </p>
     </PlayInView>

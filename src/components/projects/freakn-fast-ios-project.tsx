@@ -93,14 +93,13 @@ const PROTOTYPE_VIDEOS = [
 
 function VideoFigure({ title, src }: { title: string; src: string }) {
   return (
-    <figure className="flex flex-col items-center gap-4 text-center text-[#5f5f5f]">
+    <figure className="flex flex-col items-center gap-4 text-center text-white/60">
       <figcaption className="text-xs italic leading-[150%]">{title}</figcaption>
       <div
-        className="w-full overflow-clip rounded-2xl bg-[#e5e5e3]"
+        className="w-full overflow-clip rounded-2xl bg-white/5"
         style={{
           aspectRatio: "2 / 1",
-          border: "0.5px solid #c5deea",
-          boxShadow: "2px 0 17px -3px rgba(0, 0, 0, 0.14)",
+          border: "1px solid rgb(255 255 255 / 0.14)",
         }}
       >
         <video
@@ -122,10 +121,10 @@ export function FreaknFastIOSProject() {
     <>
       <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
         <Reveal immediate as="section" className="max-w-3xl">
-          <h1 className="text-3xl font-medium leading-tight tracking-tight text-[#151515] sm:text-4xl">
+          <h1 className="text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl">
             Project overview
           </h1>
-          <p className="mt-6 text-base font-normal leading-7 text-[#151515] sm:text-lg sm:leading-8">
+          <p className="mt-6 text-base font-normal leading-7 text-foreground sm:text-lg sm:leading-8">
             {OVERVIEW}
           </p>
         </Reveal>
@@ -154,7 +153,7 @@ export function FreaknFastIOSProject() {
 
         <div className="mt-16 md:mt-20">
           <Reveal delay={200}>
-            <h2 className="mb-5 text-xl font-medium tracking-tight text-[#151515] sm:text-2xl">
+            <h2 className="mb-5 text-xl font-medium tracking-tight text-foreground sm:text-2xl">
               Pencil wireframes
             </h2>
           </Reveal>
@@ -168,7 +167,7 @@ export function FreaknFastIOSProject() {
           width={5760}
           height={2312}
           sizes="100vw"
-          className="h-auto w-full object-contain"
+          className="h-auto w-full bg-[#f5f5f7] object-contain"
         />
       </Reveal>
 
@@ -178,7 +177,7 @@ export function FreaknFastIOSProject() {
             <Reveal key={asset.src} delay={280 + index * 50}>
               <section>
                 <h2
-                  className={`text-xl font-medium tracking-tight text-[#151515] sm:text-2xl ${
+                  className={`text-xl font-medium tracking-tight text-foreground sm:text-2xl ${
                     asset.title === "Style guide & components"
                       ? "mb-10 md:mb-12"
                       : "mb-5"
@@ -192,7 +191,11 @@ export function FreaknFastIOSProject() {
                   width={asset.width}
                   height={asset.height}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1152px"
-                  className="h-auto w-full object-contain"
+                  className={`h-auto w-full object-contain ${
+                    asset.title === "Style guide & components"
+                      ? "paper p-5 sm:p-10"
+                      : ""
+                  }`}
                 />
               </section>
             </Reveal>

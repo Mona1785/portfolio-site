@@ -88,7 +88,7 @@ function ScreenCard({ label, src, alt, width, height }: FwiwScreen) {
   return (
     <div className="min-w-0 w-full max-w-none text-left">
       <div className="flex w-full flex-col items-start justify-start">
-        <p className="m-0 mb-3 w-full pl-[10px] text-left text-[11px] leading-4 text-[#5F5F5F] sm:pl-[12px] sm:text-xs">
+        <p className="m-0 mb-3 w-full pl-[10px] text-left text-[11px] leading-4 text-white/60 sm:pl-[12px] sm:text-xs">
           {label}
         </p>
         <div className="w-full">
@@ -111,10 +111,10 @@ export function FwiwIOSProject() {
     <>
       <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
         <Reveal immediate as="section" className="max-w-3xl">
-          <h1 className="text-3xl font-medium leading-tight tracking-tight text-[#151515] sm:text-4xl">
+          <h1 className="text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl">
             Project overview
           </h1>
-          <p className="mt-6 text-base font-normal leading-7 text-[#151515] sm:text-lg sm:leading-8">
+          <p className="mt-6 text-base font-normal leading-7 text-foreground sm:text-lg sm:leading-8">
             {OVERVIEW}
           </p>
         </Reveal>

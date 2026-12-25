@@ -16,10 +16,10 @@ export function FundfluentNdaProject() {
     <>
       <main className="mx-auto w-full max-w-6xl px-5 pb-12 pt-12 sm:px-8 md:px-10 md:pb-16 md:pt-16">
         <Reveal immediate as="section" className="max-w-3xl">
-          <h1 className="text-3xl font-medium leading-tight tracking-tight text-[#151515] sm:text-4xl">
+          <h1 className="text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl">
             Project overview
           </h1>
-          <p className="mt-6 text-base font-normal leading-7 text-[#151515] sm:text-lg sm:leading-8">
+          <p className="mt-6 text-base font-normal leading-7 text-foreground sm:text-lg sm:leading-8">
             {OVERVIEW}
           </p>
         </Reveal>
@@ -37,7 +37,7 @@ export function FundfluentNdaProject() {
 
         <Reveal delay={140} className="mt-14 md:mt-16">
           <section className="max-w-4xl">
-            <h2 className="text-[2rem] leading-[1.2] font-normal text-[#151515]">
+            <h2 className="text-[2rem] leading-[1.2] font-normal text-foreground">
               Testimonial
             </h2>
 
@@ -50,16 +50,16 @@ export function FundfluentNdaProject() {
                 className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
               />
               <div className="min-w-0 pt-0.5">
-                <p className="text-lg font-bold leading-tight text-[#151515] sm:text-xl">
+                <p className="text-lg font-bold leading-tight text-foreground sm:text-xl">
                   Jenny Au
                 </p>
-                <p className="mt-0.5 text-sm font-normal leading-snug text-[#5f5f5f] sm:text-base">
+                <p className="mt-0.5 text-sm font-normal leading-snug text-white/60 sm:text-base">
                   Founder &amp; CEO at FundFluent
                 </p>
               </div>
             </div>
 
-            <blockquote className="m-0 mt-8 max-w-none text-left text-base leading-[1.65] font-normal italic text-[#151515] sm:text-lg sm:leading-[1.6]">
+            <blockquote className="m-0 mt-8 max-w-none text-left text-base leading-[1.65] font-normal italic text-foreground sm:text-lg sm:leading-[1.6]">
               <p>
                 &ldquo;I had the pleasure of working with Momina on our B2B fintech
                 platform&apos;s UI/UX design during the early stages. Her impact was
@@ -87,7 +87,7 @@ export function FundfluentNdaProject() {
               href={LINKEDIN_RECOMMENDATION_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 text-lg font-medium text-[#1A25C5] transition-colors hover:text-[#2434ff]"
+              className="mt-8 inline-flex items-center gap-2 text-lg font-medium text-[#A5AAFF] transition-colors hover:text-white"
             >
               Read on LinkedIn
               <span

@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { CardVideo } from "@/components/landing/card-video";
 import { Reveal } from "@/components/landing/reveal";
+import { brandTint } from "@/lib/brand-tint";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
+import { caseStudyCovers, type CardCover } from "@/data/case-study-covers";
 import { otherProjects, type OtherProject } from "@/data/other-projects";
 
 type Metric = { value: string; label: string };
@@ -16,13 +18,9 @@ type Study = {
   metrics?: Metric[];
   href: string;
   ctaLabel: "View case study" | "View project";
-  image: string;
-  imageAlt: string;
-  /** Silent loop that plays over `image`, which should match its first frame. */
-  video?: string;
-  /** Shape of `image` and `video`, so neither is cropped. */
+  /** Shape of the cover, so it isn't cropped. */
   shape: "4:3" | "2:1";
-};
+} & CardCover;
 
 function fromProject(project: OtherProject): Study {
   return {
@@ -32,9 +30,9 @@ function fromProject(project: OtherProject): Study {
     description: project.description,
     href: `/projects/${project.slug}`,
     ctaLabel: "View project",
-    image: project.coverImage,
-    imageAlt: project.coverImageAlt,
-    video: project.coverVideo,
+    coverImage: project.coverImage,
+    coverImageAlt: project.coverImageAlt,
+    coverVideo: project.coverVideo,
     shape: "2:1",
   };
 }
@@ -69,10 +67,7 @@ const caseStudies: Study[] = [
     ],
     href: "/case-study/sudostudy",
     ctaLabel: "View case study",
-    image: "/case-studies/cards/sudostudy-loop-poster.jpg",
-    imageAlt:
-      "The redesigned SudoStudy Physics dashboard, with scores and recommended topics",
-    video: "/case-studies/cards/sudostudy-loop.mp4",
+    ...caseStudyCovers.sudostudy,
     shape: "4:3",
   },
   {
@@ -89,10 +84,7 @@ const caseStudies: Study[] = [
     ],
     href: "/case-study/unity",
     ctaLabel: "View case study",
-    image: "/case-studies/cards/unation-loop-poster.jpg",
-    imageAlt:
-      "The Unity design system on desktop beside UNATION's redesigned create event screen on a phone",
-    video: "/case-studies/cards/unation-loop.mp4",
+    ...caseStudyCovers.unation,
     shape: "4:3",
   },
   ...gaia,
@@ -105,10 +97,7 @@ const caseStudies: Study[] = [
       "Parentify is a mobile app helping South Asian parents build emotional intelligence and strengthen family communication. I led UX strategy, research, and design. Early testers reported greater self-reflection and deeper parent-child conversations.",
     href: "/case-study/parentify",
     ctaLabel: "View case study",
-    image: "/case-studies/cards/parentify-loop-poster.jpg",
-    imageAlt:
-      "The Parentify home screen, with a mood check-in and quizzes for parents",
-    video: "/case-studies/cards/parentify-loop.mp4",
+    ...caseStudyCovers.parentify,
     shape: "4:3",
   },
 ];
@@ -120,21 +109,21 @@ const moreProjects = otherProjects
 function CardMedia({ study }: { study: Study }) {
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl bg-white/5 ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
+      className={`relative w-full overflow-hidden rounded-xl bg-white/5 ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
     >
       <Image
-        src={study.image}
-        alt={study.imageAlt}
+        src={study.coverImage}
+        alt={study.coverImageAlt}
         fill
         sizes="(max-width: 640px) 100vw, 320px"
         className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
       />
-      {study.video ? (
-        <CardVideo src={study.video} name={study.brandName} outline={false} />
+      {study.coverVideo ? (
+        <CardVideo src={study.coverVideo} name={study.brandName} outline={false} />
       ) : null}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
+        className="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
       />
     </div>
   );
@@ -162,7 +151,9 @@ function Metrics({ metrics }: { metrics: Metric[] }) {
 
 function StudyCard({ study }: { study: Study }) {
   return (
-    <article className="glass-card group relative grid grid-cols-1 gap-5 rounded-[1.75rem] p-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:items-center sm:gap-7 sm:p-5">
+    <article
+      style={brandTint(study.brandName)}
+      className="glass-card group relative grid grid-cols-1 gap-5 rounded-[1.25rem] p-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:items-center sm:gap-7 sm:p-5">
       <CardMedia study={study} />
 
       <div className="px-1 pb-2 sm:px-0 sm:py-1 sm:pr-2">
@@ -183,7 +174,7 @@ function StudyCard({ study }: { study: Study }) {
               button can sit on top of it instead of inside it. */}
           <Link
             href={study.href}
-            className="after:absolute after:inset-0 after:z-10 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[#888FFF]"
+            className="after:absolute after:inset-0 after:z-10 after:rounded-[1.25rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[#888FFF]"
           >
             {study.title}
           </Link>

@@ -8,9 +8,9 @@ import { SiteHeader } from "@/components/layout/site-header";
 
 export default function Home() {
   return (
-    <div id="top" data-theme="dark" className="home-backdrop text-[#f5f5f7]">
+    <div id="top" className="page-backdrop">
       <SmoothScroll />
-      <SiteHeader tone="dark" />
+      <SiteHeader />
 
       <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-14 px-5 pt-8 pb-20 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)] xl:gap-x-20">
         {/* Stays in view beside the cards when the window is tall enough to
@@ -35,7 +35,7 @@ export default function Home() {
         <CaseStudies />
       </main>
 
-      <SiteFooter tone="dark" />
+      <SiteFooter />
     </div>
   );
 }
