@@ -33,7 +33,7 @@ function ImpactBoxes() {
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
       <ImpactBox
         value={<CountUp from={1} to={2} suffix="x" />}
-        label="Faster event creation & lesser support tickets"
+        label="Faster event creation & fewer support tickets"
       />
       <ImpactBox
         value={<CountUp to={18} prefix="+" suffix="%" />}
@@ -41,7 +41,7 @@ function ImpactBoxes() {
       />
       <ImpactBox
         value={<CountUp to={110} />}
-        label={<>&lsquo;Experiences&rsquo; sold in first week of launch</>}
+        label={<>&lsquo;Experiences&rsquo; sold in first few weeks of launch</>}
       />
     </div>
   );
@@ -160,7 +160,7 @@ export default async function UnityCaseStudy({
             className="text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem]"
             lines={[
               "The bet:",
-              "If we unify the system and redesign event creation around progressive disclosure and clear copy, creators will finish faster and number to support tickets will decrease.",
+              "If we unify the system and redesign event creation around progressive disclosure and clear copy, creators will finish faster and number of support tickets will decrease.",
             ]}
           />
 
@@ -350,7 +350,7 @@ export default async function UnityCaseStudy({
               <Prose>
                 <p>
                   I also designed Experiences: curated, multi-activity offerings
-                  distinct from one-off events. The first weeks saw 110 sales,
+                  distinct from one-off events. The first few weeks saw 110 sales,
                   validating demand and the system&apos;s flexibility.
                 </p>
               </Prose>
@@ -434,7 +434,7 @@ export default async function UnityCaseStudy({
                   evolving her skillset.
                 </p>
                 <p className="mt-5 sm:mt-6">
-                  Momina&apos;s attention detail, user empathy and product
+                  Momina&apos;s attention to detail, user empathy and product
                   instincts helped us develop an entire brand identity and
                   design system for our product. She is an invaluable asset to
                   any product team that values aesthetics and first-class design
