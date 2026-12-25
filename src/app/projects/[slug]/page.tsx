@@ -10,7 +10,6 @@ import { GaiaRecruitmentSiteProject } from "@/components/projects/gaia-recruitme
 import { FreaknFastIOSProject } from "@/components/projects/freakn-fast-ios-project";
 import { SmartaWorkWebProject } from "@/components/projects/smarta-work-web-project";
 import { FwiwIOSProject } from "@/components/projects/fwiw-ios-project";
-import { GaiaEbookProject } from "@/components/projects/gaia-ebook-project";
 import { FundfluentNdaProject } from "@/components/projects/fundfluent-nda-project";
 import { getOtherProjectBySlug, otherProjects } from "@/data/other-projects";
 
@@ -80,17 +79,6 @@ export default async function ProjectPlaceholderPage({ params }: PageProps) {
         <SmoothScroll />
         <SiteHeader />
         <FwiwIOSProject />
-        <SiteFooter />
-      </div>
-    );
-  }
-
-  if (slug === "gaia-ebook") {
-    return (
-      <div id="top" className="bg-white text-[#151515]">
-        <SmoothScroll />
-        <SiteHeader />
-        <GaiaEbookProject />
         <SiteFooter />
       </div>
     );

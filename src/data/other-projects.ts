@@ -62,17 +62,6 @@ export const otherProjects: OtherProject[] = [
   },
   {
     ...cover,
-    slug: "gaia-ebook",
-    brandName: "Gaia",
-    brandLogo: "/other-projects/Gaia_logo.svg",
-    title: "Lead generation eBook design",
-    description:
-      "Designed a lead-gen eBook to educate prospects and support sales outreach.",
-    coverImage: "/other-projects/gaia-2-ebook.avif",
-    coverImageAlt: "Gaia lead generation eBook spread mockup",
-  },
-  {
-    ...cover,
     slug: "fundfluent-nda",
     brandName: "FundFluent",
     brandLogo: "/other-projects/FundFluent_logo.svg",
