@@ -8,7 +8,7 @@ import { MaskedChevron } from "@/components/ui/masked-chevron";
 /** Work without a project page, summed up in the pop-up instead. */
 type Role = {
   company: string;
-  /** Without a logo, the company's name shows as text. */
+  /** Without a logo, the company’s name shows as text. `light` ones are drawn in white. */
   logo?: { src: string; width: number; height: number; light?: boolean };
   title: string;
   points: string[];
@@ -68,6 +68,7 @@ const INDUSTRIES: Industry[] = [
     name: "Market research",
     role: {
       company: "IDEATE Innovation",
+      logo: { src: "/logos/ideate.svg", width: 177, height: 20, light: true },
       title: "UX Research Fellowship",
       points: [
         "Investigated the barriers people with disabilities face when shopping for groceries.",
