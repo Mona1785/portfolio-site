@@ -19,37 +19,52 @@ const OPEN_CAP = 0.42;
 /** Size of one square of the mist grid, in CSS px. */
 const CELL = 4;
 /**
- * Mist returns in the order it was wiped: a front follows the path of the wipe,
- * and each spot mists over once the front has passed it.
+ * Mist condenses slowly at first, then thickens, then settles, the way it does
+ * on a cold window. Each spot takes about 3.3 seconds. It also creeps in from
+ * the mist around it, which keeps every edge soft.
+ *
+ * Spots start in the order they were wiped: a front follows the path of the
+ * wipe. It is quicker than the condensing, so no edge is ever seen moving.
  */
-/** Seconds for one spot to mist over. */
-const RETURN_TIME = 1.4;
+const CONDENSE_RATE = 1.7;
+const CONDENSE_START = 0.05;
+/** How fast mist creeps sideways, in grid squares squared per second. */
+const CREEP = 6;
 /** Seconds for the front to follow a wipe across the full width, at most. */
-const CROSSING_TIME = 2.4;
+const CROSSING_TIME = 2.2;
 /** Seconds for the front to follow the whole wipe, however long it was. */
-const LONGEST_WAVE = 3.8;
+const LONGEST_WAVE = 2.8;
+/** How far the order is blended between strokes, in grid squares. */
+const BLEND = 9;
+/** After this many seconds off screen, everything has misted over. */
+const LONGEST_PAUSE = 12;
+/** Longest step for the mist, in seconds. */
+const STEP = 0.04;
 /**
  * The front waits this long after someone last took mist off. That covers
  * lifting a finger between swipes, so clearing all of the glass is possible.
  * Moving over glass that is already clear doesn't count, or mist would never
  * return under a cursor.
  */
-const WIPING_PAUSE = 0.8;
+const WIPING_PAUSE = 0.6;
 /**
  * Mist squares a wipe must clear for it to count. An idling cursor stays below
  * its limit. Fingers don't idle, and their swipes are shorter.
  */
 const CURSOR_EFFORT = 260;
 const FINGER_EFFORT = 40;
-/** Clearness of a running drop's trail. Above 1, so it lingers for a moment. */
-const TRAIL = 1.8;
 /** Marks trails, which mist over by themselves instead of waiting in order. */
 const NO_TURN = -1;
-/** How far a wipe reaches from the cursor or finger, in CSS px. */
-const CURSOR_REACH = 70;
-const FINGER_REACH = 50;
-const MAX_DROPS = 700;
+/**
+ * How far a wipe reaches from the cursor or finger, in CSS px. It fades all the
+ * way out to there, so about the inner half looks clear.
+ */
+const CURSOR_REACH = 120;
+const FINGER_REACH = 84;
+const MAX_DROPS = 400;
 const FLOATS_PER_DROP = 5;
+
+type Point = { x: number; y: number };
 
 type Drop = {
   x: number;
@@ -70,6 +85,29 @@ const COMMON = `
   precision highp float;
   uniform vec2 uSize;
   uniform sampler2D uGrid;
+  uniform vec2 uCells;
+
+  // Reads the coarse grid as a smooth curve (a cubic B-spline in four taps), so
+  // its squares never show.
+  vec4 readGrid(vec2 p) {
+    vec2 at = p / ${CELL.toFixed(1)} - 0.5;
+    vec2 i = floor(at);
+    vec2 f = at - i;
+    vec2 f2 = f * f;
+    vec2 f3 = f2 * f;
+    vec2 w0 = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0;
+    vec2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
+    vec2 w3 = f3 / 6.0;
+    vec2 low = w0 + w1;
+    vec2 high = 1.0 - low;
+    vec2 a = (i - 0.5 + w1 / low) / uCells;
+    vec2 b = (i + 1.5 + w3 / high) / uCells;
+    return mix(
+      mix(texture2D(uGrid, b), texture2D(uGrid, vec2(a.x, b.y)), low.x),
+      mix(texture2D(uGrid, vec2(b.x, a.y)), texture2D(uGrid, a), low.x),
+      low.y
+    );
+  }
 
   // Scales a colour down until its luminance is within the limit for this spot.
   vec3 capped(vec3 color, float nearText) {
@@ -98,7 +136,7 @@ const GLASS_FRAGMENT = `
   float noise(vec2 p) {
     vec2 i = floor(p);
     vec2 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
+    f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
     return mix(
       mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
       mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
@@ -118,33 +156,30 @@ const GLASS_FRAGMENT = `
 
   void main() {
     vec2 p = vec2(gl_FragCoord.x / uDpr, uSize.y - gl_FragCoord.y / uDpr);
-    vec2 uv = p / uSize;
-    vec4 grid = texture2D(uGrid, uv);
-    float clear = grid.r * 2.0;
+    vec4 grid = readGrid(p);
+    float cloud = noise(p * 0.005 + 3.0) * 0.55 + noise(p * 0.012 + 9.0) * 0.3
+      + noise(p * 0.03) * 0.15;
 
-    // Uneven edges, the way a hand leaves them.
-    float ragged = noise(p * 0.05) * 0.65 + noise(p * 0.16) * 0.35 - 0.5;
-    clear += ragged * 0.16 * smoothstep(0.0, 0.5, clear);
-    float wiped = smoothstep(0.05, 0.95, clear);
+    // How much mist is here. It gathers in wisps before it closes up.
+    float mistiness = 1.0 - grid.r;
+    mistiness += (cloud - 0.5) * 1.3 * mistiness * (1.0 - mistiness);
+    // The last trace counts as clear, so wiped glass is spotless.
+    mistiness = clamp((mistiness - 0.1) / 0.88, 0.0, 1.0);
+    float cover = mix(mistiness, smoothstep(0.0, 1.0, mistiness), 0.6);
 
     float dither = hash(gl_FragCoord.xy) - 0.5;
 
-    float cloud = noise(p * 0.006 + 3.0) * 0.6 + noise(p * 0.019) * 0.4;
     vec3 mist = mix(vec3(0.185, 0.188, 0.192), vec3(0.262, 0.266, 0.27), cloud);
     // Frostier away from the text.
     mist = mix(mist * 1.28 + 0.02, mist, grid.a);
     // Turned, so the squares the beads sit in never line up into rows.
     float grain = beads(mat2(0.80, 0.60, -0.60, 0.80) * p, 3.2)
       + 0.8 * beads(mat2(0.39, -0.92, 0.92, 0.39) * p, 5.3);
-    mist += grain * 0.06 + dither * 0.018;
-
-    // Water gathers in a thin bright line where the mist stops.
-    float rim = wiped * (1.0 - wiped) * 4.0;
-    float cover = 1.0 - wiped;
-    vec3 color = capped(mist, grid.a) * cover + rim * 0.02;
+    // Beads only show once the mist is thick.
+    mist += grain * 0.032 * smoothstep(0.55, 1.0, mistiness) + dither * 0.012;
 
     // See-through where it's wiped, so the page itself is what shows.
-    gl_FragColor = vec4(color, max(cover, rim * 0.02));
+    gl_FragColor = vec4(capped(mist, grid.a) * cover, cover);
   }
 `;
 
@@ -185,20 +220,20 @@ const DROP_FRAGMENT = `
     float angle = atan(q.y, q.x);
     float d = length(q) * (1.0 + 0.07 * sin(angle * 2.0 + vSeed * 6.3)
                                + 0.05 * sin(angle * 3.0 + vSeed * 17.0));
-    float edge = 1.0 / (vRadius * uDpr);
-    float alpha = 1.0 - smoothstep(1.0 - edge, 1.0 + edge, d);
+    float edge = min(0.5, 1.4 / (vRadius * uDpr));
+    float alpha = 1.0 - smoothstep(1.0 - edge * 2.0, 1.0, d);
     if (alpha <= 0.0) discard;
 
-    // A drop is a tiny lens. It shows the dark page, lit along its lower edge.
-    vec3 color = vec3(0.075, 0.076, 0.08) + 0.09 * max(q.y, 0.0);
+    // Clear water: a faint shade above, and light caught along the lower edge.
     float inside = clamp(1.0 - d * d, 0.0, 1.0);
-    color += vec3(0.44, 0.445, 0.45) * smoothstep(-0.1, 1.0, q.y) * (1.0 - inside * 0.6);
-    color *= mix(0.45, 1.0, smoothstep(0.0, 0.45, inside + max(q.y, 0.0) * 0.5));
-    float glint = 1.0 - smoothstep(0.0, 0.34, length(q - vec2(-0.34, -0.42)));
-    color += glint * 0.85;
+    float light = 0.5 * smoothstep(-0.1, 1.0, q.y) * (1.0 - inside * 0.6);
+    light += 0.75 * (1.0 - smoothstep(0.0, 0.36, length(q - vec2(-0.32, -0.4))));
+    float shade = 0.5 * (1.0 - 0.5 * inside) * smoothstep(0.7, -0.7, q.y);
+    float body = clamp(light + shade, 0.001, 1.0);
 
-    float nearText = texture2D(uGrid, (vCenter + offset) / uSize).a;
-    gl_FragColor = vec4(capped(color, nearText) * alpha, alpha);
+    float nearText = readGrid(vCenter + offset).a;
+    vec3 color = capped(vec3(light / body), nearText);
+    gl_FragColor = vec4(color, 1.0) * body * alpha;
   }
 `;
 
@@ -261,8 +296,10 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   let height = 0;
   let columns = 0;
   let rows = 0;
-  /** How clear each square is, from 0 (misted) to 1, or TRAIL. */
+  /** How clear each square is, from 0 (misted) to 1. */
   let clearness = new Float32Array(0);
+  /** Scratch space for spreading the mist. */
+  let spread = new Float32Array(0);
   /** How far along the wipe's path each square was last wiped, in px. */
   let wipedAt = new Float32Array(0);
   /** Length of everything wiped so far, and how far the front has got. */
@@ -278,7 +315,12 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   let last = performance.now();
   let visible = false;
   let untilNextDrip = 0.6;
-  let pointer: { x: number; y: number } | null = null;
+  let pointer: Point | null = null;
+  /** Where the smoothed stroke has got to. It trails the pointer slightly. */
+  let brush: Point | null = null;
+  /** Distance since the last dab. */
+  let sinceDab = 0;
+  let reach = CURSOR_REACH;
   /** Seconds since a wipe last took off a fair amount of mist. */
   let rested = WIPING_PAUSE;
   let effort = 0;
@@ -289,7 +331,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (drops.length >= MAX_DROPS) return;
     drops.push({
       age: 0,
-      life: 5 + Math.random() * 4,
+      life: 3.5 + Math.random() * 3,
       speed: 0,
       runs: false,
       shed: 0,
@@ -299,47 +341,64 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   }
 
   /**
-   * Clears a soft-edged line from a to b, and marks it as wiped at that point of
-   * the path. Returns how much mist came off.
+   * Wipes one very soft round patch, and marks it as wiped at that point of the
+   * path. Returns how much mist came off.
    */
-  function clearLine(
-    ax: number,
-    ay: number,
-    bx: number,
-    by: number,
-    radius: number,
-    amount: number,
-    at: number,
-  ) {
+  function dab(x: number, y: number, radius: number, strength: number, at: number) {
     let removed = 0;
-    const fromX = Math.max(0, Math.floor((Math.min(ax, bx) - radius) / CELL));
-    const toX = Math.min(columns - 1, Math.ceil((Math.max(ax, bx) + radius) / CELL));
-    const fromY = Math.max(0, Math.floor((Math.min(ay, by) - radius) / CELL));
-    const toY = Math.min(rows - 1, Math.ceil((Math.max(ay, by) + radius) / CELL));
+    const fromX = Math.max(0, Math.floor((x - radius) / CELL));
+    const toX = Math.min(columns - 1, Math.ceil((x + radius) / CELL));
+    const fromY = Math.max(0, Math.floor((y - radius) / CELL));
+    const toY = Math.min(rows - 1, Math.ceil((y + radius) / CELL));
     for (let row = fromY; row <= toY; row++) {
+      const dy = ((row + 0.5) * CELL - y) / radius;
       for (let column = fromX; column <= toX; column++) {
-        const distance = distanceToLine(
-          (column + 0.5) * CELL,
-          (row + 0.5) * CELL,
-          ax,
-          ay,
-          bx,
-          by,
-        );
-        if (distance >= radius) continue;
-        // Trails are only a few squares wide, so they need the softer edge.
-        const slope = amount === TRAIL ? 1.2 : 3.2;
-        const falloff = Math.min(1, (1 - distance / radius) * slope);
+        const dx = ((column + 0.5) * CELL - x) / radius;
+        const inside = 1 - dx * dx - dy * dy;
+        if (inside <= 0) continue;
+        // A bell curve that reaches zero exactly at the radius.
+        const softness = inside * inside * inside;
         const i = row * columns + column;
         const before = clearness[i];
-        // Drops don't change the order of glass that is waiting its turn.
-        if (amount === TRAIL && before > 0.5 && wipedAt[i] > front) continue;
-        const after = Math.max(before, amount * falloff);
-        clearness[i] = after;
-        removed += Math.max(0, Math.min(1, after) - before);
-        // A second wipe moves a spot to the back of the queue, but the faint
-        // edge of a stroke doesn't.
-        if (after > before || falloff === 1) wipedAt[i] = at;
+        const taken = (1 - before) * softness * strength;
+        clearness[i] += taken;
+        removed += taken;
+        if (at === NO_TURN) {
+          // Drops don't change the order of glass that is waiting its turn.
+          if (wipedAt[i] <= front) wipedAt[i] = NO_TURN;
+        } else if (before < 0.05 || wipedAt[i] <= front) {
+          wipedAt[i] = at;
+        } else {
+          // A second wipe moves a spot to the back of the queue. Gradually, so
+          // two strokes that overlap don't mist over along a line.
+          wipedAt[i] += (at - wipedAt[i]) * softness * strength;
+        }
+      }
+    }
+    return removed;
+  }
+
+  /** Dabs along a curve so closely that they join into one smooth stroke. */
+  function stroke(from: Point, bend: Point, to: Point, radius: number) {
+    const spacing = radius / 8;
+    const length =
+      Math.hypot(bend.x - from.x, bend.y - from.y) +
+      Math.hypot(to.x - bend.x, to.y - bend.y);
+    const steps = Math.ceil(length / 2);
+    let removed = 0;
+    let { x, y } = from;
+    for (let step = 1; step <= steps; step++) {
+      const t = step / steps;
+      const nextX = mixCurve(from.x, bend.x, to.x, t);
+      const nextY = mixCurve(from.y, bend.y, to.y, t);
+      const distance = Math.hypot(nextX - x, nextY - y);
+      x = nextX;
+      y = nextY;
+      path += distance;
+      sinceDab += distance;
+      if (sinceDab >= spacing) {
+        sinceDab -= spacing;
+        removed += dab(x, y, radius, 0.45, path);
       }
     }
     return removed;
@@ -350,11 +409,19 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     wake();
     const from = pointer ?? { x, y };
     const tapped = !pointer;
+    reach = radius;
     pointer = { x, y };
     const distance = Math.hypot(x - from.x, y - from.y);
     const before = path;
-    path += distance;
-    effort += clearLine(from.x, from.y, x, y, radius, 1, path);
+    if (tapped) {
+      brush = { x, y };
+      effort += dab(x, y, radius, 0.97, path);
+    } else {
+      // Halfway points joined by curves turn the pointer's jumps into one line.
+      const halfway = { x: (from.x + x) / 2, y: (from.y + y) / 2 };
+      effort += stroke(brush ?? from, from, halfway, radius);
+      brush = halfway;
+    }
     if (effort > enough) {
       effort = 0;
       rested = 0;
@@ -365,7 +432,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     drops = drops.filter(
       (drop) =>
         drop.age < 0 ||
-        distanceToLine(drop.x, drop.y, from.x, from.y, x, y) > radius * 0.7,
+        distanceToLine(drop.x, drop.y, from.x, from.y, x, y) > radius * 0.5,
     );
 
     const along = () => {
@@ -375,25 +442,25 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     // A tap leaves water behind too, as if it had moved a little.
     const travelled = tapped ? radius : distance;
     sinceBead += travelled;
-    for (; sinceBead > 7; sinceBead -= 7) {
+    for (; sinceBead > 15; sinceBead -= 15) {
       const at = along();
       const angle = Math.random() * Math.PI * 2;
-      const reach = Math.sqrt(Math.random()) * radius * 0.95;
+      const reach = Math.sqrt(Math.random()) * radius * 0.6;
       addDrop({
         x: at.x + Math.cos(angle) * reach,
         y: at.y + Math.sin(angle) * reach,
-        r: 1.1 + Math.random() ** 2.6 * 4.4,
+        r: 1.2 + Math.random() ** 2.4 * 3.4,
         age: -0.25 - Math.random() * 0.9,
       });
     }
     // Water pushed to the lower edge is heavy enough to run.
     sinceRunner += travelled;
-    for (; sinceRunner > 120; sinceRunner -= 120) {
+    for (; sinceRunner > 480; sinceRunner -= 480) {
       const at = along();
       addDrop({
         x: at.x + (Math.random() - 0.5) * radius,
-        y: at.y + radius * (0.55 + Math.random() * 0.35),
-        r: 3.8 + Math.random() * 2.8,
+        y: at.y + radius * (0.35 + Math.random() * 0.25),
+        r: 3 + Math.random() * 1.6,
         age: -0.3 - Math.random() * 1.6,
         runs: !reducedMotion.matches,
       });
@@ -406,14 +473,12 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       drop.speed *= Math.random() < 0.5 ? 0.15 : 0.6;
     }
     drop.speed += (18 + drop.r * 17 - drop.speed) * Math.min(1, dt * 1.5);
-    const fromX = drop.x;
-    const fromY = drop.y;
     const step = drop.speed * dt;
     drop.y += step;
     drop.x += (Math.sin(drop.y * 0.045 + drop.seed * 40) * 0.2 +
         Math.sin(drop.y * 0.13 + drop.seed * 90) * 0.16) *
       step;
-    clearLine(fromX, fromY, drop.x, drop.y, drop.r + CELL * 1.6, TRAIL, NO_TURN);
+    dab(drop.x, drop.y, drop.r + 9, 1 - Math.exp(-step * 0.11), NO_TURN);
 
     for (const other of drops) {
       if (other === drop || other.age < 0 || other.runs || other.r <= 0) continue;
@@ -427,7 +492,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     }
 
     drop.shed += step;
-    if (drop.shed > 9 + drop.seed * 14) {
+    if (drop.shed > 26 + drop.seed * 50) {
       drop.shed = 0;
       const r = drop.r * (0.18 + Math.random() * 0.2);
       drop.r = Math.cbrt(Math.max(0, drop.r ** 3 - r ** 3 * 2.2));
@@ -441,8 +506,38 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (drop.r < 1.7) drop.runs = false;
   }
 
+  /**
+   * Averages the wiping order over nearby clear glass, so strokes that lie side
+   * by side blend into each other as they mist over.
+   */
+  function blendOrder() {
+    const order = new Float32Array(clearness.length);
+    const weight = new Float32Array(clearness.length);
+    for (let i = 0; i < clearness.length; i++) {
+      if (wipedAt[i] <= front) continue;
+      weight[i] = clearness[i];
+      order[i] = (wipedAt[i] - front) * weight[i];
+    }
+    for (const values of [order, weight]) {
+      for (let pass = 0; pass < 2; pass++) {
+        for (let row = 0; row < rows; row++) {
+          boxBlur(values, row * columns, 1, columns, BLEND);
+        }
+        for (let column = 0; column < columns; column++) {
+          boxBlur(values, column, columns, rows, BLEND);
+        }
+      }
+    }
+    for (let i = 0; i < clearness.length; i++) {
+      if (wipedAt[i] > front && weight[i] > 0.001) {
+        wipedAt[i] = front + order[i] / weight[i];
+      }
+    }
+  }
+
   /** Starts the front where the oldest clear glass is. */
   function sendFront() {
+    blendOrder();
     let oldest = path;
     for (let i = 0; i < clearness.length; i++) {
       if (clearness[i] > 0 && wipedAt[i] > front) {
@@ -458,34 +553,63 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
    * capped like the motion is, so slow computers and pauses don't delay it.
    */
   function settle(seconds: number) {
-    const moving = seconds - Math.min(seconds, Math.max(0, WIPING_PAUSE - rested));
-    rested += seconds;
-    effort *= Math.exp(-seconds * 2);
-    if (moving > 0) {
-      if (!frontSpeed) sendFront();
-      front += frontSpeed * moving;
-    } else {
-      frontSpeed = 0;
+    let active = true;
+    for (
+      let left = Math.min(seconds, LONGEST_PAUSE);
+      left > 0.0001 && active;
+      left -= STEP
+    ) {
+      active = condense(Math.min(left, STEP));
     }
-    let active = false;
     for (let i = 0; i < clearness.length; i++) {
-      if (clearness[i] > 0) {
-        // Only for the time since the front passed, in case this is a long step.
-        let passed = 0;
-        if (wipedAt[i] === NO_TURN) {
-          passed = seconds;
-        } else if (front > wipedAt[i]) {
-          passed = frontSpeed
-            ? Math.min(moving, (front - wipedAt[i]) / frontSpeed)
-            : seconds;
-        }
-        clearness[i] = Math.max(0, clearness[i] - passed / RETURN_TIME);
-        active = true;
-      }
-      gridPixels[i * 2] = clearness[i] * 127.5;
+      gridPixels[i * 2] = clearness[i] * 255;
     }
     for (const drop of drops) drop.age += seconds;
     return active;
+  }
+
+  /** One short step of the mist. Returns whether any glass is still clear. */
+  function condense(dt: number) {
+    rested += dt;
+    effort *= Math.exp(-dt * 2);
+    const resting = rested > WIPING_PAUSE;
+    if (resting) {
+      if (!frontSpeed) sendFront();
+      front += frontSpeed * dt;
+    } else {
+      frontSpeed = 0;
+    }
+
+    let active = false;
+    for (let i = 0; i < clearness.length; i++) {
+      const clear = clearness[i];
+      if (clear === 0) continue;
+      active = true;
+      if (wipedAt[i] >= front && wipedAt[i] !== NO_TURN) continue;
+      const next =
+        clear - dt * CONDENSE_RATE * (CONDENSE_START + clear * (1 - clear));
+      clearness[i] = next < 0.004 ? 0 : next;
+    }
+    if (active && resting) creep(CREEP * dt);
+    return active;
+  }
+
+  /** Evens out neighbouring squares a little. */
+  function creep(amount: number) {
+    spread.set(clearness);
+    for (let row = 0; row < rows; row++) {
+      const above = row > 0 ? -columns : 0;
+      const below = row < rows - 1 ? columns : 0;
+      for (let column = 0; column < columns; column++) {
+        const i = row * columns + column;
+        const left = column > 0 ? -1 : 0;
+        const right = column < columns - 1 ? 1 : 0;
+        const around =
+          spread[i + left] + spread[i + right] + spread[i + above] + spread[i + below];
+        if (around === 0 && spread[i] === 0) continue;
+        clearness[i] += amount * (around - 4 * spread[i]);
+      }
+    }
   }
 
   /** Moves the water. */
@@ -494,11 +618,11 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       // Now and then a drop runs by itself, which hints that the glass is wet.
       untilNextDrip -= dt;
       if (untilNextDrip <= 0) {
-        untilNextDrip = 3.5 + Math.random() * 4;
+        untilNextDrip = 7 + Math.random() * 6;
         addDrop({
           x: width * (0.04 + Math.random() * 0.92),
           y: height * Math.random() * 0.35,
-          r: 3.6 + Math.random() * 1.8,
+          r: 3 + Math.random() * 1.2,
           runs: true,
         });
       }
@@ -631,6 +755,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       columns = Math.ceil(width / CELL);
       rows = Math.ceil(height / CELL);
       clearness = new Float32Array(columns * rows);
+      spread = new Float32Array(columns * rows);
       wipedAt = new Float32Array(columns * rows);
       gridPixels = new Uint8Array(columns * rows * 2);
       drops = [];
@@ -643,6 +768,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
         gl.useProgram(program);
         gl.uniform2f(gl.getUniformLocation(program, "uSize"), width, height);
         gl.uniform1f(gl.getUniformLocation(program, "uDpr"), dpr);
+        gl.uniform2f(gl.getUniformLocation(program, "uCells"), columns, rows);
       }
     }
     measureText();
@@ -668,7 +794,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   }
   function handleTouch(event: TouchEvent) {
     const touch = event.touches[0];
-    if (event.type === "touchstart") pointer = null;
+    if (event.type === "touchstart") lift();
     if (touch) wipeAt(touch, FINGER_REACH, FINGER_EFFORT);
   }
   function handleLeave(event: PointerEvent) {
@@ -677,7 +803,10 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     lift();
   }
   function lift() {
+    // The smoothed stroke stops short of the pointer, so finish it.
+    if (pointer && brush) stroke(brush, brush, pointer, reach);
     pointer = null;
+    brush = null;
   }
   function handleLost() {
     // The CSS mist underneath takes over.
@@ -733,6 +862,30 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     gl?.deleteProgram(water);
   }
   return stop;
+}
+
+/** Averages one line of a grid over `reach` squares each way, in place. */
+function boxBlur(
+  values: Float32Array,
+  start: number,
+  stride: number,
+  length: number,
+  reach: number,
+) {
+  const line = new Float32Array(length);
+  let sum = 0;
+  for (let i = 0; i < length; i++) line[i] = values[start + i * stride];
+  for (let i = 0; i < Math.min(reach, length); i++) sum += line[i];
+  for (let i = 0; i < length; i++) {
+    if (i + reach < length) sum += line[i + reach];
+    if (i - reach - 1 >= 0) sum -= line[i - reach - 1];
+    values[start + i * stride] = sum / (2 * reach + 1);
+  }
+}
+
+/** A point on a quadratic curve from a to b that leans towards the bend. */
+function mixCurve(a: number, bend: number, b: number, t: number) {
+  return (1 - t) * ((1 - t) * a + t * bend) + t * ((1 - t) * bend + t * b);
 }
 
 function distanceToLine(
