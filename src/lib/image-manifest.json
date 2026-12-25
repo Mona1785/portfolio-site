@@ -77,19 +77,6 @@
       1600
     ]
   },
-  "/case-studies/cards/parentify.png": {
-    "base": "/optimized/parentify-79b8fe52e4",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
   "/case-studies/cards/sudostudy-loop-poster.jpg": {
     "base": "/optimized/sudostudy-loop-poster-0bf58ccf33",
     "widths": [
@@ -101,19 +88,6 @@
       1600
     ]
   },
-  "/case-studies/cards/sudostudy.png": {
-    "base": "/optimized/sudostudy-131e1d8b5e",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
   "/case-studies/cards/unation-loop-poster.jpg": {
     "base": "/optimized/unation-loop-poster-0301198880",
     "widths": [
@@ -123,19 +97,6 @@
       828,
       1200,
       1280
-    ]
-  },
-  "/case-studies/cards/unation.png": {
-    "base": "/optimized/unation-c15bdef91d",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
     ]
   },
   "/case-studies/sudostudy/interview-snapshot.avif": {
