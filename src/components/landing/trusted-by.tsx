@@ -5,9 +5,9 @@ const LOGO_WIDTH_PX = 92;
 const LOGO_HEIGHT_PX = 20;
 
 const LOGOS: { src: string; alt: string; light?: boolean }[] = [
-  // Already drawn in white, so it is greyed but not inverted.
+  // `light` logos are already drawn in white, so they are greyed but not inverted.
   { src: "/logos/kla.png", alt: "KLA", light: true },
-  { src: "/logos/samphire.svg", alt: "Samphire" },
+  { src: "/logos/samphire-full.svg", alt: "Samphire", light: true },
   { src: "/logos/gaia.png", alt: "Gaia" },
   { src: "/logos/sudostudy.svg", alt: "SudoStudy" },
   { src: "/logos/unation.svg", alt: "UNATION" },
