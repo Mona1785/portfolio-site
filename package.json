@@ -7,6 +7,7 @@
     "images": "node scripts/optimize-images.mjs",
     "prebuild": "npm run images",
     "build": "next build",
+    "build:pages": "npm run images && node scripts/prefix-public-paths.mjs && GITHUB_PAGES=true next build",
     "start": "next start",
     "lint": "eslint"
   },

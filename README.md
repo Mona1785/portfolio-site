@@ -80,6 +80,12 @@ npm run dev
 
 Open http://localhost:3000 in your browser.
 
+## Publishing
+
+Every change to `main` is published to GitHub Pages by
+`.github/workflows/github-pages.yml`. It runs `npm run build:pages`, which writes
+the whole site to `out/` as plain files, so pages can't rely on a server.
+
 ## About Me
 
 I'm Momina Rehman, a Product Designer with 8+ years of experience creating digital experiences across web and mobile platforms.

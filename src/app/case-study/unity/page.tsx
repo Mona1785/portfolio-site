@@ -4,7 +4,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
-import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { CountUp } from "@/components/case-study/count-up";
 import { FigmaBoard } from "@/components/case-study/figma-board";
 import { InViewVideo } from "@/components/case-study/in-view-video";
@@ -46,24 +45,9 @@ function ImpactBoxes() {
   );
 }
 
-export default async function UnityCaseStudy({
-  searchParams,
-}: {
-  searchParams?: Promise<{ from?: string | string[] }>;
-}) {
-  const resolvedSearchParams = searchParams ? await searchParams : undefined;
-  const from = Array.isArray(resolvedSearchParams?.from)
-    ? resolvedSearchParams?.from[0]
-    : resolvedSearchParams?.from;
-  const disableReveal = from === "other-case-studies";
-
+export default function UnityCaseStudy() {
   return (
-    <div
-      id="top"
-      className="page-backdrop"
-      data-disable-reveal={disableReveal ? "true" : undefined}
-    >
-      <InstantScrollTop />
+    <div id="top" className="page-backdrop">
       <SmoothScroll />
       <SiteHeader />
 
