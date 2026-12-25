@@ -19,7 +19,7 @@ export function ContactButton({ className }: { className?: string }) {
       type="button"
       aria-haspopup="dialog"
       onClick={openContactDialog}
-      className={className}
+      className={`cursor-pointer ${className ?? ""}`}
     >
       Contact me
     </button>
@@ -50,7 +50,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
         type="button"
         onClick={copy}
         aria-label={`Copy ${label}`}
-        className="mr-2 flex h-11 w-[4.5rem] max-[23rem]:mr-0 max-[23rem]:w-14 shrink-0 items-center justify-center rounded-full text-sm font-medium text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+        className="mr-2 flex cursor-pointer h-11 w-[4.5rem] max-[23rem]:mr-0 max-[23rem]:w-14 shrink-0 items-center justify-center rounded-full text-sm font-medium text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
       >
         {status === "copied" ? "Copied" : status === "failed" ? "Failed" : "Copy"}
       </button>
@@ -163,7 +163,7 @@ export function ContactDialog() {
             type="button"
             onClick={() => ref.current?.close()}
             aria-label="Close"
-            className="absolute top-3.5 right-3.5 flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+            className="absolute top-3.5 right-3.5 flex cursor-pointer h-11 w-11 items-center justify-center rounded-full transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
               <path

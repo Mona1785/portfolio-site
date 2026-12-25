@@ -83,7 +83,7 @@ export function MobileNav() {
               setOpen(false);
               openContactDialog();
             }}
-            className={itemClass}
+            className={`${itemClass} cursor-pointer`}
           >
             Contact me
           </button>
