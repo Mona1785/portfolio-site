@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
  * away and leaves beads of water. Heavy ones run down, then the mist returns.
  *
  * Legibility: the shaders never let a pixel near the parent's text get brighter
- * than TEXT_CAP, whatever the mist, lights or drops are doing. If it changes,
+ * than TEXT_CAP, whatever the mist, glow or drops are doing. If it changes,
  * check the footer's text colours against it.
  */
 
@@ -43,9 +43,28 @@ type Drop = {
 const COMMON = `
   precision highp float;
   uniform vec2 uSize;
-  uniform sampler2D uSharp;
-  uniform sampler2D uSoft;
   uniform sampler2D uGrid;
+  uniform float uTime;
+
+  float glow(vec2 p, vec2 center, vec2 reach) {
+    vec2 d = (p - center * uSize) / reach;
+    return exp(-dot(d, d));
+  }
+
+  // Behind the glass: the site's own near-black, with a slow drift of its
+  // accent colours. A full drift takes about a minute.
+  vec3 view(vec2 p) {
+    float t = uTime * 0.1;
+    vec2 reach = vec2(max(uSize.x * 0.3, 190.0), uSize.y * 0.62);
+    vec3 color = vec3(0.040, 0.042, 0.062);
+    color += vec3(0.400, 0.420, 0.900) * 0.62
+      * glow(p, vec2(0.74 + 0.10 * sin(t), 0.92 + 0.14 * cos(t * 0.8)), reach);
+    color += vec3(0.420, 0.480, 0.720) * 0.42
+      * glow(p, vec2(0.40 + 0.12 * cos(t * 0.7), 0.05 + 0.12 * sin(t)), reach);
+    color += vec3(0.330, 0.290, 0.760) * 0.36
+      * glow(p, vec2(0.06 + 0.08 * sin(t * 0.9 + 2.0), 0.80), reach * 0.8);
+    return color;
+  }
 
   // Scales a colour down until its luminance is within the limit for this spot.
   vec3 capped(vec3 color, float nearText) {
@@ -103,22 +122,23 @@ const GLASS_FRAGMENT = `
     clear += ragged * 0.3 * smoothstep(0.0, 0.5, clear);
     float wiped = smoothstep(0.05, 0.95, clear);
 
-    vec3 view = texture2D(uSharp, uv).rgb;
+    vec3 behind = view(p);
+    float dither = hash(gl_FragCoord.xy) - 0.5;
 
     float cloud = noise(p * 0.006 + 3.0) * 0.6 + noise(p * 0.019) * 0.4;
     vec3 mist = mix(vec3(0.205, 0.245, 0.305), vec3(0.285, 0.33, 0.395), cloud);
     // Frostier away from the text.
     mist = mix(mist * 1.22 + 0.02, mist, grid.a);
     // The glow fades out before it reaches the text, so the limit never shows.
-    mist += texture2D(uSoft, uv).rgb * mix(0.4, 0.1, grid.a);
+    mist += behind * mix(0.38, 0.1, grid.a);
     // Turned, so the squares the beads sit in never line up into rows.
     float grain = beads(mat2(0.80, 0.60, -0.60, 0.80) * p, 3.2)
       + 0.8 * beads(mat2(0.39, -0.92, 0.92, 0.39) * p, 5.3);
-    mist += grain * 0.06 + (hash(gl_FragCoord.xy) - 0.5) * 0.018;
+    mist += grain * 0.06 + dither * 0.018;
 
     // Water gathers in a thin bright line where the mist stops.
     float rim = wiped * (1.0 - wiped) * 4.0;
-    vec3 color = mix(mist, view, wiped) + rim * vec3(0.035, 0.042, 0.05);
+    vec3 color = mix(mist, behind + dither * 0.008, wiped) + rim * vec3(0.035, 0.042, 0.05);
 
     gl_FragColor = vec4(capped(color, grid.a), 1.0);
   }
@@ -166,8 +186,7 @@ const DROP_FRAGMENT = `
     if (alpha <= 0.0) discard;
 
     // A drop is a tiny lens: it shows the view upside down.
-    vec2 uv = (vCenter - q * (vRadius * 5.0 + 12.0)) / uSize;
-    vec3 color = texture2D(uSharp, clamp(uv, 0.0, 1.0)).rgb * 1.5;
+    vec3 color = view(vCenter - q * (vRadius * 14.0 + 40.0)) * 1.4;
     float inside = clamp(1.0 - d * d, 0.0, 1.0);
     color += vec3(0.38, 0.43, 0.50) * smoothstep(-0.1, 1.0, q.y) * (1.0 - inside * 0.6);
     color *= mix(0.45, 1.0, smoothstep(0.0, 0.45, inside + max(q.y, 0.0) * 0.5));
@@ -199,85 +218,6 @@ function buildProgram(
   return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
 }
 
-/** Repeatable random numbers, so the view is the same on every visit. */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-}
-
-/** Mostly cold city lights, with a few warm windows. */
-const LIGHTS = [
-  "120 165 255",
-  "120 165 255",
-  "150 205 255",
-  "136 143 255",
-  "95 220 225",
-  "255 186 110",
-  "255 120 150",
-];
-
-/**
- * The view behind the glass: a city at night, out of focus. `soft` draws the
- * same lights spread out, as they look through mist. (Safari only recently
- * learned to blur a canvas, so nothing here relies on that.)
- */
-function drawView(width: number, height: number, soft: boolean) {
-  const canvas = document.createElement("canvas");
-  const scale = soft ? 0.25 : 1;
-  canvas.width = Math.max(1, Math.round(width * scale));
-  canvas.height = Math.max(1, Math.round(height * scale));
-  const context = canvas.getContext("2d");
-  if (!context) return null;
-  context.scale(canvas.width / width, canvas.height / height);
-
-  const sky = context.createLinearGradient(0, 0, 0, height);
-  sky.addColorStop(0, "#0d1530");
-  sky.addColorStop(0.6, "#22345f");
-  sky.addColorStop(1, "#101a36");
-  context.fillStyle = sky;
-  context.fillRect(0, 0, width, height);
-
-  context.globalCompositeOperation = "lighter";
-  const random = seeded(4217);
-  const count = Math.round(Math.min(170, 40 + width / 11));
-  for (let i = 0; i < count; i++) {
-    const x = random() * width;
-    // Gathered around a skyline just below the middle.
-    const y = height * (0.56 + (random() + random() - 1) * 0.55);
-    const size = 3 + random() ** 2.6 * 30;
-    // Small lights are sharper, so they are brighter too.
-    const strength = (0.16 + random() * 0.4) * (size < 9 ? 1.6 : 1);
-    const color = LIGHTS[Math.floor(random() * LIGHTS.length)];
-    if (!soft) {
-      // The haze around each light.
-      const reach = size * 3 + 20;
-      const haze = context.createRadialGradient(x, y, 0, x, y, reach);
-      haze.addColorStop(0, `rgb(${color} / ${strength * 0.3})`);
-      haze.addColorStop(1, `rgb(${color} / 0)`);
-      context.fillStyle = haze;
-      context.fillRect(x - reach, y - reach, reach * 2, reach * 2);
-    }
-    const radius = soft ? size * 2.6 + 26 : size;
-    const light = context.createRadialGradient(x, y, 0, x, y, radius);
-    if (soft) {
-      light.addColorStop(0, `rgb(${color} / ${strength * 0.7})`);
-      light.addColorStop(0.5, `rgb(${color} / ${strength * 0.22})`);
-      light.addColorStop(1, `rgb(${color} / 0)`);
-    } else {
-      // An out-of-focus point is an even disc with a slightly brighter edge.
-      light.addColorStop(0, `rgb(${color} / ${strength * 0.75})`);
-      light.addColorStop(0.72, `rgb(${color} / ${strength * 0.8})`);
-      light.addColorStop(0.86, `rgb(${color} / ${strength})`);
-      light.addColorStop(1, `rgb(${color} / 0)`);
-    }
-    context.fillStyle = light;
-    context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-  }
-  return canvas;
-}
-
 /** Runs the glass until the returned function is called. */
 function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
@@ -300,24 +240,18 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   gl.bindBuffer(gl.ARRAY_BUFFER, dropBuffer);
   gl.bufferData(gl.ARRAY_BUFFER, dropData.byteLength, gl.DYNAMIC_DRAW);
 
-  const textures = ["uSharp", "uSoft", "uGrid"].map((name, unit) => {
-    const texture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    for (const program of [glass, water]) {
-      gl.useProgram(program);
-      gl.uniform1i(gl.getUniformLocation(program, name), unit);
-    }
-    return texture;
-  });
+  const grid = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, grid);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
   const positionAt = gl.getAttribLocation(glass, "aPosition");
+  const glassTime = gl.getUniformLocation(glass, "uTime");
+  const waterTime = gl.getUniformLocation(water, "uTime");
   const dropAt = gl.getAttribLocation(water, "aDrop");
   const shapeAt = gl.getAttribLocation(water, "aShape");
 
@@ -333,6 +267,8 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
 
   let frame = 0;
   let last = 0;
+  /** Seconds the glow has been drifting. */
+  let time = 0;
   let visible = false;
   let untilNextDrip = 0.6;
   let pointer: { x: number; y: number } | null = null;
@@ -470,6 +406,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
 
   function update(dt: number) {
     if (!reducedMotion.matches) {
+      time += dt;
       // Now and then a drop runs by itself, which hints that the glass is wet.
       untilNextDrip -= dt;
       if (untilNextDrip <= 0) {
@@ -510,7 +447,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
 
   function draw() {
     if (!gl) return;
-    gl.activeTexture(gl.TEXTURE2);
     gl.texImage2D(
       gl.TEXTURE_2D,
       0,
@@ -525,6 +461,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
 
     gl.disable(gl.BLEND);
     gl.useProgram(glass);
+    gl.uniform1f(glassTime, time);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.enableVertexAttribArray(positionAt);
     gl.vertexAttribPointer(positionAt, 2, gl.FLOAT, false, 0, 0);
@@ -547,6 +484,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (!count) return;
     gl.enable(gl.BLEND);
     gl.useProgram(water);
+    gl.uniform1f(waterTime, time);
     gl.bindBuffer(gl.ARRAY_BUFFER, dropBuffer);
     gl.bufferSubData(
       gl.ARRAY_BUFFER,
@@ -629,19 +567,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
         gl.uniform2f(gl.getUniformLocation(program, "uSize"), width, height);
         gl.uniform1f(gl.getUniformLocation(program, "uDpr"), dpr);
       }
-      [false, true].forEach((soft, unit) => {
-        const view = drawView(width, height, soft);
-        if (!view) return;
-        gl.activeTexture(gl.TEXTURE0 + unit);
-        gl.texImage2D(
-          gl.TEXTURE_2D,
-          0,
-          gl.RGB,
-          gl.RGB,
-          gl.UNSIGNED_BYTE,
-          view,
-        );
-      });
     }
     measureText();
     update(0);
@@ -709,7 +634,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     host.removeEventListener("touchend", lift);
     host.removeEventListener("touchcancel", lift);
     canvas.removeEventListener("webglcontextlost", handleLost);
-    textures.forEach((texture) => gl?.deleteTexture(texture));
+    gl?.deleteTexture(grid);
     gl?.deleteBuffer(quad);
     gl?.deleteBuffer(dropBuffer);
     gl?.deleteProgram(glass);
