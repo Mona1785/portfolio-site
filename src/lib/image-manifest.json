@@ -23,12 +23,6 @@
       1920
     ]
   },
-  "/case-studies/UNATION/lucas-greg-milano.png": {
-    "base": "/optimized/lucas-greg-milano-b505d994ac",
-    "widths": [
-      240
-    ]
-  },
   "/case-studies/UNATION/old-single-page-event-form.png": {
     "base": "/optimized/old-single-page-event-form-fde393efb0",
     "widths": [
@@ -805,6 +799,42 @@
       828,
       1200,
       1512
+    ]
+  },
+  "/testimonials/arslan-arshad.png": {
+    "base": "/optimized/arslan-arshad-61f3dfe6e5",
+    "widths": [
+      92
+    ]
+  },
+  "/testimonials/dan-purvis.png": {
+    "base": "/optimized/dan-purvis-197fe9c6b2",
+    "widths": [
+      92
+    ]
+  },
+  "/testimonials/gregory-milano.png": {
+    "base": "/optimized/gregory-milano-4dd709b6de",
+    "widths": [
+      92
+    ]
+  },
+  "/testimonials/hamza-zia.png": {
+    "base": "/optimized/hamza-zia-4dcdf6cd3c",
+    "widths": [
+      92
+    ]
+  },
+  "/testimonials/nathan-patton.png": {
+    "base": "/optimized/nathan-patton-ed8cecb25c",
+    "widths": [
+      92
+    ]
+  },
+  "/testimonials/saima-omar.png": {
+    "base": "/optimized/saima-omar-a1cee5753b",
+    "widths": [
+      92
     ]
   }
 }
