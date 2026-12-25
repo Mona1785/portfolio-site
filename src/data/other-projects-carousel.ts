@@ -1,5 +1,6 @@
 import type { OtherProjectStyleCardProps } from "@/components/landing/other-project-style-card";
-import { otherProjects } from "@/data/other-projects";
+import { caseStudyCovers } from "@/data/case-study-covers";
+import { otherProjects, type OtherProject } from "@/data/other-projects";
 
 /** Main case study cards (same order as home) for carousels. */
 export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
@@ -11,8 +12,7 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
       "Redesigning SudoStudy; an AI-powered Ed-tech platform, to help students study smarter",
     description:
       "Led the full redesign from research to UI—stronger engagement, longer sessions, and fewer first-session exits.",
-    coverImage: "/case-studies/cards/sudostudy.png",
-    coverImageAlt: "SudoStudy case study cover",
+    ...caseStudyCovers.sudostudy,
     ctaLabel: "View project",
     headingMaxLines: 2,
   },
@@ -24,8 +24,7 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
       "Solving fragmentation with the Unity Design System for UNATION; an event discovery platform",
     description:
       "Unity Design System, redesigned flows, PWAs, and Experiences—faster publishing, stronger engagement, and new revenue.",
-    coverImage: "/case-studies/cards/unation.png",
-    coverImageAlt: "UNATION case study cover",
+    ...caseStudyCovers.unation,
     ctaLabel: "View project",
     headingMaxLines: 2,
   },
@@ -37,51 +36,24 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
       "Building emotional intelligence with Parentify through culturally aware design",
     description:
       "Scenario-based learning, mood check-ins, and culturally aware UX for stronger parent-child conversations.",
-    coverImage: "/case-studies/cards/parentify.png",
-    coverImageAlt: "Parentify case study cover",
+    ...caseStudyCovers.parentify,
     ctaLabel: "View project",
     headingMaxLines: 2,
   },
 ];
 
-const sideProjectCarouselCards: OtherProjectStyleCardProps[] = [
-  {
-    href: "/side-projects/portfolio-site",
-    brandName: "",
-    brandLogo: "",
-    hideBrand: true,
-    title: "Designed and coded my portfolio website",
-    description:
-      "From design to code: building and launching my portfolio website from concept to live site.",
-    coverImage: "/side_projects/Group 5766.png",
-    coverImageAlt: "Portfolio website shown on laptop and phone mockups",
+function projectToCard(project: OtherProject): OtherProjectStyleCardProps {
+  return {
+    href: `/projects/${project.slug}`,
+    brandName: project.brandName,
+    brandLogo: project.brandLogo,
+    title: project.title,
+    description: project.description,
+    coverImage: project.coverImage,
+    coverImageAlt: project.coverImageAlt,
+    coverVideo: project.coverVideo,
     ctaLabel: "View project",
-  },
-  {
-    href: "/side-projects/love-of-type",
-    brandName: "",
-    brandLogo: "",
-    hideBrand: true,
-    title: "For the love of type",
-    description:
-      "An exploration of letterforms, spacing, and visual rhythm through bold typographic compositions.",
-    coverImage: "/side_projects/Love_of_type.png",
-    coverImageAlt: "Love of Type side project cover",
-    ctaLabel: "View project",
-  },
-];
-
-function otherProjectEntriesToCards(): OtherProjectStyleCardProps[] {
-  return otherProjects.map((p) => ({
-    href: `/projects/${p.slug}`,
-    brandName: p.brandName,
-    brandLogo: p.brandLogo,
-    title: p.title,
-    description: p.description,
-    coverImage: p.coverImage,
-    coverImageAlt: p.coverImageAlt,
-    ctaLabel: "View project" as const,
-  }));
+  };
 }
 
 /** Gaia project page: all three case studies + other projects except the Gaia site page. */
@@ -97,18 +69,9 @@ export function getOtherProjectPageCarouselItems(
 ): OtherProjectStyleCardProps[] {
   const fromOtherProjects = otherProjects
     .filter((p) => p.slug !== omitOtherProjectSlug)
-    .map((p) => ({
-      href: `/projects/${p.slug}`,
-      brandName: p.brandName,
-      brandLogo: p.brandLogo,
-      title: p.title,
-      description: p.description,
-      coverImage: p.coverImage,
-      coverImageAlt: p.coverImageAlt,
-      ctaLabel: "View project" as const,
-    }));
+    .map(projectToCard);
 
-  return [...caseStudyCarouselCards, ...fromOtherProjects, ...sideProjectCarouselCards];
+  return [...caseStudyCarouselCards, ...fromOtherProjects];
 }
 
 /**
@@ -121,5 +84,5 @@ export function getCaseStudyPageCarouselItems(
   const studies = caseStudyCarouselCards.filter(
     (c) => c.href !== omitCaseStudyHref,
   );
-  return [...studies, ...otherProjectEntriesToCards(), ...sideProjectCarouselCards];
+  return [...studies, ...otherProjects.map(projectToCard)];
 }

@@ -1,21 +1,13 @@
 {
-  "/case-studies/Parentify/parentify-hero.png": {
-    "base": "/optimized/parentify-hero-a1d41d98de",
+  "/case-studies/UNATION/create-event-flow-loop-poster.jpg": {
+    "base": "/optimized/create-event-flow-loop-poster-083820bfa0",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/case-studies/UNATION/lucas-greg-milano.png": {
-    "base": "/optimized/lucas-greg-milano-b505d994ac",
-    "widths": [
-      240
+      1920
     ]
   },
   "/case-studies/UNATION/old-single-page-event-form.png": {
@@ -57,56 +49,48 @@
       3200
     ]
   },
-  "/case-studies/cards/parentify.png": {
-    "base": "/optimized/parentify-79b8fe52e4",
+  "/case-studies/UNATION/unity-design-system-loop-poster.jpg": {
+    "base": "/optimized/unity-design-system-loop-poster-081a510311",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1920
     ]
   },
-  "/case-studies/cards/sudostudy.png": {
-    "base": "/optimized/sudostudy-131e1d8b5e",
+  "/case-studies/cards/parentify-loop-poster.jpg": {
+    "base": "/optimized/parentify-loop-poster-6def2d49b8",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1600
     ]
   },
-  "/case-studies/cards/unation.png": {
-    "base": "/optimized/unation-c15bdef91d",
+  "/case-studies/cards/sudostudy-loop-poster.jpg": {
+    "base": "/optimized/sudostudy-loop-poster-0bf58ccf33",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1600
     ]
   },
-  "/case-studies/sudostudy/hero.png": {
-    "base": "/optimized/hero-847f5ad236",
+  "/case-studies/cards/unation-loop-poster.jpg": {
+    "base": "/optimized/unation-loop-poster-0301198880",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1280
     ]
   },
   "/case-studies/sudostudy/interview-snapshot.avif": {
@@ -252,6 +236,17 @@
       3840
     ]
   },
+  "/case-studies/sudostudy/sign-up-loop-poster.jpg": {
+    "base": "/optimized/sign-up-loop-poster-11b0800a2d",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
   "/logos/gaia.png": {
     "base": "/optimized/gaia-525d69f6fb",
     "widths": [
@@ -284,94 +279,48 @@
       600
     ]
   },
-  "/other-projects/FWIW/1-log-in.avif": {
-    "base": "/optimized/1-log-in-c20f80d6d1",
+  "/other-projects/FWIW/fwiw-loop-poster.jpg": {
+    "base": "/optimized/fwiw-loop-poster-4567f53279",
     "widths": [
       256,
       384,
       640,
       828,
-      1000
+      1200,
+      1280
     ]
   },
-  "/other-projects/FWIW/2-complete-profile.avif": {
-    "base": "/optimized/2-complete-profile-9b46062018",
+  "/other-projects/FWIW/rewards-loop-poster.jpg": {
+    "base": "/optimized/rewards-loop-poster-5b7d0f7e2a",
     "widths": [
       256,
       384,
       640,
       828,
-      1000
+      1200,
+      1920
     ]
   },
-  "/other-projects/FWIW/3-surveys.avif": {
-    "base": "/optimized/3-surveys-a616a4b945",
+  "/other-projects/FWIW/sign-up-loop-poster.jpg": {
+    "base": "/optimized/sign-up-loop-poster-37ad1c2d9d",
     "widths": [
       256,
       384,
       640,
       828,
-      1000
+      1200,
+      1920
     ]
   },
-  "/other-projects/FWIW/4-daily-poll.avif": {
-    "base": "/optimized/4-daily-poll-5bdded976c",
+  "/other-projects/FWIW/surveys-loop-poster.jpg": {
+    "base": "/optimized/surveys-loop-poster-02e99f0202",
     "widths": [
       256,
       384,
       640,
       828,
-      999
-    ]
-  },
-  "/other-projects/FWIW/5-hospitality-survey.avif": {
-    "base": "/optimized/5-hospitality-survey-7b98c4407a",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/6-survey-screen.avif": {
-    "base": "/optimized/6-survey-screen-c89d5457fe",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/7-rewards.avif": {
-    "base": "/optimized/7-rewards-e5812ffa38",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/8-account.avif": {
-    "base": "/optimized/8-account-fc7a205241",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/9-survey-history.avif": {
-    "base": "/optimized/9-survey-history-89d88c092f",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
+      1200,
+      1920
     ]
   },
   "/other-projects/Freakn_Fast/checkout-process-v4.avif": {
@@ -387,6 +336,17 @@
       3840
     ]
   },
+  "/other-projects/Freakn_Fast/customer-flow-loop-poster.jpg": {
+    "base": "/optimized/customer-flow-loop-poster-074a6c6b02",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
   "/other-projects/Freakn_Fast/customer-tracking-order.avif": {
     "base": "/optimized/customer-tracking-order-f8373d29cd",
     "widths": [
@@ -400,17 +360,15 @@
       3840
     ]
   },
-  "/other-projects/Freakn_Fast/freakfast-cover.avif": {
-    "base": "/optimized/freakfast-cover-4f904c7e49",
+  "/other-projects/Freakn_Fast/freakn-fast-loop-poster.jpg": {
+    "base": "/optimized/freakn-fast-loop-poster-15a3510214",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3840
+      1280
     ]
   },
   "/other-projects/Freakn_Fast/high-fidelity-screens-ready-for-dev-hand-off.avif": {
@@ -478,6 +436,17 @@
       3840
     ]
   },
+  "/other-projects/Freakn_Fast/rider-flow-loop-poster.jpg": {
+    "base": "/optimized/rider-flow-loop-poster-2db6700b3b",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
   "/other-projects/Freakn_Fast/sign-up-screens-v2.avif": {
     "base": "/optimized/sign-up-screens-v2-6088ec9147",
     "widths": [
@@ -523,6 +492,63 @@
       240
     ]
   },
+  "/other-projects/Gaia/campaign-metrics.png": {
+    "base": "/optimized/campaign-metrics-bd99a0cd4e",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920,
+      1924
+    ]
+  },
+  "/other-projects/Gaia/dashboard-loop-poster.jpg": {
+    "base": "/optimized/dashboard-loop-poster-c761079f51",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
+  "/other-projects/Gaia/dashboard.png": {
+    "base": "/optimized/dashboard-568e6847c5",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920,
+      1921
+    ]
+  },
+  "/other-projects/Gaia/gaia-loop-poster.jpg": {
+    "base": "/optimized/gaia-loop-poster-029c2b7d74",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1280
+    ]
+  },
+  "/other-projects/Gaia/website-loop-poster.jpg": {
+    "base": "/optimized/website-loop-poster-356b8c574e",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1920
+    ]
+  },
   "/other-projects/Gaia_1_website/1.png": {
     "base": "/optimized/1-9b3caa2e45",
     "widths": [
@@ -562,527 +588,81 @@
       3840
     ]
   },
-  "/other-projects/Gaia_ebook/00-cover.avif": {
-    "base": "/optimized/00-cover-67fdae15d4",
+  "/other-projects/Smarta_Work/account-loop-poster.jpg": {
+    "base": "/optimized/account-loop-poster-84d85e8a8b",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3542
+      1920
     ]
   },
-  "/other-projects/Gaia_ebook/1.avif": {
-    "base": "/optimized/1-7357a24d0b",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/10.avif": {
-    "base": "/optimized/10-904dea8da8",
+  "/other-projects/Smarta_Work/application-loop-poster.jpg": {
+    "base": "/optimized/application-loop-poster-d53bd72d61",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3542
+      1920
     ]
   },
-  "/other-projects/Gaia_ebook/11.avif": {
-    "base": "/optimized/11-123653d35e",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/12.avif": {
-    "base": "/optimized/12-b5cb5e9a1c",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/13.avif": {
-    "base": "/optimized/13-3c16854168",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/14.avif": {
-    "base": "/optimized/14-0dc5925b4e",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/15.avif": {
-    "base": "/optimized/15-73229f0aa6",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/16.avif": {
-    "base": "/optimized/16-50ada5cf53",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/17.avif": {
-    "base": "/optimized/17-baacce22af",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1180
-    ]
-  },
-  "/other-projects/Gaia_ebook/18.avif": {
-    "base": "/optimized/18-11f8577126",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1180
-    ]
-  },
-  "/other-projects/Gaia_ebook/19.avif": {
-    "base": "/optimized/19-b06cec9e1f",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/2.avif": {
-    "base": "/optimized/2-f95407d477",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/20.avif": {
-    "base": "/optimized/20-c39d97d535",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/21.avif": {
-    "base": "/optimized/21-24f8621027",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1180
-    ]
-  },
-  "/other-projects/Gaia_ebook/22.avif": {
-    "base": "/optimized/22-ee67b8c53d",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1180
-    ]
-  },
-  "/other-projects/Gaia_ebook/23.avif": {
-    "base": "/optimized/23-94f488eb78",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/24.avif": {
-    "base": "/optimized/24-99129cbdae",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/25.avif": {
-    "base": "/optimized/25-a7c9b2d3a9",
+  "/other-projects/Smarta_Work/job-posting-loop-poster.jpg": {
+    "base": "/optimized/job-posting-loop-poster-ef9a39bda0",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3542
+      1920
     ]
   },
-  "/other-projects/Gaia_ebook/26.avif": {
-    "base": "/optimized/26-fe40535738",
+  "/other-projects/Smarta_Work/landing-loop-poster.jpg": {
+    "base": "/optimized/landing-loop-poster-542d8349a8",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3542
+      1920
     ]
   },
-  "/other-projects/Gaia_ebook/27.avif": {
-    "base": "/optimized/27-c17c717b55",
+  "/other-projects/Smarta_Work/messages-loop-poster.jpg": {
+    "base": "/optimized/messages-loop-poster-944baf4967",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3542
+      1920
     ]
   },
-  "/other-projects/Gaia_ebook/28.avif": {
-    "base": "/optimized/28-e2ea314d22",
+  "/other-projects/Smarta_Work/profile-loop-poster.jpg": {
+    "base": "/optimized/profile-loop-poster-1b261795b6",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3542
+      1920
     ]
   },
-  "/other-projects/Gaia_ebook/29.avif": {
-    "base": "/optimized/29-a9a8749f87",
+  "/other-projects/Smarta_Work/smarta-work-loop-poster.jpg": {
+    "base": "/optimized/smarta-work-loop-poster-30a735198e",
     "widths": [
       256,
       384,
       640,
       828,
       1200,
-      1920,
-      2560,
-      3542
-    ]
-  },
-  "/other-projects/Gaia_ebook/3.avif": {
-    "base": "/optimized/3-38caf709a5",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/4.avif": {
-    "base": "/optimized/4-b6807adb23",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3542
-    ]
-  },
-  "/other-projects/Gaia_ebook/5.avif": {
-    "base": "/optimized/5-ab03b6d8e5",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3542
-    ]
-  },
-  "/other-projects/Gaia_ebook/6.avif": {
-    "base": "/optimized/6-024ca00290",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3542
-    ]
-  },
-  "/other-projects/Gaia_ebook/7.avif": {
-    "base": "/optimized/7-140ece5c6c",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/8.avif": {
-    "base": "/optimized/8-ede91bd776",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1181
-    ]
-  },
-  "/other-projects/Gaia_ebook/9.avif": {
-    "base": "/optimized/9-26a2faa255",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3542
-    ]
-  },
-  "/other-projects/Gaia_ebook/cover-image.avif": {
-    "base": "/optimized/cover-image-b8acb8bab7",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/Smarta_Work/client-job-posting.avif": {
-    "base": "/optimized/client-job-posting-6b28848b14",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/Smarta_Work/freelancer-job-application.avif": {
-    "base": "/optimized/freelancer-job-application-793f1192ba",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/Smarta_Work/freelancer-profile-set-up.avif": {
-    "base": "/optimized/freelancer-profile-set-up-69409e4e5f",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/Smarta_Work/landing-page.avif": {
-    "base": "/optimized/landing-page-2f26505d17",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/Smarta_Work/messages.avif": {
-    "base": "/optimized/messages-ffe47e28c1",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/Smarta_Work/smarta-work-cover.avif": {
-    "base": "/optimized/smarta-work-cover-0f03834db7",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/chaashni.avif": {
-    "base": "/optimized/chaashni-d512e1728a",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
-    ]
-  },
-  "/other-projects/chaashni/1-chaasni-cover.avif": {
-    "base": "/optimized/1-chaasni-cover-fd4e0b8db0",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/chaashni/2.avif": {
-    "base": "/optimized/2-bb364e0b7c",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2251
-    ]
-  },
-  "/other-projects/chaashni/3.avif": {
-    "base": "/optimized/3-d6ef8611df",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/chaashni/4.avif": {
-    "base": "/optimized/4-be31401d39",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/chaashni/5.avif": {
-    "base": "/optimized/5-e410a248d8",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3840
-    ]
-  },
-  "/other-projects/chaashni/6.avif": {
-    "base": "/optimized/6-ea44caa992",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2560,
-      3480
-    ]
-  },
-  "/other-projects/freakn-fast.avif": {
-    "base": "/optimized/freakn-fast-3a96f048a7",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
+      1280
     ]
   },
   "/other-projects/fundfluent.avif": {
@@ -1096,191 +676,40 @@
       1512
     ]
   },
-  "/other-projects/fwiw.avif": {
-    "base": "/optimized/fwiw-2cca302010",
+  "/testimonials/arslan-arshad.png": {
+    "base": "/optimized/arslan-arshad-61f3dfe6e5",
     "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
+      92
     ]
   },
-  "/other-projects/gaia-1-website-design.avif": {
-    "base": "/optimized/gaia-1-website-design-fc2d9c665f",
+  "/testimonials/dan-purvis.png": {
+    "base": "/optimized/dan-purvis-197fe9c6b2",
     "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
+      92
     ]
   },
-  "/other-projects/gaia-2-ebook.avif": {
-    "base": "/optimized/gaia-2-ebook-e233843641",
+  "/testimonials/gregory-milano.png": {
+    "base": "/optimized/gregory-milano-4dd709b6de",
     "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
+      92
     ]
   },
-  "/other-projects/smarta-work-web.avif": {
-    "base": "/optimized/smarta-work-web-07c2163885",
+  "/testimonials/hamza-zia.png": {
+    "base": "/optimized/hamza-zia-4dcdf6cd3c",
     "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
+      92
     ]
   },
-  "/side_projects/Group 5766.png": {
-    "base": "/optimized/group-5766-36b5c304d8",
+  "/testimonials/nathan-patton.png": {
+    "base": "/optimized/nathan-patton-ed8cecb25c",
     "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2320
+      92
     ]
   },
-  "/side_projects/Love_of_type.png": {
-    "base": "/optimized/love-of-type-ab5b9f8768",
+  "/testimonials/saima-omar.png": {
+    "base": "/optimized/saima-omar-a1cee5753b",
     "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
-    ]
-  },
-  "/side_projects/Love_of_type/1.avif": {
-    "base": "/optimized/1-a67ab6761c",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2320
-    ]
-  },
-  "/side_projects/Love_of_type/2.avif": {
-    "base": "/optimized/2-b949f26cd2",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2321
-    ]
-  },
-  "/side_projects/Love_of_type/3.avif": {
-    "base": "/optimized/3-0f205a4a97",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2320
-    ]
-  },
-  "/side_projects/Love_of_type/4.avif": {
-    "base": "/optimized/4-4ce2409978",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2312
-    ]
-  },
-  "/side_projects/Love_of_type/5.avif": {
-    "base": "/optimized/5-b1596b434a",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2320
-    ]
-  },
-  "/side_projects/Love_of_type/6.avif": {
-    "base": "/optimized/6-5bfcd596bf",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2312
-    ]
-  },
-  "/side_projects/Love_of_type/7.avif": {
-    "base": "/optimized/7-7acd4d0a3f",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2312
-    ]
-  },
-  "/side_projects/Love_of_type/8.avif": {
-    "base": "/optimized/8-4e47a129fa",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2312
-    ]
-  },
-  "/side_projects/Love_of_type/9.avif": {
-    "base": "/optimized/9-33187fd123",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2320
-    ]
-  },
-  "/side_projects/group-5766.avif": {
-    "base": "/optimized/group-5766-3040a3778e",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1920,
-      2320
+      92
     ]
   }
 }

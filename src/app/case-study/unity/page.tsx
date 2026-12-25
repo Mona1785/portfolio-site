@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -7,13 +5,20 @@ import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { Reveal } from "@/components/landing/reveal";
 import { CaseStudyOtherProjectsEnd } from "@/components/case-study/case-study-other-projects-end";
 import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
+import { CountUp } from "@/components/case-study/count-up";
+import { FigmaBoard } from "@/components/case-study/figma-board";
+import { InViewVideo } from "@/components/case-study/in-view-video";
+import { LitLines } from "@/components/case-study/lit-lines";
+import { ScreenRow } from "@/components/case-study/screen-row";
 import {
   Divider,
   ImpactBox,
   LabeledBlock,
+  MoreDetail,
   Prose,
   SectionHeading,
   SubHeading,
+  Wide,
 } from "@/components/case-study/case-study-ui";
 
 export const metadata: Metadata = {
@@ -22,35 +27,22 @@ export const metadata: Metadata = {
     "A UX case study on the Unity Design System for UNATION, event creation, PWA rollout, and the Experiences revenue surface.",
 };
 
-function VideoFigure({
-  caption,
-  src,
-}: {
-  caption: string;
-  src: string;
-}) {
+function ImpactBoxes() {
   return (
-    <figure className="mt-4 flex flex-col items-center gap-4 text-center text-[#5f5f5f] md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]">
-      <figcaption className="text-xs italic leading-[150%]">{caption}</figcaption>
-      <div
-        className="w-full overflow-clip rounded-2xl bg-[#e5e5e3]"
-        style={{
-          aspectRatio: "2 / 1",
-          border: "0.5px solid #c5deea",
-          boxShadow: "2px 0 17px -3px rgba(0, 0, 0, 0.14)",
-        }}
-      >
-        <video
-          src={src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className="h-full w-full object-cover"
-        />
-      </div>
-    </figure>
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <ImpactBox
+        value={<CountUp from={1} to={2} suffix="x" />}
+        label="Faster event creation & fewer support tickets"
+      />
+      <ImpactBox
+        value={<CountUp to={18} prefix="+" suffix="%" />}
+        label="Engagement across web/iOS/Android"
+      />
+      <ImpactBox
+        value={<CountUp to={110} />}
+        label={<>&lsquo;Experiences&rsquo; sold in first few weeks of launch</>}
+      />
+    </div>
   );
 }
 
@@ -68,78 +60,49 @@ export default async function UnityCaseStudy({
   return (
     <div
       id="top"
-      className="bg-white text-[#151515]"
+      className="page-backdrop"
       data-disable-reveal={disableReveal ? "true" : undefined}
     >
       <InstantScrollTop />
       <SmoothScroll />
       <SiteHeader />
 
-      <Reveal immediate>
-        <div className="w-full bg-[#d9d9d9]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/case-studies/UNATION/unation-hero.svg"
-            alt="UNATION Unity design system hero"
-            width={1440}
-            height={410}
-            className="mx-auto block h-auto w-full max-w-[90rem]"
-            decoding="async"
-          />
-        </div>
-      </Reveal>
-
-      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-16 sm:px-8 md:px-10 md:pt-24">
-        <article className="space-y-20">
+      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
+        <article className="space-y-24 md:space-y-32">
           <Reveal immediate delay={150} as="header" className="space-y-10">
             <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Solving fragmentation with the Unity Design System for UNATION;
-              an event discovery platform
+              Solving fragmentation with the Unity Design System for UNATION; an
+              event discovery platform
             </h1>
 
-            <dl className="space-y-2 text-base leading-7 text-[#151515]">
+            <dl className="space-y-2 text-base leading-7 text-foreground">
               <div>
                 <dt className="inline font-bold">Role: </dt>
                 <dd className="inline">Product Design Lead</dd>
               </div>
             </dl>
             <div>
-              <p className="text-base font-bold text-[#151515]">Business goals:</p>
-              <ul className="mt-2 list-disc space-y-1 pl-6 marker:text-[#151515]/40">
+              <p className="text-base font-bold text-foreground">
+                Business goals:
+              </p>
+              <ul className="mt-2 list-disc space-y-1 pl-6 marker:text-white/40">
                 <li>Reduce friction in event creation flow</li>
                 <li>Lift cross-platform engagement</li>
-                <li>
-                  Launch a new revenue surface; &lsquo;Experiences&rsquo;
-                </li>
+                <li>Launch a new revenue surface; &lsquo;Experiences&rsquo;</li>
                 <li>Reduce design/dev rework</li>
               </ul>
             </div>
 
             <div>
-              <p className="text-base font-bold text-[#151515]">
+              <p className="text-base font-bold text-foreground">
                 Business impact:
               </p>
-              <div className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-3">
-                <ImpactBox
-                  value="2x"
-                  label="Faster event creation & lesser support tickets"
-                />
-                <ImpactBox
-                  value="+18%"
-                  label="Engagement across web/iOS/Android"
-                />
-                <ImpactBox
-                  value="110"
-                  label={
-                    <>
-                      &lsquo;Experiences&rsquo; sold in first week of launch
-                    </>
-                  }
-                />
+              <div className="mt-2.5">
+                <ImpactBoxes />
               </div>
             </div>
 
-            <p className="text-base leading-7 text-[#151515]/80">
+            <p className="text-base leading-7 text-white/75">
               Unity design system adopted by design and engineering, cutting
               rework, speeding handoff, and quicker QA.
             </p>
@@ -147,29 +110,19 @@ export default async function UnityCaseStudy({
 
           <Divider />
 
-          <Reveal>
-            <section className="space-y-6">
-              <div className="text-base leading-[160%] text-[#151515]">
-                <p>
-                  Most creators built events on their phones. The creation
-                  screen had become a single, endless form.
-                </p>
-                <p className="mt-6">
-                  New fields kept being bolted on. No progress indicator.
-                  Confusing links out to other pages.
-                </p>
-                <p className="mt-6">
-                  People abandoned drafts or opened support tickets. Our local
-                  community managers confirmed the pain.
-                </p>
-              </div>
-            </section>
-          </Reveal>
+          <LitLines
+            className="space-y-6 text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem] md:space-y-8"
+            lines={[
+              "Most creators built events on their phones. The creation screen had become a single, endless form.",
+              "New fields kept being bolted on. No progress indicator. Confusing links out to other pages.",
+              "People abandoned drafts or opened support tickets. Our local community managers confirmed the pain.",
+            ]}
+          />
 
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>What I walked into</SectionHeading>
-              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   Fragmentation everywhere. Multiple designers over time, no
                   shared tokens, inconsistent components across web, iOS, and
@@ -188,17 +141,13 @@ export default async function UnityCaseStudy({
             </section>
           </Reveal>
 
-          <Reveal>
-            <section>
-              <h2 className="text-2xl font-normal leading-[120%] text-[#151515] sm:text-[2rem]">
-                The bet:
-                <br />
-                If we unify the system and redesign event creation around
-                progressive disclosure and clear copy, creators will finish
-                faster and number to support tickets will decrease.
-              </h2>
-            </section>
-          </Reveal>
+          <LitLines
+            className="text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem]"
+            lines={[
+              "The bet:",
+              "If we unify the system and redesign event creation around progressive disclosure and clear copy, creators will finish faster and number of support tickets will decrease.",
+            ]}
+          />
 
           <Reveal>
             <section className="space-y-4">
@@ -214,8 +163,8 @@ export default async function UnityCaseStudy({
             </section>
           </Reveal>
 
-          <Reveal>
-            <section className="space-y-6">
+          <section className="space-y-10">
+            <Reveal className="space-y-6">
               <SectionHeading>Evidence that shaped the plan</SectionHeading>
               <Prose>
                 <p>
@@ -227,31 +176,29 @@ export default async function UnityCaseStudy({
                   questions, clearer handoffs.
                 </p>
               </Prose>
+            </Reveal>
+            <Reveal>
+              <Wide>
+                <MoreDetail summary="See the interview board">
+                  <FigmaBoard
+                    fileKey="Ne5r5CDFu3lUcX9nJwpciS"
+                    fileName="Unation---Interview-Insights"
+                    nodeId="0-1"
+                    title="UNATION interview insights board in FigJam"
+                    snapshot="/case-studies/UNATION/research-synthesis.png"
+                    snapshotAlt="Research synthesis board with stakeholder interview notes and a user journey map"
+                  />
+                </MoreDetail>
+              </Wide>
+            </Reveal>
+          </section>
 
-              <figure className="mt-[4.0625rem] flex flex-col items-center gap-4 text-center text-[#5f5f5f] md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]">
-                <figcaption className="text-xs italic leading-[150%]">
-                  Research synthesis
-                </figcaption>
-                <Image
-                  src="/case-studies/UNATION/research-synthesis.png"
-                  alt="Research synthesis board with notes and diagrams"
-                  width={3200}
-                  height={2024}
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="h-auto w-full"
-                />
-              </figure>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section className="space-y-10">
-              <SubHeading>
-                Unity Design System - the foundation
-              </SubHeading>
+          <section className="space-y-10">
+            <Reveal className="space-y-10">
+              <SubHeading>Unity Design System - the foundation</SubHeading>
 
               <LabeledBlock label="What I shipped">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
+                <ul className="list-disc space-y-2 pl-6 marker:text-white/40">
                   <li>
                     Tokens: brand, text, background, status colors; typography;
                     iconography.
@@ -261,9 +208,9 @@ export default async function UnityCaseStudy({
                     system; platforms organized by Desktop/iOS/Android.
                   </li>
                   <li>
-                    Documentation & governance: published on ZeroHeight
-                    with guidance and examples; aligned with engineers; updates
-                    in Figma reflected in docs.
+                    Documentation & governance: published on ZeroHeight with
+                    guidance and examples; aligned with engineers; updates in
+                    Figma reflected in docs.
                   </li>
                 </ul>
               </LabeledBlock>
@@ -271,92 +218,104 @@ export default async function UnityCaseStudy({
               <LabeledBlock label="Why it mattered">
                 <p>
                   Unity reduced inconsistency, sped up handoffs, and gave the
-                  team one place to find the current pattern. (The design and dev
-                  teams called out the improvement in day-to-day feedback.)
+                  team one place to find the current pattern. (The design and
+                  dev teams called out the improvement in day-to-day feedback.)
                 </p>
               </LabeledBlock>
+            </Reveal>
+            <Reveal>
+              <Wide>
+                <InViewVideo
+                  src="/case-studies/UNATION/unity-design-system-loop.mp4"
+                  poster="/case-studies/UNATION/unity-design-system-loop-poster.jpg"
+                  label="Video walkthrough of the Unity design system prototype"
+                  width={1920}
+                  height={1080}
+                />
+              </Wide>
+            </Reveal>
+          </section>
 
-              <VideoFigure
-                caption="Video walkthrough of the Unity design system prototype"
-                src="/case-studies/UNATION/unity-design-system-walkthrough.mp4"
-              />
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section className="space-y-10">
+          <section className="space-y-10">
+            <Reveal className="space-y-10">
               <SubHeading>
                 Event creation - from endless form to guided steps
               </SubHeading>
 
               <div>
-                <p className="text-base font-bold text-[#151515]">Before</p>
-                <p className="mt-3 text-base leading-7 text-[#151515]/80">
+                <p className="text-base font-bold text-foreground">Before</p>
+                <p className="mt-3 text-base leading-7 text-white/75">
                   A single, very long scroll with many fields and dead-end
                   links. Hard to know how much was left. No progress. High
                   drop-off.
                 </p>
               </div>
+            </Reveal>
 
-              <figure className="mt-4 flex flex-col items-center gap-4 text-center text-[#5f5f5f] md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]">
-                <figcaption className="text-xs italic leading-[150%]">
-                  Old single page event form
-                </figcaption>
-                <Image
-                  src="/case-studies/UNATION/old-single-page-event-form.png"
-                  alt="Old single-page UNATION event creation form"
-                  width={3200}
-                  height={2078}
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="h-auto w-full"
-                />
-              </figure>
+            <Wide>
+              <ScreenRow
+                src="/case-studies/UNATION/old-single-page-event-form.png"
+                alt="Old single-page UNATION event creation form"
+                caption="Old single page event form"
+                width={3200}
+                height={2078}
+                cuts={[1058, 2140]}
+              />
+            </Wide>
 
-              <figure className="mt-4 flex flex-col items-center gap-4 text-center text-[#5f5f5f] md:relative md:left-1/2 md:-translate-x-1/2 md:w-[min(100vw,80rem)]">
-                <figcaption className="text-xs italic leading-[150%]">
-                  Paper mockups of main screens and &lsquo;create an event&rsquo;
-                  flow
-                </figcaption>
-                <Image
-                  src="/case-studies/UNATION/paper-mockups-create-event-flow.png"
-                  alt="Paper mockups of main screens and create an event flow"
-                  width={3200}
-                  height={1510}
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="h-auto w-full"
-                />
-              </figure>
+            <Wide>
+              <ScreenRow
+                src="/case-studies/UNATION/paper-mockups-create-event-flow.png"
+                alt="Paper mockups of main screens and create an event flow"
+                caption="Paper mockups of main screens and ‘create an event’ flow"
+                width={3200}
+                height={1510}
+                cuts={[1004, 2050]}
+              />
+            </Wide>
 
+            <Reveal>
               <div>
-                <p className="text-base font-bold text-[#151515]">After</p>
-                <p className="mt-3 text-base leading-7 text-[#151515]/80">
+                <p className="text-base font-bold text-foreground">After</p>
+                <p className="mt-3 text-base leading-7 text-white/75">
                   A guided flow with a top stepper, better microcopy, fewer
                   required fields, and progressive disclosure so creators only
                   see what&apos;s needed now. Accessibility fixes by default.
                 </p>
               </div>
+            </Reveal>
 
-              <VideoFigure
-                caption="Video walkthrough of the &lsquo;create event flow&rsquo; prototype"
-                src="/case-studies/UNATION/create-event-flow-prototype.mp4"
-              />
+            <Reveal>
+              <Wide>
+                <InViewVideo
+                  src="/case-studies/UNATION/create-event-flow-loop.mp4"
+                  poster="/case-studies/UNATION/create-event-flow-loop-poster.jpg"
+                  label="Video walkthrough of the ‘create event flow’ prototype"
+                  width={1920}
+                  height={1080}
+                />
+              </Wide>
+            </Reveal>
 
+            <Reveal>
               <div>
-                <p className="text-base font-bold text-[#151515]">
+                <p className="text-base font-bold text-foreground">
                   What didn&apos;t work first
                 </p>
-                <p className="mt-3 text-base leading-7 text-[#151515]/80">
+                <p className="mt-3 text-base leading-7 text-white/75">
                   Our first redesign used collapsible horizontal cards without a
                   progress indicator. Users found it overwhelming, so I pivoted
                   to the stepper model.
                 </p>
               </div>
-            </section>
-          </Reveal>
+            </Reveal>
+          </section>
 
           <Reveal>
             <section className="space-y-4">
-              <SectionHeading>PWA and cross-platform consistency</SectionHeading>
+              <SectionHeading>
+                PWA and cross-platform consistency
+              </SectionHeading>
               <Prose>
                 <p>
                   To reach creators on the go and reduce cost, we shipped a PWA
@@ -376,7 +335,7 @@ export default async function UnityCaseStudy({
               <Prose>
                 <p>
                   I also designed Experiences: curated, multi-activity offerings
-                  distinct from one-off events. The first weeks saw 110 sales,
+                  distinct from one-off events. The first few weeks saw 110 sales,
                   validating demand and the system&apos;s flexibility.
                 </p>
               </Prose>
@@ -386,33 +345,14 @@ export default async function UnityCaseStudy({
           <Reveal>
             <section className="space-y-8">
               <SectionHeading>Outcomes and measurement</SectionHeading>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                <ImpactBox
-                  value="2x"
-                  label="Faster event creation & lesser support tickets"
-                />
-                <ImpactBox
-                  value="+18%"
-                  label="Engagement across web/iOS/Android"
-                />
-                <ImpactBox
-                  value="110"
-                  label={
-                    <>
-                      &lsquo;Experiences&rsquo; sold in first week of launch
-                    </>
-                  }
-                />
-              </div>
-              <p className="text-base leading-7 text-[#151515]/80">
+              <ImpactBoxes />
+              <p className="text-base leading-7 text-white/75">
                 Unity design system adopted by design and engineering, cutting
                 rework, speeding handoff, and quicker QA.
               </p>
               <LabeledBlock label="How I measured">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
-                  <li>
-                    Post-release window: ~2-4 weeks, all active users.
-                  </li>
+                <ul className="list-disc space-y-2 pl-6 marker:text-white/40">
+                  <li>Post-release window: ~2-4 weeks, all active users.</li>
                   <li>Baseline: the prior 2-4 weeks.</li>
                   <li>
                     No major promos or unrelated product changes during this
@@ -426,7 +366,7 @@ export default async function UnityCaseStudy({
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>How I work</SectionHeading>
-              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   Pick the highest-leverage bottleneck, instrument it, and ship
                   in small slices.
@@ -444,46 +384,6 @@ export default async function UnityCaseStudy({
                   PMs; reduce back-and-forth.
                 </li>
               </ul>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section>
-              <SectionHeading>Testimonial</SectionHeading>
-
-              <div className="mt-6 flex items-start gap-4 sm:mt-8 sm:gap-5">
-                <Image
-                  src="/case-studies/UNATION/lucas-greg-milano.png"
-                  alt="Lucas Greg Milano"
-                  width={240}
-                  height={240}
-                  className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
-                />
-                <div className="min-w-0 pt-0.5">
-                  <p className="text-lg font-bold leading-tight text-[#151515] sm:text-xl">
-                    Lucas Greg Milano
-                  </p>
-                  <p className="mt-0.5 text-sm font-normal leading-snug text-[#5f5f5f] sm:text-base">
-                    Product Manager
-                  </p>
-                </div>
-              </div>
-
-              <blockquote className="m-0 mt-10 max-w-none text-left text-base leading-[1.65] font-normal italic text-[#151515] sm:mt-14 sm:text-lg sm:leading-[1.6]">
-                <p>
-                  &ldquo;Momina is a truly spectacular product designer. She has
-                  in-depth knowledge and passion for an intuitive user experience
-                  and has very advanced UI skills, always keeping up with design
-                  trends. She has also been a great team member, with great
-                  communication, reliability and consistently evolving her skillset.
-                </p>
-                <p className="mt-5 sm:mt-6">
-                  Momina&apos;s attention detail, user empathy and product instincts
-                  helped us develop an entire brand identity and design system for
-                  our product. She is an invaluable asset to any product team that
-                  values aesthetics and first-class design 🙌.&rdquo;
-                </p>
-              </blockquote>
             </section>
           </Reveal>
         </article>

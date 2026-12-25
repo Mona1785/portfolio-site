@@ -1,38 +1,38 @@
 import { CaseStudies } from "@/components/landing/case-studies";
-import { OtherProjects } from "@/components/landing/other-projects";
-import { SideProjects } from "@/components/landing/side-projects";
-import { AnimatedPhrases } from "@/components/landing/animated-phrases";
-import { TrustedBy } from "@/components/landing/trusted-by";
-import { SmoothScroll } from "@/components/landing/smooth-scroll";
+import { Industries } from "@/components/landing/industries";
 import { Reveal } from "@/components/landing/reveal";
-import { SiteHeader } from "@/components/layout/site-header";
+import { SmoothScroll } from "@/components/landing/smooth-scroll";
+import { TrustedBy } from "@/components/landing/trusted-by";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 
 export default function Home() {
   return (
-    <div id="top" className="bg-white text-[#151515]">
+    <div id="top" className="page-backdrop">
       <SmoothScroll />
       <SiteHeader />
 
-      <main>
-        <Reveal immediate as="section" className="mx-auto w-full max-w-6xl px-5 pb-12 pt-10 sm:px-8 md:px-10 md:pt-16">
-          <h1 className="mt-2 max-w-[61.25rem] text-[2.025rem] leading-[1.15] font-medium tracking-tight text-balance sm:text-[2.5rem]">
-            A professional{" "}
-            <span className="text-[#1A25C5]">Product Designer</span> helping
-            you ship faster. Also{" "}
-            <AnimatedPhrases />
-          </h1>
-        </Reveal>
+      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-14 px-5 pt-8 pb-20 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)] xl:gap-x-20">
+        {/* Stays in view beside the cards when the window is tall enough to
+            show all of it. */}
+        <div className="min-w-0 self-start lg:[@media(min-height:740px)]:sticky lg:[@media(min-height:740px)]:top-[8.5rem]">
+          <Reveal immediate>
+            <h1 className="text-[2.25rem] leading-[1.08] font-medium tracking-[-0.025em] text-balance sm:text-[2.75rem] lg:text-[2.125rem] xl:text-[2.5rem]">
+              A professional product designer,{" "}
+              <span className="block text-white/55">helping you ship faster</span>
+            </h1>
+          </Reveal>
 
-        <Reveal immediate delay={75}>
-          <TrustedBy />
-        </Reveal>
+          <Reveal immediate delay={75} className="mt-9">
+            <TrustedBy />
+          </Reveal>
+
+          <Reveal immediate delay={150} className="mt-10">
+            <Industries />
+          </Reveal>
+        </div>
 
         <CaseStudies />
-
-        <OtherProjects />
-
-        <SideProjects />
       </main>
 
       <SiteFooter />

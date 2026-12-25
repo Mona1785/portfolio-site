@@ -6,6 +6,8 @@ export type OtherProject = {
   description: string;
   coverImage: string;
   coverImageAlt: string;
+  /** Silent loop for the homepage card; coverImage should match its first frame. */
+  coverVideo?: string;
   /** Intrinsic pixel size of coverImage (for layout / no cropping). */
   coverWidth: number;
   coverHeight: number;
@@ -20,66 +22,59 @@ export const otherProjects: OtherProject[] = [
     slug: "gaia-recruitment-site",
     brandName: "Gaia",
     brandLogo: "/other-projects/Gaia_logo.svg",
-    title: "Website design for a recruitment marketing platform",
+    coverWidth: 1280,
+    coverHeight: 640,
+    title: "SaaS dashboard and website for an AI recruitment platform",
     description:
-      "Designed a scalable website for an AI-powered recruitment marketing platform.",
-    coverImage: "/other-projects/gaia-1-website-design.avif",
+      "Designed Gaia’s SaaS product end to end, and a marketing site that cut bounce rate from 63.6% to 14.2%.",
+    coverImage: "/other-projects/Gaia/gaia-loop-poster.jpg",
     coverImageAlt:
-      "Gaia recruitment marketing platform website on desktop and mobile",
+      "Gaia's recruitment dashboard, with its marketing website beside it",
+    coverVideo: "/other-projects/Gaia/gaia-loop.mp4",
   },
   {
     ...cover,
     slug: "freakn-fast-ios",
     brandName: "Freakn Fast",
     brandLogo: "/other-projects/FreaknFast_logo.svg",
+    coverWidth: 1280,
+    coverHeight: 640,
     title: "Food delivery app for iOS",
     description:
       "Designed a fast and intuitive food ordering experience for iOS.",
-    coverImage: "/other-projects/freakn-fast.avif",
-    coverImageAlt: "Freakn Fast food delivery app on iPhone mockups",
+    coverImage: "/other-projects/Freakn_Fast/freakn-fast-loop-poster.jpg",
+    coverImageAlt:
+      "Freakn Fast on three phones: choosing a store, waiting for an order as a rider, and tracking a delivery",
+    coverVideo: "/other-projects/Freakn_Fast/freakn-fast-loop.mp4",
   },
   {
     ...cover,
     slug: "smarta-work-web",
     brandName: "Smarta Work",
     brandLogo: "/other-projects/Smarta_Work_logo.svg",
+    coverWidth: 1280,
+    coverHeight: 640,
     title: "Freelance marketplace web design",
     description:
       "Designed a streamlined freelance marketplace experience for the web.",
-    coverImage: "/other-projects/smarta-work-web.avif",
-    coverImageAlt: "Smarta Work freelance marketplace web dashboard screens",
+    coverImage: "/other-projects/Smarta_Work/smarta-work-loop-poster.jpg",
+    coverImageAlt: "Smarta Work landing page for finding freelance services",
+    coverVideo: "/other-projects/Smarta_Work/smarta-work-loop.mp4",
   },
   {
     ...cover,
     slug: "fwiw-ios",
     brandName: "FWIW",
     brandLogo: "/other-projects/FWIW_logo.svg",
+    coverWidth: 1280,
+    coverHeight: 640,
     title: "Survey application app for iOS",
     description:
       "Designed a clear and intuitive survey experience for an iOS application.",
-    coverImage: "/other-projects/fwiw.avif",
-    coverImageAlt: "FWIW survey application on iPhone mockups",
-  },
-  {
-    ...cover,
-    slug: "gaia-ebook",
-    brandName: "Gaia",
-    brandLogo: "/other-projects/Gaia_logo.svg",
-    title: "Lead generation eBook design",
-    description:
-      "Designed a lead-gen eBook to educate prospects and support sales outreach.",
-    coverImage: "/other-projects/gaia-2-ebook.avif",
-    coverImageAlt: "Gaia lead generation eBook spread mockup",
-  },
-  {
-    ...cover,
-    slug: "chaashni-brand",
-    brandName: "Chaashni",
-    brandLogo: "/other-projects/Chaashni_logo.svg",
-    title: "Chocolate brand identity & packaging",
-    description: "Designed a culturally rooted identity and packaging system.",
-    coverImage: "/other-projects/chaashni.avif",
-    coverImageAlt: "Chaashni chocolate brand identity and cocoa imagery",
+    coverImage: "/other-projects/FWIW/fwiw-loop-poster.jpg",
+    coverImageAlt:
+      "FWIW survey app on three iPhones: a hospitality survey, the survey list, and rewards",
+    coverVideo: "/other-projects/FWIW/fwiw-loop.mp4",
   },
   {
     ...cover,
