@@ -79,6 +79,17 @@
       1920
     ]
   },
+  "/case-studies/cards/parentify-loop-poster.jpg": {
+    "base": "/optimized/parentify-loop-poster-6def2d49b8",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1600
+    ]
+  },
   "/case-studies/cards/parentify.png": {
     "base": "/optimized/parentify-79b8fe52e4",
     "widths": [
