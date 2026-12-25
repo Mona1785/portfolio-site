@@ -23,7 +23,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Designing Parentify | A reflective parenting app for south asian families",
+    "Designing Parentify | A reflective parenting app for South Asian families",
   description:
     "A UX case study on Parentify: scenario-based learning, mixed-emotion check-ins, and culturally aware design for South Asian families.",
 };
@@ -177,7 +177,7 @@ export default async function ParentifyCaseStudy({
                 makes him cry harder. What else should I do?&rdquo;
               </span>,
               "She knows the rules. She doesn’t yet have a language for feelings under the rules.",
-              "Parentify explores that gap, with practice, not judgment.",
+              "Parentify explores that gap, with practice, not judgement.",
             ]}
           />
 
@@ -214,7 +214,7 @@ export default async function ParentifyCaseStudy({
           <section>
             <Reveal>
               <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-                I broke this into behaviors:
+                I broke this into behaviours:
               </h2>
             </Reveal>
             <div className="mx-auto mt-8 max-w-3xl">
@@ -246,12 +246,12 @@ export default async function ParentifyCaseStudy({
                 <Prose>
                   <p>
                     Short, real-life scenarios. Each option reveals a likely
-                    emotional outcome, not a verdict. The goal is to practice
+                    emotional outcome, not a verdict. The goal is to practise
                     responses, see consequences, and reflect.
                   </p>
                 </Prose>
                 <figure>
-                  <Caption>Scenario based quiz</Caption>
+                  <Caption>Scenario-based quiz</Caption>
                   <QuizDemo
                     src="/case-studies/Parentify/scenario-based-quiz.svg"
                     alt="Parentify scenario-based quiz: your child is getting uncomfortable in a restaurant. How will you act?"
@@ -265,7 +265,7 @@ export default async function ParentifyCaseStudy({
                 <NumberedBet number={2} title="Mixed-emotion check-ins">
                   <Prose>
                     <p>
-                      Simple emoji sliders accessible from home screen, for
+                      Simple emoji sliders accessible from the home screen, for
                       multiple feelings at once (e.g., a little happy, quite
                       nervous). This avoids forcing labels and builds
                       self-awareness over time.
@@ -293,7 +293,7 @@ export default async function ParentifyCaseStudy({
                 <NumberedBet number={3} title="Curated reads & community">
                   <Prose>
                     <p>
-                      5-15 minute reads tie actions to psychology. A moderated
+                      5–15 minute reads tie actions to psychology. A moderated
                       space lets parents share small wins. Posts can be
                       anonymous or named.
                     </p>
@@ -347,7 +347,7 @@ export default async function ParentifyCaseStudy({
                     Version 1 with correct/incorrect answer approach
                   </VersionLabel>
                   <VersionLabel side="right">
-                    Version 2 with outcome based approach
+                    Version 2 with outcome-based approach
                   </VersionLabel>
                   <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1">
                     <BeforeAfter
@@ -369,7 +369,7 @@ export default async function ParentifyCaseStudy({
 
               <Reveal className="space-y-6">
                 <h4 className="text-lg font-medium tracking-tight text-foreground">
-                  How we summarize growth
+                  How we summarise growth
                 </h4>
                 <p className="text-base leading-7 text-white/75">
                   At the end of a quiz, show a five-bar profile instead of a
@@ -405,7 +405,7 @@ export default async function ParentifyCaseStudy({
                     Use emoji & intensity sliders so people can record two or
                     three feelings at once. Nudge a short reflection
                     (&ldquo;What happened just before?&rdquo;). Over time, show
-                    a personal trend-line.
+                    a personal trend line.
                   </p>
                 </LabeledBlock>
               </div>
@@ -437,7 +437,7 @@ export default async function ParentifyCaseStudy({
           <section className="space-y-12">
             <Reveal className="space-y-8">
               <SectionHeading>
-                Onboarding that personalizes without prying
+                Onboarding that personalises without prying
               </SectionHeading>
               <Prose>
                 <p>
@@ -451,8 +451,8 @@ export default async function ParentifyCaseStudy({
             <Wide>
               <ScreenRow
                 src="/case-studies/Parentify/feature-walkthrough.svg"
-                alt="Parentify feature walk-through"
-                caption="Feature walk-through"
+                alt="Parentify feature walkthrough"
+                caption="Feature walkthrough"
                 width={1183}
                 height={623}
                 cuts={[293.5, 591.5, 889.5]}
@@ -483,7 +483,7 @@ export default async function ParentifyCaseStudy({
                   outcome copy.
                 </li>
                 <li>
-                  Prototype sessions suggested higher willingness to practice
+                  Prototype sessions suggested higher willingness to practise
                   when outcomes replaced grades and when mixed-emotion sliders
                   were available.
                 </li>
@@ -504,7 +504,7 @@ export default async function ParentifyCaseStudy({
                   concrete scenarios).
                 </li>
                 <li>Designed for privacy by default and RTL readiness.</li>
-                <li>Kept copy non-judgmental. Used simple, human language.</li>
+                <li>Kept copy non-judgemental. Used simple, human language.</li>
               </ul>
             </section>
           </Reveal>
@@ -515,7 +515,7 @@ export default async function ParentifyCaseStudy({
               <Prose>
                 <p>
                   Parentify doesn&apos;t &ldquo;solve&rdquo; parenting. It helps
-                  parents practice emotionally supportive responses and talk
+                  parents practise emotionally supportive responses and talk
                   about what works. Starting that conversation is the goal.
                 </p>
               </Prose>
@@ -527,16 +527,16 @@ export default async function ParentifyCaseStudy({
               <SectionHeading>What I&apos;d do next</SectionHeading>
               <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
-                  Clinician review loop; build a tiny editor so psychologists
+                  Clinician review loop: build a tiny editor so psychologists
                   can refine scenario outcomes.
                 </li>
                 <li>
-                  Scenario packs; age-specific sets (toddlers, school-age,
+                  Scenario packs: age-specific sets (toddlers, school-age,
                   teens).
                 </li>
                 <li>
-                  Safety tooling; moderator queue, and crisis resources
-                  localization.
+                  Safety tooling: a moderator queue and localised crisis
+                  resources.
                 </li>
               </ul>
             </section>

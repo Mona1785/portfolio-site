@@ -17,7 +17,7 @@ export function SiteHeader() {
           >
             <Image
               src="/mona.avif"
-              alt="Mona profile"
+              alt="Mona’s profile photo"
               width={600}
               height={600}
               className="h-10 w-10 rounded-full object-cover"

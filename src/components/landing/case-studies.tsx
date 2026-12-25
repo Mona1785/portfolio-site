@@ -54,7 +54,7 @@ const caseStudies: Study[] = [
     brandName: "SudoStudy",
     brandLogo: "/logos/sudostudy-brand.svg",
     title:
-      "Redesigning SudoStudy; an AI-powered Ed-tech platform, to help students study smarter",
+      "Redesigning SudoStudy, an AI-powered ed-tech platform, to help students study smarter",
     description:
       "I led the full product redesign, from research to UI, focusing on simplifying learning workflows.",
     metrics: [
@@ -70,9 +70,9 @@ const caseStudies: Study[] = [
     brandName: "UNATION",
     brandLogo: "/logos/unation-brand.svg",
     title:
-      "Solving fragmentation with the Unity Design System for UNATION; an event discovery platform",
+      "Solving fragmentation with the Unity Design System for UNATION, an event discovery platform",
     description:
-      "I led the creation of the Unity Design System, redesigned the event creation flow, shipped PWA versions of their apps, and launched a new revenue surface feature called “Experiences.”",
+      "I led the creation of the Unity Design System, redesigned the event creation flow, shipped PWA versions of their apps, and launched a new revenue surface feature called “Experiences”.",
     metrics: [
       { value: "2x", label: "faster event publishing" },
       { value: "+18%", label: "cross-platform user engagement" },
