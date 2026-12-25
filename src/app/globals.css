@@ -640,7 +640,7 @@ html:has(.contact-dialog[open]) {
 @media (min-width: 64rem) and (max-height: 739.98px) {
   .home-columns {
     --intro-padding: 1rem;
-    --intro-height: 517px;
+    --intro-height: 481px;
   }
 
   .home-intro h1 {
@@ -658,12 +658,5 @@ html:has(.contact-dialog[open]) {
 
   .home-intro ul {
     row-gap: 0.125rem;
-  }
-}
-
-/* The wider column fits the small headline on fewer lines. */
-@media (min-width: 80rem) and (max-height: 739.98px) {
-  .home-columns {
-    --intro-height: 481px;
   }
 }
