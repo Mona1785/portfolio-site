@@ -15,13 +15,13 @@ const SHOWCASE_VIDEOS = [
     label: "Browsing the service categories and getting started",
   },
   {
-    title: "Client - Account creation",
+    title: "Client – Account creation",
     src: "/other-projects/Smarta_Work/account-loop.mp4",
     poster: "/other-projects/Smarta_Work/account-loop-poster.jpg",
     label: "Signing up as a client, then going straight to a job post",
   },
   {
-    title: "Client - Job posting",
+    title: "Client – Job posting",
     src: "/other-projects/Smarta_Work/job-posting-loop.mp4",
     poster: "/other-projects/Smarta_Work/job-posting-loop-poster.jpg",
     label: "Naming a job, choosing a category, then reviewing and posting it",
@@ -33,7 +33,7 @@ const SHOWCASE_VIDEOS = [
     label: "Working through the 11 steps of a freelancer profile",
   },
   {
-    title: "Freelancer - Job application",
+    title: "Freelancer – Job application",
     src: "/other-projects/Smarta_Work/application-loop.mp4",
     poster: "/other-projects/Smarta_Work/application-loop-poster.jpg",
     label: "Writing a proposal and setting a bid",

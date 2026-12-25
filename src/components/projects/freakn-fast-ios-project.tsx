@@ -25,7 +25,7 @@ const PROTOTYPE_VIDEOS = [
 /** `cuts` sit in the gaps between screens, so each screen can arrive by itself. */
 const SCREEN_ROWS = [
   {
-    title: "High-fidelity screens ready for dev hand-off",
+    title: "High-fidelity screens ready for dev handoff",
     src: "/other-projects/Freakn_Fast/high-fidelity-screens-ready-for-dev-hand-off.avif",
     alt: "High-fidelity screen set prepared for developer handoff",
     width: 4721,
@@ -33,9 +33,9 @@ const SCREEN_ROWS = [
     cuts: [898, 1870, 2844, 3818],
   },
   {
-    title: "Sign Up screens",
+    title: "Sign-up screens",
     src: "/other-projects/Freakn_Fast/sign-up-screens-v2.avif",
-    alt: "Sign up and onboarding screen sequence",
+    alt: "Sign-up and onboarding screen sequence",
     width: 4711,
     height: 2253,
     cuts: [1131, 2354, 3575],
@@ -57,7 +57,7 @@ const SCREEN_ROWS = [
     cuts: [915, 1876, 2836, 3798],
   },
   {
-    title: "Rider - Delivering order",
+    title: "Rider – Delivering order",
     src: "/other-projects/Freakn_Fast/rider-delivering-order.avif",
     alt: "Rider delivery status and route screens",
     width: 4723,
@@ -65,7 +65,7 @@ const SCREEN_ROWS = [
     cuts: [766, 1562, 2356, 3153, 3950],
   },
   {
-    title: "Customer - Tracking order",
+    title: "Customer – Tracking order",
     src: "/other-projects/Freakn_Fast/customer-tracking-order.avif",
     alt: "Customer order tracking screens",
     width: 4720,

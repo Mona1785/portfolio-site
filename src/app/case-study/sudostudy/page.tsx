@@ -162,8 +162,8 @@ export default async function SudoStudyCaseStudy({
         <article>
           <Reveal immediate delay={150} as="header">
             <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Redesigning SudoStudy; an AI-powered{" "}
-              <span className="whitespace-nowrap">Ed-tech</span> platform, to
+              Redesigning SudoStudy, an AI-powered{" "}
+              <span className="whitespace-nowrap">ed-tech</span> platform, to
               help students study smarter
             </h1>
             <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-white/75">
@@ -213,7 +213,7 @@ export default async function SudoStudyCaseStudy({
                   <span className="italic">what should I study next?</span>
                 </>,
                 "He clicks a few menus. Closes the tab.",
-                "Plans to “study later.”",
+                "Plans to “study later”.",
               ]}
             />
 
@@ -266,7 +266,7 @@ export default async function SudoStudyCaseStudy({
               lines={[
                 "This became the brief:",
                 <>
-                  make the next step obvious and rewarding - <em>fast</em>.
+                  make the next step obvious and rewarding – <em>fast</em>.
                 </>,
               ]}
             />
@@ -282,13 +282,13 @@ export default async function SudoStudyCaseStudy({
             <Bet
               number={1}
               title="Fix first-run friction"
-              problem="Sign up, sign in, magic link and password all lived in one modal. It sometimes failed, and many people bounced before seeing value."
+              problem="Sign-up, sign-in, magic link and password all lived in one modal. It sometimes failed, and many people bounced before seeing value."
               changes={[
-                "Separate paths for sign up and sign in",
+                "Separate paths for sign-up and sign-in",
                 "A short onboarding that ends on “Start practicing”",
                 "Crisp, action-first copy",
               ]}
-              tradeOff="We kept onboarding short to ship fast. Deeper personalization moved later."
+              tradeOff="We kept onboarding short to ship fast. Deeper personalisation moved later."
               result={<CountUp to={31} prefix="-" suffix="%" />}
               resultLabel="Immediate drop-offs. More students reached their first real practice session."
             >
@@ -308,7 +308,7 @@ export default async function SudoStudyCaseStudy({
               <InViewVideo
                 src="/case-studies/sudostudy/sign-up-loop.mp4"
                 poster="/case-studies/sudostudy/sign-up-loop-poster.jpg"
-                label="Animation of the new sign in and sign up flow"
+                label="Animation of the new sign-in and sign-up flow"
                 width={1920}
                 height={1080}
               />
@@ -388,9 +388,9 @@ export default async function SudoStudyCaseStudy({
                 "Secondary actions behind an options menu",
                 "A clean question area: answer → feedback → next",
               ]}
-              tradeOff="One topic at a time limits “batching,” but it matches how students actually work. Multi-topic practice is bookmarked as an advanced mode."
+              tradeOff="One topic at a time limits “batching”, but it matches how students actually work. Multi-topic practice is bookmarked as an advanced mode."
               result={<CountUp to={27} prefix="+" suffix="%" />}
-              resultLabel="Practice per user. Students spent less time deciding and more time practicing."
+              resultLabel="Practice per user. Students spent less time deciding and more time practising."
             >
               <BeforeAfter
                 label="Practice mode"
@@ -412,7 +412,7 @@ export default async function SudoStudyCaseStudy({
             <Reveal>
               <SectionHeading>What didn’t work</SectionHeading>
               <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-white/75">
-                This card under-performed until I gave it a clear primary
+                This card underperformed until I gave it a clear primary
                 button. Simple beats clever when users are anxious to start.
               </p>
             </Reveal>
