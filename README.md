@@ -1,3 +1,5 @@
+> **Archived copy.** This branch (`version-1-hosted`) is version 1 of the portfolio, hosted on its own Vercel project for the record. Don't build new work on it. The untouched original is the `version-1` branch.
+
 
 # Hello Mona | Product Design Portfolio
 
