@@ -118,41 +118,61 @@ type Props = {
   image: string;
   imageAlt: string;
   video?: string;
+  /** Shape of the clip, which can be cropped on the card but not when enlarged. */
   shape: "4:3" | "2:1";
+  /** Size and corners of the picture on the card. */
+  className: string;
+  sizes: string;
+  /** The thin edge drawn over the picture. */
+  outline?: boolean;
+  scroll?: boolean;
 };
 
-/** The picture on a homepage card. Resting the mouse on its clip enlarges it. */
-export function CardMedia({ href, name, image, imageAlt, video, shape }: Props) {
+/** The picture on a project card. Resting the mouse on its clip enlarges it. */
+export function CardMedia({
+  href,
+  name,
+  image,
+  imageAlt,
+  video,
+  shape,
+  className,
+  sizes,
+  outline = false,
+  scroll,
+}: Props) {
   const cardVideo = useRef<HTMLVideoElement>(null);
-  const box = `overflow-hidden rounded-xl bg-white/5 ${shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`;
+  const box = `w-full overflow-hidden bg-white/5 ${className}`;
   const picture = (
     <>
       <Image
         src={image}
         alt={imageAlt}
         fill
-        sizes="(max-width: 640px) 100vw, 320px"
+        sizes={sizes}
         className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
       />
       {video ? (
         <CardVideo src={video} name={name} outline={false} videoRef={cardVideo} />
       ) : null}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
-      />
+      {outline ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
+        />
+      ) : null}
     </>
   );
 
-  if (!video) return <div className={`relative w-full ${box}`}>{picture}</div>;
+  if (!video) return <div className={`relative ${box}`}>{picture}</div>;
 
   return (
-    // Above the link that covers the whole card, so the mouse can reach it.
     <HoverEnlarge
       label={`${name} video`}
       ratio={shape === "4:3" ? 4 / 3 : 2}
       href={href}
-      className={`z-20 w-full ${box}`}
+      scroll={scroll}
+      className={box}
       enlarged={
         <EnlargedVideo
           src={video}

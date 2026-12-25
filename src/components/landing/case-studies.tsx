@@ -132,6 +132,9 @@ function StudyCard({ study }: { study: Study }) {
         imageAlt={study.coverImageAlt}
         video={study.coverVideo}
         shape={study.shape}
+        className={`rounded-xl ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
+        sizes="(max-width: 640px) 100vw, 320px"
+        outline
       />
 
       <div className="px-1 pb-2 sm:px-0 sm:py-1 sm:pr-2">
