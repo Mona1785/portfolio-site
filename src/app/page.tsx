@@ -32,8 +32,8 @@ export default function Home() {
             <h1
               className={`${newsreader.className} text-[2.25rem] leading-[1.08] tracking-[-0.015em] text-balance sm:text-[2.75rem] lg:text-[2.125rem] xl:text-[2.5rem]`}
             >
-              A professional product designer,{" "}
-              <span className="block text-white/55">helping you ship faster</span>
+              <span className="text-white/55">I design complex products</span>{" "}
+              <span className="block">that feel simple.</span>
             </h1>
           </Reveal>
 
