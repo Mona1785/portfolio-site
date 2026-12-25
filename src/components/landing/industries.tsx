@@ -35,7 +35,7 @@ const INDUSTRIES: Industry[] = [
     name: "HealthTech and neurotechnology",
     role: {
       company: "Samphire Neuroscience",
-      logo: { src: "/logos/samphire.svg", width: 110, height: 24 },
+      logo: { src: "/logos/samphire-full.svg", width: 129, height: 28, light: true },
       title: "Lead Product Designer",
       points: [
         "Designed AI-driven neurostimulation scheduling end to end, reaching 90% user adoption within 3 months.",
