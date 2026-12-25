@@ -18,20 +18,23 @@ const OPEN_CAP = 0.42;
 
 /** Size of one square of the mist grid, in CSS px. */
 const CELL = 4;
-/** Seconds for a fully wiped patch to steam up again. */
-const RETURN_TIME = 17;
+/** Seconds a wiped patch stays clear, then seconds it takes to mist over. */
+const CLEAR_TIME = 2.5;
+const RETURN_TIME = 8;
+/** Clearness runs from 0 (misted) to 1 (clear). The extra is the clear time. */
+const FULLY_CLEAR = 1 + CLEAR_TIME / RETURN_TIME;
 /**
- * While someone is wiping, and for this many seconds after, mist returns at only
- * REST_RATE of its usual speed. That makes it possible to clear all of the glass
- * and enjoy it for a moment.
+ * While someone is still taking mist off, it returns at this fraction of its
+ * speed, so clearing all of the glass is possible. Moving over glass that is
+ * already clear doesn't count, or mist would never return under a cursor.
  */
-const REST_TIME = 2.5;
-const REST_RATE = 0.1;
+const WIPING_PACE = 0.12;
+const WIPING_PAUSE = 0.5;
+/** Mist squares a wipe must clear for it to count: about a thumbprint. */
+const WIPING_EFFORT = 40;
 /** How far a wipe reaches from the cursor or finger, in CSS px. */
 const CURSOR_REACH = 70;
 const FINGER_REACH = 50;
-/** Above 1, so a wiped patch stays clear for a while before it mists over. */
-const FULLY_CLEAR = 1.7;
 const MAX_DROPS = 700;
 const FLOATS_PER_DROP = 5;
 
@@ -276,14 +279,15 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   let drops: Drop[] = [];
 
   let frame = 0;
-  let last = 0;
+  let last = performance.now();
   /** Seconds the glow has been drifting. */
   let time = 0;
   let visible = false;
   let untilNextDrip = 0.6;
   let pointer: { x: number; y: number } | null = null;
-  /** Seconds since the last wipe. */
-  let rested = REST_TIME;
+  /** Seconds since a wipe last took off a fair amount of mist. */
+  let rested = WIPING_PAUSE;
+  let effort = 0;
   let sinceBead = 0;
   let sinceRunner = 0;
 
@@ -300,7 +304,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     });
   }
 
-  /** Clears a soft-edged line from a to b. */
+  /** Clears a soft-edged line from a to b. Returns how much mist came off. */
   function clearLine(
     ax: number,
     ay: number,
@@ -309,6 +313,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     radius: number,
     amount: number,
   ) {
+    let removed = 0;
     const fromX = Math.max(0, Math.floor((Math.min(ax, bx) - radius) / CELL));
     const toX = Math.min(columns - 1, Math.ceil((Math.max(ax, bx) + radius) / CELL));
     const fromY = Math.max(0, Math.floor((Math.min(ay, by) - radius) / CELL));
@@ -324,19 +329,28 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
           by,
         );
         if (distance >= radius) continue;
-        const falloff = Math.min(1, (1 - distance / radius) * 2.2);
+        const falloff = Math.min(1, (1 - distance / radius) * 2.9);
         const i = row * columns + column;
-        clearness[i] = Math.max(clearness[i], amount * falloff);
+        const before = clearness[i];
+        clearness[i] = Math.max(before, amount * falloff);
+        removed += Math.min(1, clearness[i]) - Math.min(1, before);
       }
     }
+    return removed;
   }
 
   function wipe(x: number, y: number, radius: number) {
+    // First, so mist that is due from a pause doesn't cover this wipe.
+    wake();
     const from = pointer ?? { x, y };
+    const tapped = !pointer;
     pointer = { x, y };
-    rested = 0;
     const distance = Math.hypot(x - from.x, y - from.y);
-    clearLine(from.x, from.y, x, y, radius, FULLY_CLEAR);
+    effort += clearLine(from.x, from.y, x, y, radius, FULLY_CLEAR);
+    if (effort > WIPING_EFFORT) {
+      effort = 0;
+      rested = 0;
+    }
 
     // The hand takes the water it passes over with it.
     drops = drops.filter(
@@ -349,7 +363,9 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       const t = Math.random();
       return { x: from.x + (x - from.x) * t, y: from.y + (y - from.y) * t };
     };
-    sinceBead += distance;
+    // A tap leaves water behind too, as if it had moved a little.
+    const travelled = tapped ? radius : distance;
+    sinceBead += travelled;
     for (; sinceBead > 7; sinceBead -= 7) {
       const at = along();
       const angle = Math.random() * Math.PI * 2;
@@ -362,7 +378,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       });
     }
     // Water pushed to the lower edge is heavy enough to run.
-    sinceRunner += distance;
+    sinceRunner += travelled;
     for (; sinceRunner > 120; sinceRunner -= 120) {
       const at = along();
       addDrop({
@@ -373,7 +389,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
         runs: !reducedMotion.matches,
       });
     }
-    wake();
   }
 
   function moveRunner(drop: Drop, dt: number) {
@@ -417,7 +432,29 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (drop.r < 1.7) drop.runs = false;
   }
 
-  function update(dt: number) {
+  /**
+   * Lets mist return and drops age by the time that really passed. It isn't
+   * capped like the motion is, so slow computers and pauses don't delay it.
+   */
+  function settle(seconds: number) {
+    const slowed = Math.min(seconds, Math.max(0, WIPING_PAUSE - rested));
+    rested += seconds;
+    effort *= Math.exp(-seconds * 2);
+    const fade = (slowed * WIPING_PACE + seconds - slowed) / RETURN_TIME;
+    let active = false;
+    for (let i = 0; i < clearness.length; i++) {
+      if (clearness[i] > 0) {
+        clearness[i] = Math.max(0, clearness[i] - fade);
+        active = true;
+      }
+      gridPixels[i * 2] = Math.min(255, clearness[i] * 127.5);
+    }
+    for (const drop of drops) drop.age += seconds;
+    return active;
+  }
+
+  /** Moves the water. */
+  function flow(dt: number) {
     if (!reducedMotion.matches) {
       time += dt;
       // Now and then a drop runs by itself, which hints that the glass is wet.
@@ -433,22 +470,9 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       }
     }
 
-    rested += dt;
-    const pace = rested < REST_TIME ? REST_RATE : 1;
-    const fade = (dt * pace * FULLY_CLEAR) / RETURN_TIME;
-    let active = false;
-    for (let i = 0; i < clearness.length; i++) {
-      if (clearness[i] > 0) {
-        clearness[i] = Math.max(0, clearness[i] - fade);
-        active = true;
-      }
-      gridPixels[i * 2] = Math.min(255, clearness[i] * 127.5);
-    }
-
     // Beads left behind while this runs are picked up on the next frame.
     for (let i = drops.length - 1; i >= 0; i--) {
       const drop = drops[i];
-      drop.age += dt;
       if (drop.runs && drop.age > 0) moveRunner(drop, dt);
     }
     drops = drops.filter(
@@ -457,7 +481,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
         drop.y < height + 20 &&
         (drop.runs || drop.age < drop.life),
     );
-    return active || drops.length > 0 || !reducedMotion.matches;
   }
 
   function draw() {
@@ -517,16 +540,22 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   }
 
   function tick(now: number) {
-    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
-    last = now;
-    const active = update(dt);
+    const elapsed = Math.max(0, now - last) / 1000;
+    last = Math.max(last, now);
+    const misting = settle(elapsed);
+    flow(Math.min(0.05, elapsed));
     draw();
+    const active = misting || drops.length > 0 || !reducedMotion.matches;
     frame = active && visible ? requestAnimationFrame(tick) : 0;
-    if (!frame) last = 0;
   }
 
   function wake() {
-    if (!frame && visible && width) frame = requestAnimationFrame(tick);
+    if (frame || !visible || !width) return;
+    // Catches up on the time spent off screen or idle.
+    const now = performance.now();
+    settle((now - last) / 1000);
+    last = now;
+    frame = requestAnimationFrame(tick);
   }
 
   /** Marks the squares close to text, which the shaders keep dark enough. */
@@ -584,7 +613,6 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
       }
     }
     measureText();
-    update(0);
     draw();
     canvas.dataset.ready = "true";
     wake();
@@ -620,8 +648,13 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
 
   const sizes = new ResizeObserver(resize);
   sizes.observe(host);
-  const views = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  const views = new IntersectionObserver((entries) => {
+    // Several can arrive at once after a quick scroll. The last is current.
+    visible = entries[entries.length - 1].isIntersecting;
+    if (!visible) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
     wake();
   });
   views.observe(host);
