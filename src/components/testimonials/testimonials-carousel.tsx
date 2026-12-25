@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Reveal } from "@/components/landing/reveal";
 import {
   LINKEDIN_RECOMMENDATIONS_URL,
@@ -37,31 +37,88 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 }
 
 /**
+ * Moves the loop by some pixels by turning its own clock, so it carries on
+ * from there. Returns false when there is no loop (reduced motion).
+ */
+function shiftLoop(track: HTMLElement, pixels: number) {
+  const animation = track.getAnimations()[0];
+  const duration = Number(animation?.effect?.getComputedTiming().duration);
+  if (!animation || !duration) return false;
+  const time =
+    Number(animation.currentTime) -
+    (pixels / (track.offsetWidth / 2)) * duration;
+  animation.currentTime = ((time % duration) + duration) % duration;
+  return true;
+}
+
+/**
  * Moving row of testimonials. It pauses on hover, while held, and with the
- * button, and can be dragged or swiped. See `.testimonials` in globals.css.
+ * button. People can also move it themselves by dragging, swiping, or
+ * scrolling sideways. See `.testimonials` in globals.css.
  */
 export function TestimonialsCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const lastX = useRef<number | null>(null);
+  const hold = useRef<{ x: number; time: number; speed: number } | null>(null);
+  const glide = useRef(0);
   const [paused, setPaused] = useState(false);
 
-  // Dragging moves the loop's own clock, so letting go carries on from there.
-  const drag = (event: PointerEvent<HTMLDivElement>) => {
+  useEffect(() => {
     const track = trackRef.current;
-    if (lastX.current === null || !track) return;
-    const moved = event.clientX - lastX.current;
-    lastX.current = event.clientX;
+    if (!track) return;
+    // React's own wheel handler can't stop the browser's back swipe.
+    const onWheel = (event: WheelEvent) => {
+      const sideways = event.shiftKey && !event.deltaX;
+      const delta = sideways ? event.deltaY : event.deltaX;
+      // Mostly up or down: leave it to the page.
+      if (event.ctrlKey || !delta) return;
+      if (!sideways && Math.abs(delta) <= Math.abs(event.deltaY)) return;
+      cancelAnimationFrame(glide.current);
+      // Some mouse wheels count in lines instead of pixels.
+      const pixels = event.deltaMode === 1 ? delta * 16 : delta;
+      if (shiftLoop(track, -pixels)) event.preventDefault();
+    };
+    track.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      track.removeEventListener("wheel", onWheel);
+      cancelAnimationFrame(glide.current);
+    };
+  }, []);
 
-    const animation = track.getAnimations()[0];
-    const duration = Number(animation?.effect?.getComputedTiming().duration);
-    if (!animation || !duration) return;
-    const shift = (moved / (track.offsetWidth / 2)) * duration;
-    const time = Number(animation.currentTime) - shift;
-    animation.currentTime = ((time % duration) + duration) % duration;
+  const startHold = (event: PointerEvent<HTMLDivElement>) => {
+    cancelAnimationFrame(glide.current);
+    hold.current = { x: event.clientX, time: event.timeStamp, speed: 0 };
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
-  const endDrag = () => {
-    lastX.current = null;
+  const drag = (event: PointerEvent<HTMLDivElement>) => {
+    const last = hold.current;
+    if (!last) return;
+    const moved = event.clientX - last.x;
+    const elapsed = Math.max(1, event.timeStamp - last.time);
+    hold.current = {
+      x: event.clientX,
+      time: event.timeStamp,
+      speed: 0.6 * (moved / elapsed) + 0.4 * last.speed,
+    };
+    shiftLoop(event.currentTarget, moved);
+  };
+
+  // After a flick, keep going and slow down, like a normal scroll.
+  const release = (event: PointerEvent<HTMLDivElement>) => {
+    const last = hold.current;
+    hold.current = null;
+    const track = trackRef.current;
+    if (!last || !track || event.timeStamp - last.time > 80) return;
+    let { speed } = last;
+    let before = performance.now();
+    const step = (now: number) => {
+      const elapsed = Math.max(0, now - before);
+      before = now;
+      speed *= Math.exp(-elapsed / 325);
+      if (Math.abs(speed) < 0.02 || !shiftLoop(track, speed * elapsed)) return;
+      glide.current = requestAnimationFrame(step);
+    };
+    glide.current = requestAnimationFrame(step);
   };
 
   return (
@@ -89,7 +146,10 @@ export function TestimonialsCarousel() {
         <button
           type="button"
           aria-label={paused ? "Play testimonials" : "Pause testimonials"}
-          onClick={() => setPaused(!paused)}
+          onClick={() => {
+            cancelAnimationFrame(glide.current);
+            setPaused(!paused);
+          }}
           className="testimonials-pause inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-foreground transition hover:bg-white/20 active:scale-[0.98]"
         >
           <svg
@@ -110,13 +170,12 @@ export function TestimonialsCarousel() {
       >
         <div
           ref={trackRef}
-          onPointerDown={(event) => {
-            lastX.current = event.clientX;
-            event.currentTarget.setPointerCapture(event.pointerId);
-          }}
+          onPointerDown={startHold}
           onPointerMove={drag}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
+          onPointerUp={release}
+          onPointerCancel={() => {
+            hold.current = null;
+          }}
           className="testimonials-track flex w-max select-none"
         >
           {/* Each card carries its own right margin, so half the track is
