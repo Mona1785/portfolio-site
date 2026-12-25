@@ -1,5 +1,6 @@
 /** Industries of the companies and products Mona has designed for, newest first. */
 const INDUSTRIES = [
+  "Semiconductors", // KLA
   "HealthTech and neurotechnology", // Samphire Neuroscience
   "Recruitment and HR tech", // Gaia
   "EdTech", // SudoStudy

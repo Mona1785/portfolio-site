@@ -263,6 +263,12 @@
       503
     ]
   },
+  "/logos/kla.png": {
+    "base": "/optimized/kla-74b0e7c95c",
+    "widths": [
+      250
+    ]
+  },
   "/logos/tablepointer.png": {
     "base": "/optimized/tablepointer-ab215d0be2",
     "widths": [
