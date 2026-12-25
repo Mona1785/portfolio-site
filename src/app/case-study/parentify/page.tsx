@@ -87,6 +87,51 @@ function Screen({
   );
 }
 
+/**
+ * Names one side of the before and after phone. The arrow points at the phone,
+ * which is beside the label on wide screens and below it on small ones.
+ */
+function VersionLabel({
+  side,
+  children,
+}: {
+  side: "left" | "right";
+  children: React.ReactNode;
+}) {
+  const left = side === "left";
+  return (
+    <div
+      className={`flex flex-col justify-between gap-2 text-[#5f5f5f] md:row-start-1 md:mt-72 md:justify-start ${
+        left
+          ? "items-start md:col-start-1 md:items-end md:text-right"
+          : "items-end text-right md:col-start-3 md:items-start md:text-left"
+      }`}
+    >
+      <svg
+        aria-hidden="true"
+        width="40"
+        height="16"
+        viewBox="0 0 40 16"
+        fill="none"
+        className={`order-last my-3 rotate-90 md:order-first md:my-0 ${
+          left ? "md:rotate-0" : "md:rotate-180"
+        }`}
+      >
+        <path
+          d="M1 8h37M31 1l7 7-7 7"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <p className="text-xs italic leading-[150%] text-balance md:max-w-[12rem] md:text-sm">
+        {children}
+      </p>
+    </div>
+  );
+}
+
 export default async function ParentifyCaseStudy({
   searchParams,
 }: {
@@ -313,26 +358,28 @@ export default async function ParentifyCaseStudy({
                 </LabeledBlock>
               </Reveal>
               <Reveal>
-                <div className="mx-auto w-full max-w-[21rem]">
-                  <div className="mb-4 flex justify-between gap-8 text-xs italic leading-[150%] text-[#5f5f5f]">
-                    <p>Version 1 with correct/incorrect answer approach</p>
-                    <p className="text-right">
-                      Version 2 with outcome based approach
-                    </p>
+                <div className="mx-auto grid max-w-[21rem] grid-cols-2 gap-x-8 gap-y-4 md:max-w-none md:grid-cols-[1fr_21rem_1fr]">
+                  <VersionLabel side="left">
+                    Version 1 with correct/incorrect answer approach
+                  </VersionLabel>
+                  <VersionLabel side="right">
+                    Version 2 with outcome based approach
+                  </VersionLabel>
+                  <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1">
+                    <BeforeAfter
+                      label="Quiz screen"
+                      before={{
+                        src: "/case-studies/Parentify/version-1-correct-incorrect-approach.svg",
+                        alt: "Quiz version 1 with correct and incorrect answers",
+                      }}
+                      after={{
+                        src: "/case-studies/Parentify/version-2-outcome-based-approach.svg",
+                        alt: "Quiz version 2 with outcome-based feedback",
+                      }}
+                      width={283}
+                      height={608}
+                    />
                   </div>
-                  <BeforeAfter
-                    label="Quiz screen"
-                    before={{
-                      src: "/case-studies/Parentify/version-1-correct-incorrect-approach.svg",
-                      alt: "Quiz version 1 with correct and incorrect answers",
-                    }}
-                    after={{
-                      src: "/case-studies/Parentify/version-2-outcome-based-approach.svg",
-                      alt: "Quiz version 2 with outcome-based feedback",
-                    }}
-                    width={283}
-                    height={608}
-                  />
                 </div>
               </Reveal>
 
