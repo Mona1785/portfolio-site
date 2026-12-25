@@ -13,7 +13,6 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
     description:
       "Led the full redesign from research to UI—stronger engagement, longer sessions, and fewer first-session exits.",
     ...caseStudyCovers.sudostudy,
-    ctaLabel: "View project",
     headingMaxLines: 2,
   },
   {
@@ -25,7 +24,6 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
     description:
       "Unity Design System, redesigned flows, PWAs, and Experiences—faster publishing, stronger engagement, and new revenue.",
     ...caseStudyCovers.unation,
-    ctaLabel: "View project",
     headingMaxLines: 2,
   },
   {
@@ -37,7 +35,6 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
     description:
       "Scenario-based learning, mood check-ins, and culturally aware UX for stronger parent-child conversations.",
     ...caseStudyCovers.parentify,
-    ctaLabel: "View project",
     headingMaxLines: 2,
   },
 ];
@@ -52,7 +49,6 @@ function projectToCard(project: OtherProject): OtherProjectStyleCardProps {
     coverImage: project.coverImage,
     coverImageAlt: project.coverImageAlt,
     coverVideo: project.coverVideo,
-    ctaLabel: "View project",
   };
 }
 

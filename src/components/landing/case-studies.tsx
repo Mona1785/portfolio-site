@@ -17,7 +17,6 @@ type Study = {
   /** Headline results. Leave out for work that has no measured outcome. */
   metrics?: Metric[];
   href: string;
-  ctaLabel: "View case study" | "View project";
   /** Shape of the cover, so it isn't cropped. */
   shape: "4:3" | "2:1";
 } & CardCover;
@@ -29,7 +28,6 @@ function fromProject(project: OtherProject): Study {
     title: project.title,
     description: project.description,
     href: `/projects/${project.slug}`,
-    ctaLabel: "View project",
     coverImage: project.coverImage,
     coverImageAlt: project.coverImageAlt,
     coverVideo: project.coverVideo,
@@ -49,7 +47,6 @@ const gaia: Study[] = otherProjects
       { value: "3", label: "pilots signed in the first month" },
       { value: "63.6% to 14.2%", label: "drop in website bounce rate" },
     ],
-    ctaLabel: "View case study",
   }));
 
 const caseStudies: Study[] = [
@@ -66,7 +63,6 @@ const caseStudies: Study[] = [
       { value: "31%", label: "drop in first-session exits" },
     ],
     href: "/case-study/sudostudy",
-    ctaLabel: "View case study",
     ...caseStudyCovers.sudostudy,
     shape: "4:3",
   },
@@ -83,7 +79,6 @@ const caseStudies: Study[] = [
       { value: "110", label: "“Experiences” sold within weeks" },
     ],
     href: "/case-study/unity",
-    ctaLabel: "View case study",
     ...caseStudyCovers.unation,
     shape: "4:3",
   },
@@ -96,7 +91,6 @@ const caseStudies: Study[] = [
     description:
       "Parentify is a mobile app helping South Asian parents build emotional intelligence and strengthen family communication. I led UX strategy, research, and design. Early testers reported greater self-reflection and deeper parent-child conversations.",
     href: "/case-study/parentify",
-    ctaLabel: "View case study",
     ...caseStudyCovers.parentify,
     shape: "4:3",
   },
@@ -190,7 +184,7 @@ function StudyCard({ study }: { study: Study }) {
           aria-hidden="true"
           className="mt-4 inline-flex items-center gap-1 text-sm text-white/90 transition-colors group-hover:text-[#888FFF]"
         >
-          {study.ctaLabel}
+          View project
           <MaskedChevron
             direction="right"
             className="inline-block h-3.5 w-3.5 bg-current transition-transform duration-200 group-hover:translate-x-0.5"

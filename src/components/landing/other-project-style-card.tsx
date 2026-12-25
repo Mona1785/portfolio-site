@@ -17,7 +17,6 @@ export type OtherProjectStyleCardProps = {
   coverImageAlt: string;
   /** Silent loop that plays over `coverImage`, which should match its first frame. */
   coverVideo?: string;
-  ctaLabel: "View project" | "View case study";
   /** Heading line clamp; defaults to 3. */
   headingMaxLines?: 2 | 3;
   /**
@@ -55,7 +54,6 @@ export function OtherProjectStyleCard({
   coverImage,
   coverImageAlt,
   coverVideo,
-  ctaLabel,
   headingMaxLines = 3,
   scroll = true,
 }: OtherProjectStyleCardProps) {
@@ -106,7 +104,7 @@ export function OtherProjectStyleCard({
           </p>
         </div>
         <div className="mt-auto shrink-0 pt-[20px]">
-          <span className={landingPillCtaButtonClass}>{ctaLabel}</span>
+          <span className={landingPillCtaButtonClass}>View project</span>
         </div>
       </div>
     </article>
