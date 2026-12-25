@@ -40,10 +40,10 @@ html {
 
 @keyframes marqueeScroll {
   0% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(2.75rem, 0, 0);
   }
   100% {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(calc(2.75rem - 50%), 0, 0);
   }
 }
 
@@ -51,20 +51,22 @@ html {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 12%,
-    #000 88%,
+    #000 2.75rem,
+    #000 calc(100% - 2.75rem),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 12%,
-    #000 88%,
+    #000 2.75rem,
+    #000 calc(100% - 2.75rem),
     transparent 100%
   );
 }
 
+/* Starts clear of the faded edge, so the first logo is readable at once. */
 .logo-marquee-track {
+  transform: translate3d(2.75rem, 0, 0);
   animation: marqueeScroll 60s linear infinite;
   will-change: transform;
 }
@@ -201,6 +203,11 @@ html {
 .logo-on-dark {
   filter: grayscale(1) invert(1) brightness(1.5);
   opacity: 0.7;
+}
+
+.logo-light {
+  filter: grayscale(1);
+  opacity: 0.8;
 }
 
 /* Case study: story lines that brighten as the reader reaches them. */

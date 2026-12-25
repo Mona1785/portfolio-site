@@ -4,7 +4,9 @@ import Image from "next/image";
 const LOGO_WIDTH_PX = 92;
 const LOGO_HEIGHT_PX = 20;
 
-const LOGOS = [
+const LOGOS: { src: string; alt: string; light?: boolean }[] = [
+  // Already drawn in white, so it is greyed but not inverted.
+  { src: "/logos/kla.png", alt: "KLA", light: true },
   { src: "/logos/samphire.svg", alt: "Samphire" },
   { src: "/logos/gaia.png", alt: "Gaia" },
   { src: "/logos/sudostudy.svg", alt: "SudoStudy" },
@@ -39,7 +41,7 @@ export function TrustedBy() {
               height={LOGO_HEIGHT_PX}
               sizes={`${LOGO_WIDTH_PX}px`}
               style={{ width: LOGO_WIDTH_PX, height: LOGO_HEIGHT_PX }}
-              className="logo-on-dark mr-9 max-w-none shrink-0 object-contain"
+              className={`${logo.light ? "logo-light" : "logo-on-dark"} mr-9 max-w-none shrink-0 object-contain`}
             />
           ))}
         </div>
