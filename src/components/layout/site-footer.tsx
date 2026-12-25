@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { MistyGlass } from "@/components/layout/misty-glass";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 
@@ -18,12 +17,6 @@ export function SiteFooter() {
           >
             info@hello-mona.com
           </a>
-          <Link
-            href="/#work"
-            className="w-fit transition-colors hover:text-[#D0D3FF] active:font-bold"
-          >
-            Work
-          </Link>
           <a
             href="https://www.linkedin.com/in/mominarehman/"
             target="_blank"
