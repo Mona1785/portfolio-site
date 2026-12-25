@@ -350,94 +350,48 @@
       600
     ]
   },
-  "/other-projects/FWIW/1-log-in.avif": {
-    "base": "/optimized/1-log-in-c20f80d6d1",
+  "/other-projects/FWIW/fwiw-loop-poster.jpg": {
+    "base": "/optimized/fwiw-loop-poster-14197ef133",
     "widths": [
       256,
       384,
       640,
       828,
-      1000
+      1200,
+      1280
     ]
   },
-  "/other-projects/FWIW/2-complete-profile.avif": {
-    "base": "/optimized/2-complete-profile-9b46062018",
+  "/other-projects/FWIW/rewards-loop-poster.jpg": {
+    "base": "/optimized/rewards-loop-poster-5b7d0f7e2a",
     "widths": [
       256,
       384,
       640,
       828,
-      1000
+      1200,
+      1920
     ]
   },
-  "/other-projects/FWIW/3-surveys.avif": {
-    "base": "/optimized/3-surveys-a616a4b945",
+  "/other-projects/FWIW/sign-up-loop-poster.jpg": {
+    "base": "/optimized/sign-up-loop-poster-37ad1c2d9d",
     "widths": [
       256,
       384,
       640,
       828,
-      1000
+      1200,
+      1920
     ]
   },
-  "/other-projects/FWIW/4-daily-poll.avif": {
-    "base": "/optimized/4-daily-poll-5bdded976c",
+  "/other-projects/FWIW/surveys-loop-poster.jpg": {
+    "base": "/optimized/surveys-loop-poster-02e99f0202",
     "widths": [
       256,
       384,
       640,
       828,
-      999
-    ]
-  },
-  "/other-projects/FWIW/5-hospitality-survey.avif": {
-    "base": "/optimized/5-hospitality-survey-7b98c4407a",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/6-survey-screen.avif": {
-    "base": "/optimized/6-survey-screen-c89d5457fe",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/7-rewards.avif": {
-    "base": "/optimized/7-rewards-e5812ffa38",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/8-account.avif": {
-    "base": "/optimized/8-account-fc7a205241",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
-    ]
-  },
-  "/other-projects/FWIW/9-survey-history.avif": {
-    "base": "/optimized/9-survey-history-89d88c092f",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1000
+      1200,
+      1920
     ]
   },
   "/other-projects/Freakn_Fast/checkout-process-v4.avif": {
@@ -776,17 +730,6 @@
   },
   "/other-projects/fundfluent.avif": {
     "base": "/optimized/fundfluent-fe4e0972f3",
-    "widths": [
-      256,
-      384,
-      640,
-      828,
-      1200,
-      1512
-    ]
-  },
-  "/other-projects/fwiw.avif": {
-    "base": "/optimized/fwiw-2cca302010",
     "widths": [
       256,
       384,
