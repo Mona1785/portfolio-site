@@ -70,6 +70,17 @@
       3840
     ]
   },
+  "/case-studies/cards/sudostudy-loop-poster.jpg": {
+    "base": "/optimized/sudostudy-loop-poster-0bf58ccf33",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200,
+      1600
+    ]
+  },
   "/case-studies/cards/sudostudy.png": {
     "base": "/optimized/sudostudy-131e1d8b5e",
     "widths": [
