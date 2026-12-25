@@ -72,7 +72,7 @@ export function BeforeAfter({
 
   const sizes = "(max-width: 1152px) 100vw, 1152px";
   const buttonClass =
-    "-mx-3 min-h-11 px-3 text-sm font-medium text-[#151515] underline decoration-[#CFCFFF] decoration-2 underline-offset-4 transition-colors hover:decoration-[#151515]";
+    "-mx-3 min-h-11 px-3 text-sm font-medium text-foreground underline decoration-[#888FFF] decoration-2 underline-offset-4 transition-colors hover:decoration-white";
 
   return (
     <figure>
@@ -158,7 +158,7 @@ export function BeforeAfter({
         >
           Before
         </button>
-        <span className="text-center text-xs italic leading-[150%] text-[#5f5f5f]">
+        <span className="text-center text-xs italic leading-[150%] text-white/60">
           {label}
         </span>
         <button

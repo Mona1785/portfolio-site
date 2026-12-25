@@ -78,7 +78,7 @@ export function FigmaBoard({
     <div ref={ref}>
       <div
         className="relative h-[min(70svh,42rem)] w-full overflow-clip rounded-lg bg-[#f5f5f5] sm:rounded-2xl"
-        style={{ border: "0.5px solid #c5deea" }}
+        style={{ border: "1px solid rgb(255 255 255 / 0.14)" }}
       >
         <Image
           src={snapshot}
@@ -102,7 +102,7 @@ export function FigmaBoard({
       <div className="mt-2 flex items-center justify-between gap-6">
         <p
           role="status"
-          className="text-xs italic leading-[150%] text-[#5f5f5f]"
+          className="text-xs italic leading-[150%] text-white/60"
         >
           {live
             ? "Drag to look around and zoom in to read the notes."
@@ -114,7 +114,7 @@ export function FigmaBoard({
           href={`https://www.figma.com/${path}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="-mx-3 inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-medium text-[#151515] underline decoration-[#CFCFFF] decoration-2 underline-offset-4 transition-colors hover:decoration-[#151515]"
+          className="-mx-3 inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-medium text-foreground underline decoration-[#888FFF] decoration-2 underline-offset-4 transition-colors hover:decoration-white"
         >
           Open in FigJam
         </a>

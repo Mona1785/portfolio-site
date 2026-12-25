@@ -4,8 +4,9 @@
 @source not "../../.claude";
 
 :root {
-  --background: #ffffff;
-  --foreground: #151515;
+  --background: #08080a;
+  --foreground: #f5f5f7;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -84,20 +85,13 @@ html {
   }
 }
 
-/* Dark pages. The canvas follows, so overscroll and scrollbars are dark too. */
-html:has([data-theme="dark"]) {
-  --background: #08080a;
-  --foreground: #f5f5f7;
-  color-scheme: dark;
-}
-
 /* A soft light that stays put while the page scrolls over it, so the
    translucent surfaces always have something to show. */
-.home-backdrop {
+.page-backdrop {
   isolation: isolate;
 }
 
-.home-backdrop::before {
+.page-backdrop::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -116,27 +110,91 @@ html:has([data-theme="dark"]) {
     );
 }
 
+/* Liquid glass, after Apple's design. Apple keeps its own material for apps, so
+   this is plain CSS: a clear body, light caught on the rim, and colour that
+   spills in from the picture on the card (--tint, see lib/brand-tint). */
 .glass-card {
+  --spill: 70% 95% at 12% 50%;
+  position: relative;
+  background:
+    radial-gradient(
+      var(--spill),
+      color-mix(in srgb, var(--tint, #8896c8) 30%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.1),
+      rgb(255 255 255 / 0.045) 45%,
+      rgb(255 255 255 / 0.07)
+    );
+  box-shadow:
+    inset 0 1px 12px rgb(255 255 255 / 0.05),
+    0 16px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+.glass-card-top {
+  --spill: 110% 60% at 50% 20%;
+}
+
+/* The rim: a 1px ring, brightest where light would enter and leave. */
+.glass-card::before,
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.45),
+    rgb(255 255 255 / 0.1) 28%,
+    rgb(255 255 255 / 0.06) 65%,
+    rgb(255 255 255 / 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The nav bar. Darkening what is behind keeps white text readable even over a
+   white screenshot. --lens bends the edges in browsers that support it. */
+.liquid-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background: linear-gradient(
     to bottom,
-    rgb(255 255 255 / 0.085),
-    rgb(255 255 255 / 0.05)
+    rgb(40 40 48 / 0.5),
+    rgb(18 18 22 / 0.5)
   );
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.09),
-    inset 0 1px 0 rgb(255 255 255 / 0.1);
-  transition: background-color 300ms ease-out;
+    inset 0 1px 10px rgb(255 255 255 / 0.1),
+    inset 0 -6px 14px -8px rgb(255 255 255 / 0.12),
+    0 10px 30px -8px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.5);
+  backdrop-filter: blur(10px) saturate(180%) brightness(0.5);
 }
 
-.glass-card:hover {
-  background-color: rgb(255 255 255 / 0.035);
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: #1c1c20;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none !important;
+  }
 }
 
-.glass-bar {
-  background: rgb(14 14 17 / 0.68);
-  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+/* A light sheet for drawings with dark ink and no background of their own. */
+.paper {
+  border-radius: 0.75rem;
+  background: #f5f5f7;
 }
 
 /* Light grey logos on black. Inverting keeps the cut-out shapes readable. */
@@ -145,13 +203,13 @@ html:has([data-theme="dark"]) {
   opacity: 0.7;
 }
 
-/* Case study: story lines that darken as the reader reaches them. */
+/* Case study: story lines that brighten as the reader reaches them. */
 .lit-line {
   transition: color 700ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .lit-line[data-lit="false"] {
-  color: rgb(21 21 21 / 0.18);
+  color: rgb(255 255 255 / 0.25);
 }
 
 /* Case study: before and after comparison. */
@@ -162,8 +220,7 @@ html:has([data-theme="dark"]) {
 }
 
 .before-after {
-  border: 0.5px solid #c5deea;
-  box-shadow: 2px 0 17px -3px rgba(0, 0, 0, 0.14);
+  border: 1px solid rgb(255 255 255 / 0.14);
 }
 
 .before-after-old {

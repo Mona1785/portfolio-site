@@ -66,14 +66,14 @@ function Bet({
       <Reveal>
         <div
           aria-hidden="true"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-black text-[1.25rem] font-medium"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 text-[1.25rem] font-medium"
         >
           {number}
         </div>
         <h2 className="mt-4 text-3xl font-medium leading-[115%] tracking-tight text-balance sm:text-4xl">
           {title}
         </h2>
-        <p className="mt-5 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+        <p className="mt-5 max-w-[38rem] text-lg leading-[160%] text-white/75">
           {problem}
         </p>
       </Reveal>
@@ -89,7 +89,7 @@ function Bet({
       <Reveal className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
         <div>
           <h3 className="text-base font-bold">What changed</h3>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-white/75 marker:text-white/40">
             {changes.map((change) => (
               <li key={change}>{change}</li>
             ))}
@@ -97,11 +97,11 @@ function Bet({
         </div>
         <div>
           <p className="text-[2.75rem] font-bold leading-none">{result}</p>
-          <p className="mt-4 text-base leading-7 text-[#151515]/80">
+          <p className="mt-4 text-base leading-7 text-white/75">
             {resultLabel}
           </p>
-          <p className="mt-6 text-base leading-7 text-[#151515]/80">
-            <span className="font-bold text-[#151515]">Trade-off: </span>
+          <p className="mt-6 text-base leading-7 text-white/75">
+            <span className="font-bold text-foreground">Trade-off: </span>
             {tradeOff}
           </p>
         </div>
@@ -121,7 +121,7 @@ function CtaCard({
 }) {
   return (
     <figure>
-      <figcaption className="text-xs italic leading-[150%] text-[#5f5f5f]">
+      <figcaption className="text-xs italic leading-[150%] text-white/60">
         {caption}
       </figcaption>
       <Image
@@ -150,7 +150,7 @@ export default async function SudoStudyCaseStudy({
   return (
     <div
       id="top"
-      className="bg-white text-[#151515]"
+      className="page-backdrop"
       data-disable-reveal={disableReveal ? "true" : undefined}
     >
       <InstantScrollTop />
@@ -180,7 +180,7 @@ export default async function SudoStudyCaseStudy({
               <span className="whitespace-nowrap">Ed-tech</span> platform, to
               help students study smarter
             </h1>
-            <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+            <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-white/75">
               I led end-to-end design as Senior Product Designer, from research
               to developer handoff, with the founder, PMs and a small dev team.
               6 months, then ongoing product consulting.
@@ -285,7 +285,7 @@ export default async function SudoStudyCaseStudy({
               ]}
             />
             <Reveal>
-              <p className="mt-8 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+              <p className="mt-8 max-w-[38rem] text-lg leading-[160%] text-white/75">
                 Together with PostHog session replays, the interviews drove
                 three product bets.
               </p>
@@ -334,7 +334,8 @@ export default async function SudoStudyCaseStudy({
                     caption="Before"
                     width={1493}
                     height={346}
-                    maxWidth="23.3125rem"
+                    maxWidth="25.8125rem"
+                    onPaper
                   />
                   <StepImage
                     src="/case-studies/sudostudy/new-onboarding-user-flow.png"
@@ -342,7 +343,8 @@ export default async function SudoStudyCaseStudy({
                     caption="After"
                     width={1040}
                     height={1088}
-                    maxWidth="16.2367rem"
+                    maxWidth="18.7367rem"
+                    onPaper
                   />
                 </div>
               </MoreDetail>
@@ -423,7 +425,7 @@ export default async function SudoStudyCaseStudy({
           <section className="mt-28 md:mt-40">
             <Reveal>
               <SectionHeading>What didn’t work</SectionHeading>
-              <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+              <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-white/75">
                 This card under-performed until I gave it a clear primary
                 button. Simple beats clever when users are anxious to start.
               </p>
@@ -447,11 +449,11 @@ export default async function SudoStudyCaseStudy({
           </section>
 
           <Reveal className="mt-28 md:mt-40">
-            <section className="rounded-lg bg-[#f8f8fd] px-6 py-10 sm:px-10 sm:py-14">
-              <h2 className="text-base font-medium text-[#151515]">
+            <section className="glass-card rounded-2xl px-6 py-10 sm:px-10 sm:py-14">
+              <h2 className="text-base font-medium text-foreground">
                 🤔 Reflections
               </h2>
-              <p className="mt-5 text-2xl leading-[130%] tracking-tight text-[#151515] sm:text-[2rem]">
+              <p className="mt-5 text-2xl leading-[130%] tracking-tight text-foreground sm:text-[2rem]">
                 Even small friction points can pile up, but thoughtful design
                 rooted in user needs makes a measurable difference.
               </p>

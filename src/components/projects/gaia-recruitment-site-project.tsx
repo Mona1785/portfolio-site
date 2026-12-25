@@ -67,7 +67,7 @@ export function GaiaRecruitmentSiteProject() {
               platform, from SaaS dashboard to marketing website
             </h1>
 
-            <p className="max-w-[38rem] text-lg leading-[160%] text-[#151515]/80">
+            <p className="max-w-[38rem] text-lg leading-[160%] text-white/75">
               Gaia is a B2B SaaS startup that helps companies find candidates
               through social media and search. I owned the design of the
               platform, built a custom AI-powered sales demo tool, and designed
@@ -132,7 +132,7 @@ export function GaiaRecruitmentSiteProject() {
                   <h3 className="text-lg font-medium tracking-tight">
                     {title}
                   </h3>
-                  <p className="mt-3 text-base leading-7 text-[#151515]/80">
+                  <p className="mt-3 text-base leading-7 text-white/75">
                     {body}
                   </p>
                 </div>

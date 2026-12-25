@@ -87,14 +87,14 @@ export function ProjectOtherProjectsCarousel({ items }: Props) {
   }, []);
 
   const arrowBtnClass =
-    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-transparent text-[#151515] transition hover:bg-black/[0.04] active:scale-[0.98]";
+    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-transparent text-foreground transition hover:bg-white/10 active:scale-[0.98]";
 
   return (
     <section className="mt-10 w-full max-w-[100vw] pt-8 md:mt-12 md:pt-10">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-10">
         <div className="mb-8 flex items-center justify-between gap-4">
           <Reveal immediate>
-            <h2 className="text-3xl font-medium tracking-tight text-[#151515] sm:text-4xl">
+            <h2 className="text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Explore more
             </h2>
           </Reveal>
@@ -109,7 +109,7 @@ export function ProjectOtherProjectsCarousel({ items }: Props) {
                 >
                   <MaskedChevron
                     direction="left"
-                    className="inline-block h-4 w-4 bg-[#151515]"
+                    className="inline-block h-4 w-4 bg-foreground"
                   />
                 </button>
               ) : (
@@ -127,7 +127,7 @@ export function ProjectOtherProjectsCarousel({ items }: Props) {
                 >
                   <MaskedChevron
                     direction="right"
-                    className="inline-block h-4 w-4 bg-[#151515]"
+                    className="inline-block h-4 w-4 bg-foreground"
                   />
                 </button>
               ) : (

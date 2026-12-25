@@ -38,7 +38,7 @@ export function ScreenRow({
         className={
           captionHidden
             ? "sr-only"
-            : "text-center text-xs italic leading-[150%] text-[#5f5f5f]"
+            : "text-center text-xs italic leading-[150%] text-white/60"
         }
       >
         {caption}

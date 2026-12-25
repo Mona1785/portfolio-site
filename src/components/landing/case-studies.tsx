@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CardVideo } from "@/components/landing/card-video";
 import { Reveal } from "@/components/landing/reveal";
+import { brandTint } from "@/lib/brand-tint";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 import { otherProjects, type OtherProject } from "@/data/other-projects";
 
@@ -120,7 +121,7 @@ const moreProjects = otherProjects
 function CardMedia({ study }: { study: Study }) {
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl bg-white/5 ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
+      className={`relative w-full overflow-hidden rounded-xl bg-white/5 ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
     >
       <Image
         src={study.image}
@@ -134,7 +135,7 @@ function CardMedia({ study }: { study: Study }) {
       ) : null}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
+        className="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
       />
     </div>
   );
@@ -162,7 +163,9 @@ function Metrics({ metrics }: { metrics: Metric[] }) {
 
 function StudyCard({ study }: { study: Study }) {
   return (
-    <article className="glass-card group relative grid grid-cols-1 gap-5 rounded-[1.75rem] p-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:items-center sm:gap-7 sm:p-5">
+    <article
+      style={brandTint(study.brandName)}
+      className="glass-card group relative grid grid-cols-1 gap-5 rounded-[1.25rem] p-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:items-center sm:gap-7 sm:p-5">
       <CardMedia study={study} />
 
       <div className="px-1 pb-2 sm:px-0 sm:py-1 sm:pr-2">
@@ -183,7 +186,7 @@ function StudyCard({ study }: { study: Study }) {
               button can sit on top of it instead of inside it. */}
           <Link
             href={study.href}
-            className="after:absolute after:inset-0 after:z-10 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[#888FFF]"
+            className="after:absolute after:inset-0 after:z-10 after:rounded-[1.25rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[#888FFF]"
           >
             {study.title}
           </Link>

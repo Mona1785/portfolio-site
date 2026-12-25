@@ -61,7 +61,7 @@ export default async function UnityCaseStudy({
   return (
     <div
       id="top"
-      className="bg-white text-[#151515]"
+      className="page-backdrop"
       data-disable-reveal={disableReveal ? "true" : undefined}
     >
       <InstantScrollTop />
@@ -90,17 +90,17 @@ export default async function UnityCaseStudy({
               event discovery platform
             </h1>
 
-            <dl className="space-y-2 text-base leading-7 text-[#151515]">
+            <dl className="space-y-2 text-base leading-7 text-foreground">
               <div>
                 <dt className="inline font-bold">Role: </dt>
                 <dd className="inline">Product Design Lead</dd>
               </div>
             </dl>
             <div>
-              <p className="text-base font-bold text-[#151515]">
+              <p className="text-base font-bold text-foreground">
                 Business goals:
               </p>
-              <ul className="mt-2 list-disc space-y-1 pl-6 marker:text-[#151515]/40">
+              <ul className="mt-2 list-disc space-y-1 pl-6 marker:text-white/40">
                 <li>Reduce friction in event creation flow</li>
                 <li>Lift cross-platform engagement</li>
                 <li>Launch a new revenue surface; &lsquo;Experiences&rsquo;</li>
@@ -109,7 +109,7 @@ export default async function UnityCaseStudy({
             </div>
 
             <div>
-              <p className="text-base font-bold text-[#151515]">
+              <p className="text-base font-bold text-foreground">
                 Business impact:
               </p>
               <div className="mt-2.5">
@@ -117,7 +117,7 @@ export default async function UnityCaseStudy({
               </div>
             </div>
 
-            <p className="text-base leading-7 text-[#151515]/80">
+            <p className="text-base leading-7 text-white/75">
               Unity design system adopted by design and engineering, cutting
               rework, speeding handoff, and quicker QA.
             </p>
@@ -137,7 +137,7 @@ export default async function UnityCaseStudy({
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>What I walked into</SectionHeading>
-              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   Fragmentation everywhere. Multiple designers over time, no
                   shared tokens, inconsistent components across web, iOS, and
@@ -213,7 +213,7 @@ export default async function UnityCaseStudy({
               <SubHeading>Unity Design System - the foundation</SubHeading>
 
               <LabeledBlock label="What I shipped">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
+                <ul className="list-disc space-y-2 pl-6 marker:text-white/40">
                   <li>
                     Tokens: brand, text, background, status colors; typography;
                     iconography.
@@ -258,8 +258,8 @@ export default async function UnityCaseStudy({
               </SubHeading>
 
               <div>
-                <p className="text-base font-bold text-[#151515]">Before</p>
-                <p className="mt-3 text-base leading-7 text-[#151515]/80">
+                <p className="text-base font-bold text-foreground">Before</p>
+                <p className="mt-3 text-base leading-7 text-white/75">
                   A single, very long scroll with many fields and dead-end
                   links. Hard to know how much was left. No progress. High
                   drop-off.
@@ -291,8 +291,8 @@ export default async function UnityCaseStudy({
 
             <Reveal>
               <div>
-                <p className="text-base font-bold text-[#151515]">After</p>
-                <p className="mt-3 text-base leading-7 text-[#151515]/80">
+                <p className="text-base font-bold text-foreground">After</p>
+                <p className="mt-3 text-base leading-7 text-white/75">
                   A guided flow with a top stepper, better microcopy, fewer
                   required fields, and progressive disclosure so creators only
                   see what&apos;s needed now. Accessibility fixes by default.
@@ -314,10 +314,10 @@ export default async function UnityCaseStudy({
 
             <Reveal>
               <div>
-                <p className="text-base font-bold text-[#151515]">
+                <p className="text-base font-bold text-foreground">
                   What didn&apos;t work first
                 </p>
-                <p className="mt-3 text-base leading-7 text-[#151515]/80">
+                <p className="mt-3 text-base leading-7 text-white/75">
                   Our first redesign used collapsible horizontal cards without a
                   progress indicator. Users found it overwhelming, so I pivoted
                   to the stepper model.
@@ -361,12 +361,12 @@ export default async function UnityCaseStudy({
             <section className="space-y-8">
               <SectionHeading>Outcomes and measurement</SectionHeading>
               <ImpactBoxes />
-              <p className="text-base leading-7 text-[#151515]/80">
+              <p className="text-base leading-7 text-white/75">
                 Unity design system adopted by design and engineering, cutting
                 rework, speeding handoff, and quicker QA.
               </p>
               <LabeledBlock label="How I measured">
-                <ul className="list-disc space-y-2 pl-6 marker:text-[#151515]/40">
+                <ul className="list-disc space-y-2 pl-6 marker:text-white/40">
                   <li>Post-release window: ~2-4 weeks, all active users.</li>
                   <li>Baseline: the prior 2-4 weeks.</li>
                   <li>
@@ -381,7 +381,7 @@ export default async function UnityCaseStudy({
           <Reveal>
             <section className="space-y-6">
               <SectionHeading>How I work</SectionHeading>
-              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-[#151515]/80 marker:text-[#151515]/40">
+              <ul className="list-disc space-y-3 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
                 <li>
                   Pick the highest-leverage bottleneck, instrument it, and ship
                   in small slices.
@@ -415,16 +415,16 @@ export default async function UnityCaseStudy({
                   className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-[4.5rem] sm:w-[4.5rem]"
                 />
                 <div className="min-w-0 pt-0.5">
-                  <p className="text-lg font-bold leading-tight text-[#151515] sm:text-xl">
+                  <p className="text-lg font-bold leading-tight text-foreground sm:text-xl">
                     Lucas Greg Milano
                   </p>
-                  <p className="mt-0.5 text-sm font-normal leading-snug text-[#5f5f5f] sm:text-base">
+                  <p className="mt-0.5 text-sm font-normal leading-snug text-white/60 sm:text-base">
                     Product Manager
                   </p>
                 </div>
               </div>
 
-              <blockquote className="m-0 mt-10 max-w-none text-left text-base leading-[1.65] font-normal italic text-[#151515] sm:mt-14 sm:text-lg sm:leading-[1.6]">
+              <blockquote className="m-0 mt-10 max-w-none text-left text-base leading-[1.65] font-normal italic text-foreground sm:mt-14 sm:text-lg sm:leading-[1.6]">
                 <p>
                   &ldquo;Momina is a truly spectacular product designer. She has
                   in-depth knowledge and passion for an intuitive user

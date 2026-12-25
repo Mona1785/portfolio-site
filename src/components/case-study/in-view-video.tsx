@@ -64,21 +64,20 @@ export function InViewVideo({
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="h-auto w-full rounded-lg bg-[#e5e5e3] sm:rounded-2xl"
+        className="h-auto w-full rounded-lg bg-white/5 sm:rounded-2xl"
         style={{
           aspectRatio: `${width} / ${height}`,
-          border: "0.5px solid #c5deea",
-          boxShadow: "2px 0 17px -3px rgba(0, 0, 0, 0.14)",
+          border: "1px solid rgb(255 255 255 / 0.14)",
         }}
       />
       <div className="mt-2 flex items-center justify-between gap-6">
-        <span className="text-xs italic leading-[150%] text-[#5f5f5f]">
+        <span className="text-xs italic leading-[150%] text-white/60">
           {label}
         </span>
         <button
           type="button"
           onClick={toggle}
-          className="-mx-3 min-h-11 shrink-0 px-3 text-sm font-medium text-[#151515] underline decoration-[#CFCFFF] decoration-2 underline-offset-4 transition-colors hover:decoration-[#151515]"
+          className="-mx-3 min-h-11 shrink-0 px-3 text-sm font-medium text-foreground underline decoration-[#888FFF] decoration-2 underline-offset-4 transition-colors hover:decoration-white"
         >
           {playing ? "Pause video" : "Play video"}
         </button>
