@@ -8,8 +8,8 @@ import { InstantScrollTop } from "@/components/case-study/instant-scroll-top";
 import { CountUp } from "@/components/case-study/count-up";
 import { FigmaBoard } from "@/components/case-study/figma-board";
 import { InViewVideo } from "@/components/case-study/in-view-video";
-import { LitLines } from "@/components/case-study/lit-lines";
 import { ScreenRow } from "@/components/case-study/screen-row";
+import { UnityShift } from "@/components/case-study/unity-shift";
 import {
   Divider,
   ImpactBox,
@@ -69,7 +69,7 @@ export default async function UnityCaseStudy({
 
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
-          <Reveal immediate delay={150} as="header" className="space-y-10">
+          <Reveal immediate delay={150} as="header" className="mb-0 space-y-10">
             <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
               Solving fragmentation with the Unity Design System for UNATION; an
               event discovery platform
@@ -110,54 +110,20 @@ export default async function UnityCaseStudy({
 
           <Divider />
 
-          <LitLines
-            className="space-y-6 text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem] md:space-y-8"
-            lines={[
-              "Most creators built events on their phones. The creation screen had become a single, endless form.",
-              "New fields kept being bolted on. No progress indicator. Confusing links out to other pages.",
-              "People abandoned drafts or opened support tickets. Our local community managers confirmed the pain.",
-            ]}
-          />
-
           <Reveal>
-            <section className="space-y-6">
-              <SectionHeading>What I walked into</SectionHeading>
-              <ul className="list-disc space-y-4 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
-                <li>
-                  Fragmentation everywhere. Multiple designers over time, no
-                  shared tokens, inconsistent components across web, iOS, and
-                  Android. Disorganized Figma files. Hard to scale, hard to hand
-                  off.
-                </li>
-                <li>
-                  Event creation caused cognitive overload. Long form. Unclear
-                  navigation. No accessibility guardrails. Users dropped midway.
-                </li>
-                <li>
-                  Slow delivery. Higher support/design overhead. Lower trust and
-                  engagement.
-                </li>
-              </ul>
+            <section className="space-y-8">
+              <SectionHeading>What I walked into, and the bet</SectionHeading>
+              <UnityShift />
             </section>
           </Reveal>
-
-          <LitLines
-            className="text-[1.75rem] leading-[120%] tracking-tight md:text-[2.75rem]"
-            lines={[
-              "The bet:",
-              "If we unify the system and redesign event creation around progressive disclosure and clear copy, creators will finish faster and number of support tickets will decrease.",
-            ]}
-          />
 
           <Reveal>
             <section className="space-y-4">
               <SectionHeading>My role and how we worked</SectionHeading>
               <Prose>
                 <p>
-                  I led research, IA, UI, prototypes, and dev handoff. Weekly
-                  design reviews with PM (and often the CTO). Mid-sprint
-                  check-ins with engineers to spot blockers early. I also helped
-                  write user stories to keep delivery smooth.
+                  I led research, IA, UI, prototypes, and dev handoff, with
+                  weekly design reviews and mid-sprint check-ins with engineers.
                 </p>
               </Prose>
             </section>
