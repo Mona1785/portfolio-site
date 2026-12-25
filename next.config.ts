@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Archived copy of version 1: keep every file out of search results.
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // File names contain a content hash, so they can be cached forever.
         source: "/optimized/:path*",
         headers: [
