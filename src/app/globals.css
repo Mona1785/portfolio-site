@@ -191,6 +191,65 @@ html {
   }
 }
 
+/* The footer: a steamed-up window. This still version shows until the canvas is
+   ready, and wherever it can't run. Both stay dark enough for the text on top,
+   see components/layout/misty-glass. */
+.misty-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(100deg, #434c5b, #4b5565 45%, #465062);
+}
+
+/* Light caught on the top edge of the pane. */
+.misty-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0.18) 35%,
+    rgb(255 255 255 / 0.4) 75%,
+    rgb(255 255 255 / 0.2)
+  );
+  pointer-events: none;
+}
+
+.misty-glass a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.misty-glass-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.misty-glass-canvas[data-ready="true"] {
+  opacity: 1;
+  transition: opacity 600ms ease-out;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .misty-glass {
+    background: #1c1c20;
+  }
+}
+
+@media (forced-colors: active) {
+  .misty-glass-canvas {
+    display: none;
+  }
+}
+
 /* A light sheet for drawings with dark ink and no background of their own. */
 .paper {
   border-radius: 0.75rem;
