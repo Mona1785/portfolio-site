@@ -19,8 +19,8 @@ const OPEN_CAP = 0.42;
 /** Size of one square of the mist grid, in CSS px. */
 const CELL = 4;
 /** Seconds a wiped patch stays clear, then seconds it takes to mist over. */
-const CLEAR_TIME = 2.5;
-const RETURN_TIME = 8;
+const CLEAR_TIME = 0.7;
+const RETURN_TIME = 4.6;
 /** Clearness runs from 0 (misted) to 1 (clear). The extra is the clear time. */
 const FULLY_CLEAR = 1 + CLEAR_TIME / RETURN_TIME;
 /**
@@ -28,10 +28,15 @@ const FULLY_CLEAR = 1 + CLEAR_TIME / RETURN_TIME;
  * speed, so clearing all of the glass is possible. Moving over glass that is
  * already clear doesn't count, or mist would never return under a cursor.
  */
-const WIPING_PACE = 0.12;
-const WIPING_PAUSE = 0.5;
-/** Mist squares a wipe must clear for it to count: about a thumbprint. */
-const WIPING_EFFORT = 40;
+const WIPING_PACE = 0.04;
+/** Seconds a wipe still counts for, which covers lifting a finger between swipes. */
+const WIPING_PAUSE = 0.6;
+/**
+ * Mist squares a wipe must clear for it to count. An idling cursor stays below
+ * its limit. Fingers don't idle, and their swipes are shorter.
+ */
+const CURSOR_EFFORT = 260;
+const FINGER_EFFORT = 40;
 /** How far a wipe reaches from the cursor or finger, in CSS px. */
 const CURSOR_REACH = 70;
 const FINGER_REACH = 50;
@@ -295,7 +300,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     if (drops.length >= MAX_DROPS) return;
     drops.push({
       age: 0,
-      life: 7 + Math.random() * 6,
+      life: 5 + Math.random() * 4,
       speed: 0,
       runs: false,
       shed: 0,
@@ -329,7 +334,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
           by,
         );
         if (distance >= radius) continue;
-        const falloff = Math.min(1, (1 - distance / radius) * 2.9);
+        const falloff = Math.min(1, (1 - distance / radius) * 3.2);
         const i = row * columns + column;
         const before = clearness[i];
         clearness[i] = Math.max(before, amount * falloff);
@@ -339,7 +344,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     return removed;
   }
 
-  function wipe(x: number, y: number, radius: number) {
+  function wipe(x: number, y: number, radius: number, enough: number) {
     // First, so mist that is due from a pause doesn't cover this wipe.
     wake();
     const from = pointer ?? { x, y };
@@ -347,7 +352,7 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     pointer = { x, y };
     const distance = Math.hypot(x - from.x, y - from.y);
     effort += clearLine(from.x, from.y, x, y, radius, FULLY_CLEAR);
-    if (effort > WIPING_EFFORT) {
+    if (effort > enough) {
       effort = 0;
       rested = 0;
     }
@@ -618,19 +623,25 @@ function startGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     wake();
   }
 
-  function wipeAt(clientX: number, clientY: number, radius: number) {
+  function wipeAt(
+    { clientX, clientY }: { clientX: number; clientY: number },
+    radius: number,
+    enough: number,
+  ) {
     const box = host.getBoundingClientRect();
-    wipe(clientX - box.left, clientY - box.top, radius);
+    wipe(clientX - box.left, clientY - box.top, radius, enough);
   }
   function handlePointer(event: PointerEvent) {
     // Fingers are handled below: once a page scrolls, the browser stops sending
     // pointer events for them.
-    if (event.pointerType !== "touch") wipeAt(event.clientX, event.clientY, CURSOR_REACH);
+    if (event.pointerType !== "touch") {
+      wipeAt(event, CURSOR_REACH, CURSOR_EFFORT);
+    }
   }
   function handleTouch(event: TouchEvent) {
     const touch = event.touches[0];
     if (event.type === "touchstart") pointer = null;
-    if (touch) wipeAt(touch.clientX, touch.clientY, FINGER_REACH);
+    if (touch) wipeAt(touch, FINGER_REACH, FINGER_EFFORT);
   }
   function handleLeave(event: PointerEvent) {
     // Carries the wipe past the edge, so a quick exit leaves no mist behind.
