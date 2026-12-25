@@ -2,14 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { MobileNav } from "@/components/landing/mobile-nav";
 
-export function SiteHeader() {
+export type Tone = "light" | "dark";
+
+export function SiteHeader({ tone = "light" }: { tone?: Tone }) {
+  const dark = tone === "dark";
+
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-[9px]"
-        style={{ backgroundColor: "rgba(255, 255, 255, 0.9)" }}
+        className={`fixed top-0 left-0 right-0 z-50 w-full ${dark ? "glass-bar" : "bg-white/90 backdrop-blur-[9px]"}`}
       >
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-5 py-6 sm:px-8 md:grid-cols-[1fr_auto_1fr] md:px-10">
+        <div className={`mx-auto grid w-full grid-cols-[1fr_auto] items-center gap-4 px-5 py-6 sm:px-8 md:grid-cols-[1fr_auto_1fr] md:px-10 ${dark ? "max-w-7xl" : "max-w-6xl"}`}>
           <Link
             href="/"
             className="flex items-center gap-3 justify-self-start"
@@ -44,12 +47,12 @@ export function SiteHeader() {
           </nav>
           <a
             href="mailto:info@hello-mona.com"
-            className="hidden h-10 justify-self-end items-center rounded-full bg-[#151515] px-4 text-sm font-medium text-white transition hover:bg-black hover:text-[#888FFF] active:text-white active:font-bold md:inline-flex"
+            className={`hidden h-10 justify-self-end items-center rounded-full px-4 text-sm font-medium transition active:font-bold md:inline-flex ${dark ? "bg-[#f5f5f7] text-[#151515] hover:bg-white hover:text-[#1A25C5]" : "bg-[#151515] text-white hover:bg-black hover:text-[#888FFF] active:text-white"}`}
           >
             Contact me
           </a>
           <div className="justify-self-end md:hidden">
-            <MobileNav />
+            <MobileNav tone={tone} />
           </div>
         </div>
       </header>
