@@ -24,10 +24,10 @@ export default function Home() {
       <SmoothScroll />
       <SiteHeader />
 
-      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-14 px-5 pt-8 pb-20 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)] xl:gap-x-20">
-        {/* Stays in view beside the cards when the window is tall enough to
-            show all of it. */}
-        <div className="min-w-0 self-start lg:[@media(min-height:790px)]:sticky lg:[@media(min-height:790px)]:top-[8.5rem]">
+      <main className="home-columns mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-14 px-5 pt-8 pb-20 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)] xl:gap-x-20">
+        {/* Stays in view beside the cards, and tightens up in short windows so
+            all of it fits. See `.home-intro` in globals.css. */}
+        <div className="home-intro min-w-0 self-start">
           <Reveal immediate>
             <h1
               className={`${newsreader.className} text-[2.25rem] leading-[1.08] tracking-[-0.015em] text-balance sm:text-[2.75rem] lg:text-[2.125rem] xl:text-[2.5rem]`}
@@ -37,11 +37,11 @@ export default function Home() {
             </h1>
           </Reveal>
 
-          <Reveal immediate delay={75} className="mt-9">
+          <Reveal immediate delay={75} className="home-intro-block mt-9">
             <TrustedBy />
           </Reveal>
 
-          <Reveal immediate delay={150} className="mt-10">
+          <Reveal immediate delay={150} className="home-intro-block mt-10">
             <Industries />
           </Reveal>
         </div>
