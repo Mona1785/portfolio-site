@@ -61,8 +61,10 @@ const studies: Study[] = [
       </>
     ),
     href: "/case-study/unity",
-    image: "/case-studies/cards/unation.png",
-    imageAlt: "UNATION case study cover",
+    image: "/case-studies/cards/unation-loop-poster.jpg",
+    imageAlt:
+      "The Unity design system on desktop beside UNATION's redesigned create event screen on a phone",
+    video: "/case-studies/cards/unation-loop.mp4",
   },
   {
     brandName: "Parentify",
