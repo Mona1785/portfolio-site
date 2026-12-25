@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { openContactDialog } from "@/components/layout/contact-dialog";
 
 export function MobileNav() {
-  const itemClass = "block px-5 py-3 text-base font-medium text-white transition hover:bg-white/10";
+  const itemClass = "block w-full px-5 py-3 text-left text-base font-medium text-white transition hover:bg-white/10";
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
@@ -29,6 +30,7 @@ export function MobileNav() {
   return (
     <div ref={containerRef} className="relative md:hidden">
       <button
+        ref={toggleRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close menu" : "Open menu"}
@@ -59,15 +61,6 @@ export function MobileNav() {
           aria-label="Navigation menu"
           className="absolute right-0 top-14 z-50 w-44 overflow-hidden rounded-xl border border-white/12 bg-[#1c1c1f] shadow-lg"
         >
-          <Link
-            href="/#work"
-            role="menuitem"
-            onClick={() => setOpen(false)}
-            className={itemClass}
-          >
-            Work
-          </Link>
-          <div className="mx-5 h-px bg-white/12" />
           <a
             href="https://www.linkedin.com/in/mominarehman/"
             target="_blank"
@@ -78,6 +71,22 @@ export function MobileNav() {
           >
             LinkedIn
           </a>
+          <div className="mx-5 h-px bg-white/12" />
+          <button
+            type="button"
+            role="menuitem"
+            aria-haspopup="dialog"
+            onClick={() => {
+              // This item goes away with the menu, so hand focus to the menu
+              // button first. The pop-up returns it there when it closes.
+              toggleRef.current?.focus();
+              setOpen(false);
+              openContactDialog();
+            }}
+            className={`${itemClass} cursor-pointer`}
+          >
+            Contact me
+          </button>
         </div>
       ) : null}
     </div>
