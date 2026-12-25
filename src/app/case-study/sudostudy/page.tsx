@@ -157,22 +157,7 @@ export default async function SudoStudyCaseStudy({
       <SmoothScroll />
       <SiteHeader />
 
-      <Reveal immediate>
-        <div className="w-full bg-[#d9d9d9]">
-          <Image
-            src="/case-studies/sudostudy/hero.png"
-            alt="SudoStudy physics dashboard on an iPad"
-            width={9600}
-            height={2728}
-            priority
-            quality={90}
-            sizes="100vw"
-            className="h-auto w-full"
-          />
-        </div>
-      </Reveal>
-
-      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-16 sm:px-8 md:px-10 md:pt-24">
+      <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article>
           <Reveal immediate delay={150} as="header">
             <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
@@ -320,11 +305,11 @@ export default async function SudoStudyCaseStudy({
                 height={1156}
               />
               <InViewVideo
-                src="/case-studies/sudostudy/onboarding-walkthrough.mp4"
-                poster="/case-studies/sudostudy/onboarding-walkthrough-poster.jpg"
-                label="Walkthrough of the onboarding prototype"
-                width={1600}
-                height={798}
+                src="/case-studies/sudostudy/sign-up-loop.mp4"
+                poster="/case-studies/sudostudy/sign-up-loop-poster.jpg"
+                label="Animation of the new sign in and sign up flow"
+                width={1920}
+                height={1080}
               />
               <MoreDetail summary="Compare the old and new user flows">
                 <div className="grid items-start gap-10 sm:grid-cols-2">
