@@ -72,7 +72,7 @@ export function BeforeAfter({
 
   const sizes = "(max-width: 1152px) 100vw, 1152px";
   const buttonClass =
-    "-mx-3 min-h-11 px-3 text-sm font-medium text-foreground underline decoration-[#888FFF] decoration-2 underline-offset-4 transition-colors hover:decoration-white";
+    "-mx-3 min-h-11 px-3 text-sm font-medium text-foreground";
 
   return (
     <figure>
