@@ -33,7 +33,7 @@ const switzer = localFont({
 export const metadata: Metadata = {
   title: "Mona | Product Designer",
   description:
-    "Mona is a product designer who designs complex products that feel simple, through research and UI execution.",
+    "Mona is a product designer helping teams ship faster through research and UI execution.",
 };
 
 export default function RootLayout({
