@@ -19,9 +19,10 @@ import {
   SubHeading,
   Wide,
 } from "@/components/case-study/case-study-ui";
+import { headlines } from "@/data/headlines";
 
 export const metadata: Metadata = {
-  title: "Solving Fragmentation with the Unity Design System | UX Case Study",
+  title: `${headlines.unation} | UX Case Study`,
   description:
     "A UX case study on the Unity Design System for UNATION, event creation, PWA rollout, and the Experiences revenue surface.",
 };
@@ -55,8 +56,7 @@ export default function UnityCaseStudy() {
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate delay={150} as="header" className="mb-0 space-y-10">
             <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Solving fragmentation with the Unity Design System for UNATION, an
-              event discovery platform
+              {headlines.unation}
             </h1>
 
             <dl className="space-y-2 text-base leading-7 text-foreground">

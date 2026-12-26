@@ -1,6 +1,7 @@
 import type { OtherProjectStyleCardProps } from "@/components/landing/other-project-style-card";
 import { caseStudyCovers } from "@/data/case-study-covers";
 import { otherProjects, type OtherProject } from "@/data/other-projects";
+import { headlines } from "@/data/headlines";
 
 /** Main case study cards (same order as home) for carousels. */
 export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
@@ -8,37 +9,31 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
     href: "/case-study/sudostudy",
     brandName: "SudoStudy",
     brandLogo: "/logos/sudostudy-brand.svg",
-    title:
-      "Redesigning SudoStudy, an AI-powered ed-tech platform, to help students study smarter",
+    title: headlines.sudostudy,
     description:
       "Led the full redesign from research to UI – stronger engagement, longer sessions, and fewer first-session exits.",
     ...caseStudyCovers.sudostudy,
     coverShape: "4:3",
-    headingMaxLines: 2,
   },
   {
     href: "/case-study/unity",
     brandName: "UNATION",
     brandLogo: "/logos/unation-brand.svg",
-    title:
-      "Solving fragmentation with the Unity Design System for UNATION, an event discovery platform",
+    title: headlines.unation,
     description:
       "Unity Design System, redesigned flows, PWAs, and Experiences – faster publishing, stronger engagement, and new revenue.",
     ...caseStudyCovers.unation,
     coverShape: "4:3",
-    headingMaxLines: 2,
   },
   {
     href: "/case-study/parentify",
     brandName: "Parentify",
     brandLogo: "/logos/parentify.svg",
-    title:
-      "Building emotional intelligence with Parentify through culturally aware design",
+    title: headlines.parentify,
     description:
       "Scenario-based learning, mood check-ins, and culturally aware UX for stronger parent-child conversations.",
     ...caseStudyCovers.parentify,
     coverShape: "4:3",
-    headingMaxLines: 2,
   },
 ];
 

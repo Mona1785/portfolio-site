@@ -19,8 +19,6 @@ export type OtherProjectStyleCardProps = {
   coverVideo?: string;
   /** Shape of the clip. The card crops it, and the enlarged view shows all of it. */
   coverShape: "4:3" | "2:1";
-  /** Heading line clamp; defaults to 3. */
-  headingMaxLines?: 2 | 3;
   /**
    * When false, Next.js will not run its own scroll-to-top on navigation (avoids
    * `scroll-behavior: smooth` on `html` animating). Pair with a route-level instant
@@ -57,7 +55,6 @@ export function OtherProjectStyleCard({
   coverImageAlt,
   coverVideo,
   coverShape,
-  headingMaxLines = 3,
   scroll = true,
 }: OtherProjectStyleCardProps) {
   return (
@@ -79,9 +76,7 @@ export function OtherProjectStyleCard({
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-6 pt-7 pb-[30px] sm:px-7 sm:pt-8">
         <div className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden">
           {hideBrand ? null : <BrandChip logo={brandLogo} name={brandName} />}
-          <h3
-            className={`${headingMaxLines === 2 ? "line-clamp-2" : "line-clamp-3"} text-lg font-medium leading-snug tracking-tight text-foreground`}
-          >
+          <h3 className="text-lg font-medium leading-snug tracking-tight text-pretty text-foreground">
             {/* The link stretches over the whole card, so the video's pause
                 button can sit on top of it instead of inside it. */}
             <Link

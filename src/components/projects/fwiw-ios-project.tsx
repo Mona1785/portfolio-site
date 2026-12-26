@@ -3,6 +3,7 @@ import { Reveal } from "@/components/landing/reveal";
 import { BackToHomeSection } from "@/components/layout/back-to-home-section";
 import { ProjectOtherProjectsCarousel } from "@/components/projects/project-other-projects-carousel";
 import { getOtherProjectPageCarouselItems } from "@/data/other-projects-carousel";
+import { headlines } from "@/data/headlines";
 
 const OVERVIEW =
   "FWIW is a rewards-based mobile experience where users complete surveys and track earnings in one place. I designed high-fidelity iOS screens across core journeys such as onboarding, survey participation, reward redemption, account history, and profile completion.";
@@ -31,8 +32,8 @@ export function FwiwIOSProject() {
     <>
       <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
         <Reveal immediate as="section" className="max-w-3xl">
-          <h1 className="text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl">
-            Project overview
+          <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+            {headlines.fwiw}
           </h1>
           <p className="mt-6 text-base font-normal leading-7 text-foreground sm:text-lg sm:leading-8">
             {OVERVIEW}
