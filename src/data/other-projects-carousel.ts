@@ -31,7 +31,7 @@ export const caseStudyCarouselCards: OtherProjectStyleCardProps[] = [
     brandLogo: "/logos/parentify.svg",
     title: headlines.parentify,
     description:
-      "Scenario-based learning, mood check-ins, and culturally aware UX for stronger parent-child conversations.",
+      "I handled research, UI and testing on my own. Quizzes show how a child might feel instead of marking answers wrong, and mood check-ins let parents log several emotions at once. Early testers reported greater self-reflection and deeper parent-child conversations.",
     ...caseStudyCovers.parentify,
     coverShape: "4:3",
   },

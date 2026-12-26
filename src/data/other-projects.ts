@@ -28,7 +28,7 @@ export const otherProjects: OtherProject[] = [
     coverHeight: 640,
     title: headlines.gaia,
     description:
-      "Designed Gaia’s SaaS product end to end, and a marketing site that cut bounce rate from 63.6% to 14.2%.",
+      "I owned the design of the SaaS platform, the marketing site and a custom AI sales demo tool. I also managed the developers and mentored junior designers.",
     coverImage: "/other-projects/Gaia/gaia-loop-poster.jpg",
     coverImageAlt:
       "Gaia's recruitment dashboard, with its marketing website beside it",
@@ -43,7 +43,7 @@ export const otherProjects: OtherProject[] = [
     coverHeight: 640,
     title: headlines.freaknFast,
     description:
-      "Designed a fast and intuitive food ordering experience for iOS.",
+      "I took the iOS app from pencil wireframes to working prototypes and developer-ready screens, with a style guide of reusable components.",
     coverImage: "/other-projects/Freakn_Fast/freakn-fast-loop-poster.jpg",
     coverImageAlt:
       "Freakn Fast on three phones: choosing a store, waiting for an order as a rider, and tracking a delivery",
@@ -58,7 +58,7 @@ export const otherProjects: OtherProject[] = [
     coverHeight: 640,
     title: headlines.smartaWork,
     description:
-      "Designed a streamlined freelance marketplace experience for the web.",
+      "I designed the web platform’s key flows end to end, including account creation, guided profile setup, proposals with bids, and messaging with file sharing.",
     coverImage: "/other-projects/Smarta_Work/smarta-work-loop-poster.jpg",
     coverImageAlt: "Smarta Work landing page for finding freelance services",
     coverVideo: "/other-projects/Smarta_Work/smarta-work-loop.mp4",
@@ -72,7 +72,7 @@ export const otherProjects: OtherProject[] = [
     coverHeight: 640,
     title: headlines.fwiw,
     description:
-      "Designed a clear and intuitive survey experience for an iOS application.",
+      "I designed the high-fidelity iOS screens, including onboarding, a daily poll, survey history and account pages.",
     coverImage: "/other-projects/FWIW/fwiw-loop-poster.jpg",
     coverImageAlt:
       "FWIW survey app on three iPhones: a hospitality survey, the survey list, and rewards",
@@ -85,7 +85,7 @@ export const otherProjects: OtherProject[] = [
     brandLogo: "/other-projects/FundFluent_logo.svg",
     title: headlines.fundfluent,
     description:
-      "Designed a funding platform to help SMEs find and manage funding.",
+      "I designed the funding search and filters, application workflows, and a secure data vault for documents. The details are under NDA.",
     coverImage: "/other-projects/fundfluent.avif",
     coverImageAlt: "FundFluent funding platform web design mockup",
   },
