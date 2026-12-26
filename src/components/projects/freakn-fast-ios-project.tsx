@@ -5,6 +5,7 @@ import { Reveal } from "@/components/landing/reveal";
 import { BackToHomeSection } from "@/components/layout/back-to-home-section";
 import { ProjectOtherProjectsCarousel } from "@/components/projects/project-other-projects-carousel";
 import { getOtherProjectPageCarouselItems } from "@/data/other-projects-carousel";
+import { headlines } from "@/data/headlines";
 
 const OVERVIEW =
   "Freakn Fast is a food delivery app for iOS focused on making ordering feel quick, clear, and intuitive. I designed and prototyped both the customer journey, from searching for food to checkout and rating, and the rider journey for picking up and delivering orders. I also delivered high-fidelity screens and a style guide with reusable components.";
@@ -101,8 +102,8 @@ export function FreaknFastIOSProject() {
     <>
       <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
         <Reveal immediate as="section" className="max-w-3xl">
-          <h1 className="text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl">
-            Project overview
+          <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+            {headlines.freaknFast}
           </h1>
           <p className="mt-6 text-base font-normal leading-7 text-foreground sm:text-lg sm:leading-8">
             {OVERVIEW}

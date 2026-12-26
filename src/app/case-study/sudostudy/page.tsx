@@ -20,9 +20,10 @@ import {
   SectionHeading,
   Wide,
 } from "@/components/case-study/case-study-ui";
+import { headlines } from "@/data/headlines";
 
 export const metadata: Metadata = {
-  title: "Redesigning SudoStudy | UX Case Study",
+  title: `${headlines.sudostudy} | UX Case Study`,
   description:
     "A UX case study on redesigning SudoStudy, an AI-powered ed-tech platform, to help students study smarter.",
 };
@@ -146,9 +147,7 @@ export default function SudoStudyCaseStudy() {
         <article>
           <Reveal immediate delay={150} as="header">
             <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Redesigning SudoStudy, an AI-powered{" "}
-              <span className="whitespace-nowrap">ed-tech</span> platform, to
-              help students study smarter
+              {headlines.sudostudy}
             </h1>
             <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-white/75">
               I led end-to-end design as Senior Product Designer, from research

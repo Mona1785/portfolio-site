@@ -19,10 +19,10 @@ import {
   SubHeading,
   Wide,
 } from "@/components/case-study/case-study-ui";
+import { headlines } from "@/data/headlines";
 
 export const metadata: Metadata = {
-  title:
-    "Designing Parentify | A reflective parenting app for South Asian families",
+  title: `${headlines.parentify} | UX Case Study`,
   description:
     "A UX case study on Parentify: scenario-based learning, mixed-emotion check-ins, and culturally aware design for South Asian families.",
 };
@@ -140,8 +140,7 @@ export default function ParentifyCaseStudy() {
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate delay={150} as="header" className="space-y-10">
             <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Building emotional intelligence with Parentify through culturally
-              aware design
+              {headlines.parentify}
             </h1>
 
             <dl className="space-y-2 text-base leading-7 text-foreground">

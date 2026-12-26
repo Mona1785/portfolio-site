@@ -196,8 +196,8 @@ export function UnityShift() {
         </ShiftCard>
       </div>
       <div className={PAIR}>
-        <ShiftCard drawing={<MismatchedButtons />} title="Fragmentation everywhere">
-          No shared tokens, inconsistent components. Hard to scale.
+        <ShiftCard drawing={<MismatchedButtons />} title="No shared design tokens">
+          Inconsistent components. Hard to scale.
         </ShiftCard>
         <Arrow />
         <ShiftCard drawing={<MatchingButtons />} title="The bet: one system">

@@ -1,3 +1,5 @@
+import { headlines } from "@/data/headlines";
+
 export type OtherProject = {
   slug: string;
   brandName: string;
@@ -24,7 +26,7 @@ export const otherProjects: OtherProject[] = [
     brandLogo: "/other-projects/Gaia_logo.svg",
     coverWidth: 1280,
     coverHeight: 640,
-    title: "SaaS dashboard and website for an AI recruitment platform",
+    title: headlines.gaia,
     description:
       "Designed Gaia’s SaaS product end to end, and a marketing site that cut bounce rate from 63.6% to 14.2%.",
     coverImage: "/other-projects/Gaia/gaia-loop-poster.jpg",
@@ -39,7 +41,7 @@ export const otherProjects: OtherProject[] = [
     brandLogo: "/other-projects/FreaknFast_logo.svg",
     coverWidth: 1280,
     coverHeight: 640,
-    title: "Food delivery app for iOS",
+    title: headlines.freaknFast,
     description:
       "Designed a fast and intuitive food ordering experience for iOS.",
     coverImage: "/other-projects/Freakn_Fast/freakn-fast-loop-poster.jpg",
@@ -54,7 +56,7 @@ export const otherProjects: OtherProject[] = [
     brandLogo: "/other-projects/Smarta_Work_logo.svg",
     coverWidth: 1280,
     coverHeight: 640,
-    title: "Freelance marketplace web design",
+    title: headlines.smartaWork,
     description:
       "Designed a streamlined freelance marketplace experience for the web.",
     coverImage: "/other-projects/Smarta_Work/smarta-work-loop-poster.jpg",
@@ -68,7 +70,7 @@ export const otherProjects: OtherProject[] = [
     brandLogo: "/other-projects/FWIW_logo.svg",
     coverWidth: 1280,
     coverHeight: 640,
-    title: "Survey app for iOS",
+    title: headlines.fwiw,
     description:
       "Designed a clear and intuitive survey experience for an iOS application.",
     coverImage: "/other-projects/FWIW/fwiw-loop-poster.jpg",
@@ -81,7 +83,7 @@ export const otherProjects: OtherProject[] = [
     slug: "fundfluent-nda",
     brandName: "FundFluent",
     brandLogo: "/other-projects/FundFluent_logo.svg",
-    title: "Funding platform design (NDA)",
+    title: headlines.fundfluent,
     description:
       "Designed a funding platform to help SMEs find and manage funding.",
     coverImage: "/other-projects/fundfluent.avif",

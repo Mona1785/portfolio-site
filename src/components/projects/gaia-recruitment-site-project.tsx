@@ -14,6 +14,7 @@ import { Reveal } from "@/components/landing/reveal";
 import { BackToHomeSection } from "@/components/layout/back-to-home-section";
 import { ProjectOtherProjectsCarousel } from "@/components/projects/project-other-projects-carousel";
 import { getGaiaRecruitmentSiteCarouselItems } from "@/data/other-projects-carousel";
+import { headlines } from "@/data/headlines";
 
 const FACTS = [
   { term: "Role", detail: "Senior Product Designer" },
@@ -62,9 +63,7 @@ export function GaiaRecruitmentSiteProject() {
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate as="header" className="space-y-10">
             <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
-              Designing Gaia end to end: an{" "}
-              <span className="whitespace-nowrap">AI-powered</span> recruitment
-              platform, from SaaS dashboard to marketing website
+              {headlines.gaia}
             </h1>
 
             <p className="max-w-[38rem] text-lg leading-[160%] text-white/75">

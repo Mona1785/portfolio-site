@@ -6,6 +6,7 @@ import { brandTint } from "@/lib/brand-tint";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 import { caseStudyCovers, type CardCover } from "@/data/case-study-covers";
 import { otherProjects, type OtherProject } from "@/data/other-projects";
+import { headlines } from "@/data/headlines";
 
 type Metric = { value: string; label: string };
 
@@ -53,8 +54,7 @@ const caseStudies: Study[] = [
   {
     brandName: "SudoStudy",
     brandLogo: "/logos/sudostudy-brand.svg",
-    title:
-      "Redesigning SudoStudy, an AI-powered ed-tech platform, to help students study smarter",
+    title: headlines.sudostudy,
     description:
       "I led the full product redesign, from research to UI, focusing on simplifying learning workflows.",
     metrics: [
@@ -69,8 +69,7 @@ const caseStudies: Study[] = [
   {
     brandName: "UNATION",
     brandLogo: "/logos/unation-brand.svg",
-    title:
-      "Solving fragmentation with the Unity Design System for UNATION, an event discovery platform",
+    title: headlines.unation,
     description:
       "I led the creation of the Unity Design System, redesigned the event creation flow, shipped PWA versions of their apps, and launched a new revenue surface feature called “Experiences”.",
     metrics: [
@@ -86,8 +85,7 @@ const caseStudies: Study[] = [
   {
     brandName: "Parentify",
     brandLogo: "/logos/parentify.svg",
-    title:
-      "Building emotional intelligence with Parentify through culturally aware design",
+    title: headlines.parentify,
     description:
       "Parentify is a mobile app helping South Asian parents build emotional intelligence and strengthen family communication. I led UX strategy, research, and design. Early testers reported greater self-reflection and deeper parent-child conversations.",
     href: "/case-study/parentify",
