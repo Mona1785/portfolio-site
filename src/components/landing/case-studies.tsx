@@ -42,8 +42,6 @@ const gaia: Study[] = otherProjects
   .filter((project) => project.slug === GAIA_SLUG)
   .map((project) => ({
     ...fromProject(project),
-    description:
-      "I designed Gaia’s SaaS product end to end, then designed and launched its marketing site.",
     metrics: [
       { value: "3", label: "pilots signed in the first month" },
       { value: "63.6% to 14.2%", label: "drop in website bounce rate" },
@@ -87,7 +85,7 @@ const caseStudies: Study[] = [
     brandLogo: "/logos/parentify.svg",
     title: headlines.parentify,
     description:
-      "Parentify is a mobile app helping South Asian parents build emotional intelligence and strengthen family communication. I led UX strategy, research, and design. Early testers reported greater self-reflection and deeper parent-child conversations.",
+      "I handled research, UI and testing on my own. Quizzes show how a child might feel instead of marking answers wrong, and mood check-ins let parents log several emotions at once. Early testers reported greater self-reflection and deeper parent-child conversations.",
     href: "/case-study/parentify",
     ...caseStudyCovers.parentify,
     shape: "4:3",
