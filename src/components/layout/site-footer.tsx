@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MistyGlass } from "@/components/layout/misty-glass";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 
@@ -25,6 +26,12 @@ export function SiteFooter() {
           >
             LinkedIn
           </a>
+          <Link
+            href="/privacy-policy"
+            className="w-fit transition-colors hover:text-[#D0D3FF] active:font-bold"
+          >
+            Privacy policy
+          </Link>
           <a
             href="#top"
             className="group flex w-fit items-center gap-2 transition-colors hover:text-[#D0D3FF] active:font-bold"
