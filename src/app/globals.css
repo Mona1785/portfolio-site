@@ -324,6 +324,17 @@ html:has(.contact-dialog[open]) {
   }
 }
 
+/* Room to scroll the end of the footer clear of the cookie banner. */
+body:has(> .cookie-banner) .misty-glass {
+  padding-bottom: 14.5rem;
+}
+
+@media (min-width: 48rem) {
+  body:has(> .cookie-banner) .misty-glass {
+    padding-bottom: 8rem;
+  }
+}
+
 /* A light sheet for drawings with dark ink and no background of their own. */
 .paper {
   border-radius: 0.75rem;

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { HOME_SEO, SITE_URL, TITLE_TEMPLATE } from "@/data/seo";
+import { Analytics } from "@/components/privacy/analytics";
+import { CookieBanner } from "@/components/privacy/cookie-banner";
 import "./globals.css";
 
 const switzer = localFont({
@@ -47,8 +48,11 @@ export default function RootLayout({
       lang="en-GB"
       className={`${switzer.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
-      <GoogleAnalytics gaId="G-2QDK457Q47" />
+      <body className="min-h-full flex flex-col">
+        {children}
+        <CookieBanner />
+        <Analytics />
+      </body>
     </html>
   );
 }

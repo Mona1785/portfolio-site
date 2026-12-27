@@ -90,6 +90,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       alt: "FundFluent funding platform web design mockup",
     },
   },
+  "/privacy-policy": {
+    title: "Privacy policy",
+    description:
+      "What Momina Rehman’s portfolio collects about visitors, why, and how to change your cookie choice.",
+  },
 };
 
 function toMetadata(path: string, seo: PageSeo, title: Metadata["title"], fullTitle: string): Metadata {
