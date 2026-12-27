@@ -8,7 +8,8 @@ import { deleteAnalyticsCookies, useCookieChoice } from "@/lib/cookie-choice";
 
 /**
  * Microsoft's snippet, plus the consent signal Clarity needs for visitors from
- * the UK, EEA and Switzerland. Advertising cookies stay off for everyone.
+ * the UK, EEA and Switzerland. Consent for advertising storage is
+ * always refused, because the banner doesn't ask for it.
  */
 const clarityScript = `
   (function(c,l,a,r,i,t,y){

@@ -93,7 +93,7 @@ export default function PrivacyPolicy() {
           <ChangeCookieChoice />
           <p>
             If you switch from Accept to Decline, the page reloads without the
-            analytics tools and their cookies are deleted from your browser.
+            analytics tools and the cookies listed below are deleted.
           </p>
         </Section>
 
@@ -138,6 +138,12 @@ export default function PrivacyPolicy() {
               </li>
             ))}
           </ul>
+          <p>
+            Clarity also contacts Microsoft’s own servers, where Microsoft may
+            set cookies of its own, such as MUID and CLID, to recognise your
+            browser. My site can’t delete those, but you can in your browser’s
+            settings.
+          </p>
           <p>
             Your answer to the cookie question is also saved in your browser, so
             the site doesn’t ask on every page. It stays there until you clear
