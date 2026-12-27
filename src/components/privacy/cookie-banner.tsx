@@ -24,9 +24,9 @@ export function CookieBanner() {
       <div className="relative isolate flex flex-col gap-4 rounded-[1.75rem] p-5 text-white md:flex-row md:items-center md:justify-between md:gap-10 md:px-7">
         <LiquidGlass radius={28} blur={14} />
         <p className="max-w-[44rem] text-sm leading-6">
-          Can I use analytics cookies? They show me how people click and scroll
-          through my portfolio, so I can improve it. I use Microsoft Clarity for
-          this, and it only runs if you accept.{" "}
+          May I please use analytics cookies? They show me how people click and
+          scroll through my portfolio, so I can improve it. I use Microsoft
+          Clarity for this, and it only runs if you accept.{" "}
           <Link
             href="/privacy-policy"
             className="font-medium whitespace-nowrap underline decoration-[#888FFF] decoration-2 underline-offset-4 transition-colors hover:decoration-white"
