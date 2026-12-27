@@ -1,28 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { saveCookieChoice, useCookieChoice } from "@/lib/cookie-choice";
 
 export const COOKIE_BANNER_ID = "cookie-banner";
 
 // One style for both buttons, so neither answer is pushed on the visitor.
 const buttonClass =
-  "inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-white/10 px-6 text-sm font-medium text-white transition hover:border-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex-none";
+  "inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-white/40 px-6 text-sm font-medium text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex-none";
 
 export function CookieBanner() {
   const state = useCookieChoice();
   if (!state?.bannerOpen) return null;
 
+  // The background is 98% solid on purpose. Behind a fully solid bar, Chrome
+  // leaves a strip of the footer's canvas undrawn.
   return (
     <section
       id={COOKIE_BANNER_ID}
       tabIndex={-1}
       aria-label="Analytics cookies"
-      className="cookie-banner fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-7xl px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] outline-none sm:px-5 md:px-7"
+      className="cookie-banner fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-[#121216]/98 pb-[env(safe-area-inset-bottom)] text-white outline-none"
     >
-      <div className="relative isolate flex flex-col gap-4 rounded-[1.75rem] p-5 text-white md:flex-row md:items-center md:justify-between md:gap-10 md:px-7">
-        <LiquidGlass radius={28} blur={14} />
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 py-5 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-10 md:px-10 md:py-6">
         <p className="max-w-[44rem] text-sm leading-6">
           May I please use analytics cookies? They show me how people click and
           scroll through my portfolio, so I can improve it. I use Microsoft
