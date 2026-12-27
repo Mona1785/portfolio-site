@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { Metadata } from "next";
 import React from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -21,12 +20,9 @@ import {
   Wide,
 } from "@/components/case-study/case-study-ui";
 import { headlines } from "@/data/headlines";
+import { pageMetadata } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: `${headlines.sudostudy} | UX Case Study`,
-  description:
-    "A UX case study on redesigning SudoStudy, an AI-powered ed-tech platform, to help students study smarter.",
-};
+export const metadata = pageMetadata("/case-study/sudostudy");
 
 const quotes = [
   {

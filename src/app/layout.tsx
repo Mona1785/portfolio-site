@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { HOME_SEO, SITE_URL, TITLE_TEMPLATE } from "@/data/seo";
 import "./globals.css";
 
 const switzer = localFont({
@@ -31,9 +32,9 @@ const switzer = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Mona | Product Designer",
-  description:
-    "Mona is a product designer helping teams ship faster through research and UI execution.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_SEO.title, template: TITLE_TEMPLATE },
+  description: HOME_SEO.description,
 };
 
 export default function RootLayout({

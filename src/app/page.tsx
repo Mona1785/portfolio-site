@@ -6,6 +6,9 @@ import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { TrustedBy } from "@/components/landing/trusted-by";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { homeMetadata, homeStructuredData } from "@/data/seo";
+
+export const metadata = homeMetadata;
 
 // Headline only. Cut from the variable font at weight 400 and optical size 40,
 // so the browser downloads one small file.
@@ -21,6 +24,12 @@ const newsreader = localFont({
 export default function Home() {
   return (
     <div id="top" className="page-backdrop">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <SmoothScroll />
       <SiteHeader />
 

@@ -650,6 +650,16 @@
       1280
     ]
   },
+  "/other-projects/fundfluent-share.jpg": {
+    "base": "/optimized/fundfluent-share-da1d02122d",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
   "/other-projects/fundfluent.avif": {
     "base": "/optimized/fundfluent-fe4e0972f3",
     "widths": [

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
@@ -20,12 +19,9 @@ import {
   Wide,
 } from "@/components/case-study/case-study-ui";
 import { headlines } from "@/data/headlines";
+import { pageMetadata } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: `${headlines.unation} | UX Case Study`,
-  description:
-    "A UX case study on the Unity Design System for UNATION, event creation, PWA rollout, and the Experiences revenue surface.",
-};
+export const metadata = pageMetadata("/case-study/unity");
 
 function ImpactBoxes() {
   return (

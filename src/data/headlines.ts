@@ -1,5 +1,6 @@
 /**
- * The headline of each project, used on its cards, its page and its page title.
+ * The headline of each project, used on its cards and its page.
+ * Page titles for search results are in seo.ts.
  * They say what Mona's work did, and leave out the company's name.
  */
 export const headlines = {
