@@ -21,7 +21,7 @@ The project gave me complete control over the visual experience, interactions, c
 - Dedicated case study pages showcasing design processes and measurable product outcomes.
 - Modular content structure for adding new projects.
 - Optimised image handling using Next.js.
-- Google Analytics integration.
+- Google Analytics and Microsoft Clarity, loaded only after a visitor accepts cookies.
 - Production deployment through Vercel.
 
 ## Technology Stack
@@ -38,6 +38,7 @@ The project gave me complete control over the visual experience, interactions, c
 | Git & GitHub | Version control |
 | Vercel | Hosting and deployment |
 | Google Analytics | Website analytics |
+| Microsoft Clarity | Heatmaps and visit recordings |
 
 ## Design & Development Approach
 
