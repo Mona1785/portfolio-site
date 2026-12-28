@@ -29,7 +29,7 @@ export function CookieBanner() {
           Clarity for this, and it only runs if you accept.{" "}
           <Link
             href="/privacy-policy"
-            className="font-medium whitespace-nowrap underline decoration-[#888FFF] decoration-2 underline-offset-4 transition-colors hover:decoration-white"
+            className="font-medium whitespace-nowrap underline decoration-white decoration-1 underline-offset-4 transition-colors hover:text-[#D0D3FF] hover:decoration-[#D0D3FF]"
           >
             Privacy policy
           </Link>
