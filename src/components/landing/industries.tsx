@@ -16,8 +16,25 @@ type Role = {
 
 type Industry = { name: string } & ({ project: string } | { role: Role });
 
-/** Industries of the companies and products Mona has designed for, newest first. */
+/** Industries of the companies and products Mona has designed for, strongest results first. */
 const INDUSTRIES: Industry[] = [
+  { name: "EdTech", project: "/case-study/sudostudy" },
+  { name: "Recruitment and HR tech", project: "/projects/gaia-recruitment-site" },
+  { name: "FinTech", project: "/projects/fundfluent-nda" },
+  { name: "Events and entertainment", project: "/case-study/unity" },
+  {
+    name: "HealthTech and neurotechnology",
+    role: {
+      company: "Samphire Neuroscience",
+      logo: { src: "/logos/samphire-full.svg", width: 129, height: 28, light: true },
+      title: "Lead Product Designer",
+      points: [
+        "Designed AI-driven neurostimulation scheduling end to end, reaching 90% user adoption within 3 months.",
+        "Defined a 6-month product roadmap and launched 8 features through AI-assisted prototyping.",
+        "Improved content discovery, raising views per user by 31.6% and content completion by 53.7%.",
+      ],
+    },
+  },
   {
     name: "Semiconductors",
     role: {
@@ -32,22 +49,6 @@ const INDUSTRIES: Industry[] = [
     },
   },
   {
-    name: "HealthTech and neurotechnology",
-    role: {
-      company: "Samphire Neuroscience",
-      logo: { src: "/logos/samphire-full.svg", width: 129, height: 28, light: true },
-      title: "Lead Product Designer",
-      points: [
-        "Designed AI-driven neurostimulation scheduling end to end, reaching 90% user adoption within 3 months.",
-        "Defined a 6-month product roadmap and launched 8 features through AI-assisted prototyping.",
-        "Improved content discovery, raising views per user by 31.6% and content completion by 53.7%.",
-      ],
-    },
-  },
-  { name: "Recruitment and HR tech", project: "/projects/gaia-recruitment-site" },
-  { name: "EdTech", project: "/case-study/sudostudy" },
-  { name: "Events and entertainment", project: "/case-study/unity" },
-  {
     name: "Developer tools",
     role: {
       company: "GitStart",
@@ -60,7 +61,6 @@ const INDUSTRIES: Industry[] = [
       ],
     },
   },
-  { name: "FinTech", project: "/projects/fundfluent-nda" },
   { name: "Parenting and family wellbeing", project: "/case-study/parentify" },
   { name: "Food delivery", project: "/projects/freakn-fast-ios" },
   { name: "Freelance marketplaces", project: "/projects/smarta-work-web" },
