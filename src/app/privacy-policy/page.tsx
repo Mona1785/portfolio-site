@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
 import type React from "react";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { BackToHomeSection } from "@/components/layout/back-to-home-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ChangeCookieChoice } from "@/components/privacy/change-cookie-choice";
+import { pageMetadata } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Privacy policy | Momina Rehman" },
-  description:
-    "What Momina Rehman’s portfolio collects about visitors, why, and how to change your cookie choice.",
-};
+export const metadata = pageMetadata("/privacy-policy");
 
 function Section({
   title,

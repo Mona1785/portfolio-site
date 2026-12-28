@@ -12,6 +12,7 @@ import { SmartaWorkWebProject } from "@/components/projects/smarta-work-web-proj
 import { FwiwIOSProject } from "@/components/projects/fwiw-ios-project";
 import { FundfluentNdaProject } from "@/components/projects/fundfluent-nda-project";
 import { getOtherProjectBySlug, otherProjects } from "@/data/other-projects";
+import { pageMetadata } from "@/data/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -27,10 +28,7 @@ export async function generateMetadata({
   if (!project) {
     return { title: "Project" };
   }
-  return {
-    title: `${project.title} | ${project.brandName}`,
-    description: project.description,
-  };
+  return pageMetadata(`/projects/${slug}`);
 }
 
 export default async function ProjectPlaceholderPage({ params }: PageProps) {
