@@ -27,7 +27,7 @@ export default function Home() {
           <h1
             className={`${displayFont.className} text-[2.25rem] leading-[1.05] tracking-[-0.02em] text-balance sm:text-[3.75rem] lg:text-[4.5rem] xl:text-[5.25rem]`}
           >
-            Product designer{" "}
+            AI Product Designer{" "}
             <span className="block">helping you ship faster</span>
           </h1>
         </Reveal>
