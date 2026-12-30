@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MobileNav } from "@/components/landing/mobile-nav";
 import { ContactButton, ContactDialog } from "@/components/layout/contact-dialog";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 
@@ -14,17 +13,17 @@ export function SiteHeader() {
           <LiquidGlass />
           <Link
             href="/"
-            className="flex items-center gap-3 justify-self-start"
+            className="flex min-h-11 min-w-0 items-center gap-3 justify-self-start"
           >
             <Image
               src="/mona.avif"
               alt="Mona’s profile photo"
               width={600}
               height={600}
-              className="h-10 w-10 rounded-full object-cover"
+              className="h-[40px] w-[40px] shrink-0 rounded-full object-cover"
               priority
             />
-            <span className="text-sm font-medium tracking-tight">
+            <span className="min-w-0 text-[length:min(0.875rem,4.6vw)] leading-tight font-medium tracking-tight">
               Momina Rehman
             </span>
           </Link>
@@ -38,10 +37,7 @@ export function SiteHeader() {
               LinkedIn
             </a>
           </nav>
-          <ContactButton className="hidden h-10 items-center justify-self-end rounded-full bg-foreground px-4 text-sm font-medium text-[#151515] transition hover:bg-white hover:text-[#1A25C5] active:font-bold md:inline-flex" />
-          <div className="justify-self-end md:hidden">
-            <MobileNav />
-          </div>
+          <ContactButton className="inline-flex min-h-11 items-center justify-self-end rounded-full bg-foreground px-4 text-[length:min(0.875rem,4.6vw)] font-medium text-[#151515] transition hover:bg-white hover:text-[#1A25C5] active:font-bold" />
         </div>
       </header>
       <ContactDialog />

@@ -150,7 +150,7 @@ function ShiftCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="glass-card glass-card-top rounded-2xl p-5">
+    <div className="card rounded-2xl p-5">
       {drawing}
       <h3 className="mt-4 text-xl font-medium tracking-tight text-foreground">
         {title}

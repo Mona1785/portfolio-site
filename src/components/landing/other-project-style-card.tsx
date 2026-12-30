@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CardMedia } from "@/components/landing/card-media";
-import { brandTint } from "@/lib/brand-tint";
 import { landingPillCtaButtonClass } from "@/components/landing/pill-cta-button";
 
 export type OtherProjectStyleCardProps = {
@@ -59,8 +58,7 @@ export function OtherProjectStyleCard({
 }: OtherProjectStyleCardProps) {
   return (
     <article
-      style={brandTint(brandName)}
-      className="glass-card glass-card-top group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
+      className="card group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
     >
       <CardMedia
         href={href}

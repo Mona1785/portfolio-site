@@ -11,7 +11,7 @@ import {
 
 function TestimonialCard({ item }: { item: Testimonial }) {
   return (
-    <figure className="glass-card flex h-full flex-col justify-between gap-8 rounded-2xl p-6 sm:p-7">
+    <figure className="card flex h-full flex-col justify-between gap-8 rounded-2xl p-6 sm:p-7">
       <blockquote className="text-base leading-7 text-foreground">
         “{item.quote}”
       </blockquote>
@@ -126,7 +126,7 @@ export function TestimonialsCarousel() {
       aria-labelledby="testimonials-heading"
       className="mt-10 w-full pt-8 md:mt-12 md:pt-10"
     >
-      <div className="mx-auto mb-8 flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 md:px-10">
+      <div className="mx-auto mb-8 flex w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 md:px-10">
         <Reveal>
           <h2
             id="testimonials-heading"
@@ -138,7 +138,7 @@ export function TestimonialsCarousel() {
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block text-base text-[#A5AAFF] transition-colors hover:text-white"
+            className="mt-1 inline-flex min-h-11 items-center text-base text-[#A5AAFF] transition-colors hover:text-white"
           >
             Read in full on LinkedIn
           </a>

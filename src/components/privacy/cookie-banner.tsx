@@ -7,7 +7,7 @@ export const COOKIE_BANNER_ID = "cookie-banner";
 
 // One style for both buttons, so neither answer is pushed on the visitor.
 const buttonClass =
-  "inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-white/40 px-6 text-sm font-medium text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex-none";
+  "inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-white/40 px-6 text-sm font-medium text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex-none";
 
 export function CookieBanner() {
   const state = useCookieChoice();
@@ -34,7 +34,7 @@ export function CookieBanner() {
             Privacy policy
           </Link>
         </p>
-        <div className="flex shrink-0 gap-3">
+        <div className="flex shrink-0 flex-wrap gap-3">
           <button
             type="button"
             onClick={() => saveCookieChoice("declined")}

@@ -112,35 +112,50 @@ html {
     );
 }
 
-/* Liquid glass, after Apple's design. Apple keeps its own material for apps, so
-   this is plain CSS: a clear body, light caught on the rim, and colour that
-   spills in from the picture on the card (--tint, see lib/brand-tint). */
-.glass-card {
-  --spill: 70% 95% at 12% 50%;
+/* Cards hold content, so they are solid. Glass is kept for what floats above the
+   page: the nav bar and the pop-ups. */
+.card {
   position: relative;
-  background:
-    radial-gradient(
-      var(--spill),
-      color-mix(in srgb, var(--tint, #8896c8) 30%, transparent),
-      transparent
-    ),
-    linear-gradient(
-      to bottom,
-      rgb(255 255 255 / 0.1),
-      rgb(255 255 255 / 0.045) 45%,
-      rgb(255 255 255 / 0.07)
-    );
-  box-shadow:
-    inset 0 1px 12px rgb(255 255 255 / 0.05),
-    0 16px 40px -20px rgb(0 0 0 / 0.7);
+  background: #16161a;
 }
 
-.glass-card-top {
-  --spill: 110% 60% at 50% 20%;
+/* Drawn over the card, so clips with white edges keep a border on the page. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .card.group:hover {
+    background: #1b1b20;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .card::before {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  }
+}
+
+/* Large text can make a single word wider than a phone. */
+main {
+  overflow-wrap: break-word;
+}
+
+.industries-row {
+  scrollbar-width: none;
+}
+
+.industries-row::-webkit-scrollbar {
+  display: none;
 }
 
 /* The rim: a 1px ring, brightest where light would enter and leave. */
-.glass-card::before,
 .liquid-glass::after {
   content: "";
   position: absolute;
@@ -185,11 +200,17 @@ html {
   backdrop-filter: blur(10px) saturate(180%) brightness(0.5);
 }
 
-@media (prefers-reduced-transparency: reduce) {
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .liquid-glass {
     background: #1c1c20;
     -webkit-backdrop-filter: none;
     backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .liquid-glass::after {
+    background: rgb(255 255 255 / 0.7);
   }
 }
 
@@ -663,9 +684,9 @@ body:has(> .cookie-banner) .misty-glass {
 }
 
 .explore-more {
-  /* Matches the heading: a 72rem column with 1.25, 2 or 2.5rem of padding. */
+  /* Matches the heading: an 80rem column with 1.25, 2 or 2.5rem of padding. */
   --page-padding: 1.25rem;
-  --edge: calc(max(0px, (100% - 72rem) / 2) + var(--page-padding));
+  --edge: calc(max(0px, (100% - 80rem) / 2) + var(--page-padding));
   padding-inline: var(--edge);
   scroll-padding-inline: var(--edge);
   scrollbar-width: none;
@@ -712,57 +733,13 @@ body:has(> .cookie-banner) .misty-glass {
   }
 }
 
-/* The homepage's left column stays put while the cards scroll. Browser windows
-   differ in height (Chrome's toolbars take more room than Safari's), so shorter
-   windows get tighter spacing instead of losing the effect. */
+/* The homepage's left column stays put while the cards scroll. In a window too
+   short for all of it, it scrolls up until its end shows, then stays. */
 @media (min-width: 64rem) {
-  .home-columns {
-    --intro-padding: 3rem;
-    /* The column's tallest height at this spacing. Update it if the headline,
-       logos or industries list grow. */
-    --intro-height: 641px;
-    padding-top: var(--intro-padding);
-  }
-
   .home-intro {
+    /* The column's height. Update it if the logos or industries list grow. */
+    --intro-height: 432px;
     position: sticky;
-    /* Rests where it starts, below the 88px header space. In a window too short
-       for all of it, it scrolls up until its end shows, then stays. */
-    top: min(88px + var(--intro-padding), 100vh - var(--intro-height) - 0.75rem);
-  }
-}
-
-@media (min-width: 64rem) and (max-height: 789.98px) {
-  .home-columns {
-    --intro-padding: 1.5rem;
-    --intro-height: 613px;
-  }
-
-  .home-intro-block {
-    margin-top: 1.5rem;
-  }
-}
-
-@media (min-width: 64rem) and (max-height: 739.98px) {
-  .home-columns {
-    --intro-padding: 1rem;
-    --intro-height: 481px;
-  }
-
-  .home-intro h1 {
-    font-size: 2.125rem;
-  }
-
-  .home-intro-block {
-    margin-top: 1.25rem;
-  }
-
-  .home-intro li {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  .home-intro ul {
-    row-gap: 0.125rem;
+    top: min(88px + 1.5rem, 100vh - var(--intro-height) - 0.75rem);
   }
 }

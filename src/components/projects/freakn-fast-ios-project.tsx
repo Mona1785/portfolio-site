@@ -5,6 +5,7 @@ import { Reveal } from "@/components/landing/reveal";
 import { BackToHomeSection } from "@/components/layout/back-to-home-section";
 import { ProjectOtherProjectsCarousel } from "@/components/projects/project-other-projects-carousel";
 import { getOtherProjectPageCarouselItems } from "@/data/other-projects-carousel";
+import { ProjectTitle } from "@/components/ui/project-title";
 import { headlines } from "@/data/headlines";
 
 const OVERVIEW =
@@ -100,12 +101,12 @@ const HEADING = "text-xl font-medium tracking-tight text-foreground sm:text-2xl"
 export function FreaknFastIOSProject() {
   return (
     <>
-      <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
-        <Reveal immediate as="section" className="max-w-3xl">
-          <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+      <main className="mx-auto w-full max-w-7xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
+        <Reveal immediate as="section" className="max-w-4xl">
+          <ProjectTitle>
             {headlines.freaknFast}
-          </h1>
-          <p className="mt-6 text-base font-normal leading-7 text-foreground sm:text-lg sm:leading-8">
+          </ProjectTitle>
+          <p className="mt-6 max-w-[42rem] text-base font-normal leading-7 text-white/75 sm:text-lg sm:leading-8">
             {OVERVIEW}
           </p>
         </Reveal>
@@ -117,25 +118,24 @@ export function FreaknFastIOSProject() {
           ))}
         </section>
 
-        <Reveal className="mt-16 md:mt-20">
-          <h2 className={HEADING}>Pencil wireframes</h2>
-        </Reveal>
-      </main>
+        <div className="mt-16 space-y-14 md:mt-20 md:space-y-20">
+          <section>
+            <Reveal className="mb-5">
+              <h2 className={HEADING}>Pencil wireframes</h2>
+            </Reveal>
+            <div className="paper overflow-hidden">
+              <ScreenRow
+                src="/other-projects/Freakn_Fast/pencil-wireframes.avif"
+                alt="Early hand-drawn wireframe explorations for the app flow"
+                width={5760}
+                height={2312}
+                cuts={[1314, 2112, 3424]}
+                caption="Pencil wireframes"
+                captionHidden
+              />
+            </div>
+          </section>
 
-      <div className="overflow-hidden bg-[#f5f5f7] px-5 sm:px-0">
-        <ScreenRow
-          src="/other-projects/Freakn_Fast/pencil-wireframes.avif"
-          alt="Early hand-drawn wireframe explorations for the app flow"
-          width={5760}
-          height={2312}
-          cuts={[1314, 2112, 3424]}
-          caption="Pencil wireframes"
-          captionHidden
-        />
-      </div>
-
-      <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-14 sm:px-8 md:px-10 md:pb-12 md:pt-16">
-        <div className="space-y-14 md:space-y-20">
           <section>
             <Reveal className="mb-10 md:mb-12">
               <h2 className={HEADING}>Style guide & components</h2>
