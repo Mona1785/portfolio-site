@@ -13,12 +13,14 @@ import { InViewVideo } from "@/components/case-study/in-view-video";
 import { LitLines } from "@/components/case-study/lit-lines";
 import {
   CaseQuote,
-  ImpactBox,
+  Results,
   LabeledBlock,
   MoreDetail,
   SectionHeading,
   Wide,
 } from "@/components/case-study/case-study-ui";
+import { ProjectTitle } from "@/components/ui/project-title";
+import { caseStudyCovers } from "@/data/case-study-covers";
 import { headlines } from "@/data/headlines";
 import { pageMetadata } from "@/data/seo";
 
@@ -67,7 +69,7 @@ function Bet({
         >
           {number}
         </div>
-        <h2 className="mt-4 text-3xl font-medium leading-[115%] tracking-tight text-balance sm:text-4xl">
+        <h2 className="mt-4 text-[1.75rem] font-medium leading-[1.15] tracking-tight text-balance sm:text-4xl">
           {title}
         </h2>
         <p className="mt-5 max-w-[38rem] text-lg leading-[160%] text-white/75">
@@ -93,8 +95,8 @@ function Bet({
           </ul>
         </div>
         <div>
-          <p className="text-[2.75rem] font-bold leading-none">{result}</p>
-          <p className="mt-4 text-base leading-7 text-white/75">
+          <p className="text-2xl font-medium leading-8 tracking-tight">{result}</p>
+          <p className="mt-2 text-base leading-7 text-white/75">
             {resultLabel}
           </p>
           <p className="mt-6 text-base leading-7 text-white/75">
@@ -142,33 +144,43 @@ export default function SudoStudyCaseStudy() {
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article>
           <Reveal immediate delay={150} as="header">
-            <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+            <ProjectTitle>
               {headlines.sudostudy}
-            </h1>
+            </ProjectTitle>
             <p className="mt-6 max-w-[38rem] text-lg leading-[160%] text-white/75">
               I led end-to-end design as Senior Product Designer, from research
               to developer handoff, with the founder, PMs and a small dev team.
               6 months, then ongoing product consulting.
             </p>
 
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3">
-              <ImpactBox
-                value={<CountUp to={70.9} decimals={1} prefix="+" suffix="%" />}
-                label={
-                  <>
-                    Weekly active users
-                    <br />
-                    (from 1,280 to 2,187)
-                  </>
-                }
+            <div className="mt-12">
+              <InViewVideo
+                src={caseStudyCovers.sudostudy.coverVideo}
+                poster={caseStudyCovers.sudostudy.coverImage}
+                label={caseStudyCovers.sudostudy.coverImageAlt}
+                width={1280}
+                height={960}
               />
-              <ImpactBox
-                value={<CountUp to={27} prefix="+" suffix="%" />}
-                label="Sessions per user (practice mode usage)"
-              />
-              <ImpactBox
-                value={<CountUp to={31} prefix="-" suffix="%" />}
-                label="In first-session drop-off"
+            </div>
+
+            <div className="mt-14">
+              <Results
+                lead={{
+                  value: (
+                    <CountUp to={70.9} decimals={1} prefix="+" suffix="%" />
+                  ),
+                  label: "Weekly active users (from 1,280 to 2,187)",
+                }}
+                rest={[
+                  {
+                    value: <CountUp to={27} prefix="+" suffix="%" />,
+                    label: "Sessions per user (practice mode usage)",
+                  },
+                  {
+                    value: <CountUp to={31} prefix="-" suffix="%" />,
+                    label: "In first-session drop-off",
+                  },
+                ]}
               />
             </div>
             <div className="mt-8">
@@ -414,9 +426,9 @@ export default function SudoStudyCaseStudy() {
           </section>
 
           <Reveal className="mt-28 md:mt-40">
-            <section className="glass-card rounded-2xl px-6 py-10 sm:px-10 sm:py-14">
+            <section className="border-t border-white/15 pt-10">
               <h2 className="text-base font-medium text-foreground">
-                🤔 Reflections
+                Reflections
               </h2>
               <p className="mt-5 text-2xl leading-[130%] tracking-tight text-foreground sm:text-[2rem]">
                 Even small friction points can pile up, but thoughtful design

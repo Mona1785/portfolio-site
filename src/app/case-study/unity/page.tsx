@@ -10,7 +10,7 @@ import { ScreenRow } from "@/components/case-study/screen-row";
 import { UnityShift } from "@/components/case-study/unity-shift";
 import {
   Divider,
-  ImpactBox,
+  Results,
   LabeledBlock,
   MoreDetail,
   Prose,
@@ -18,29 +18,12 @@ import {
   SubHeading,
   Wide,
 } from "@/components/case-study/case-study-ui";
+import { ProjectTitle } from "@/components/ui/project-title";
+import { caseStudyCovers } from "@/data/case-study-covers";
 import { headlines } from "@/data/headlines";
 import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata("/case-study/unity");
-
-function ImpactBoxes() {
-  return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-      <ImpactBox
-        value={<CountUp from={1} to={2} suffix="x" />}
-        label="Faster event creation & fewer support tickets"
-      />
-      <ImpactBox
-        value={<CountUp to={18} prefix="+" suffix="%" />}
-        label="Engagement across web/iOS/Android"
-      />
-      <ImpactBox
-        value={<CountUp to={110} />}
-        label={<>&lsquo;Experiences&rsquo; sold in first few weeks of launch</>}
-      />
-    </div>
-  );
-}
 
 export default function UnityCaseStudy() {
   return (
@@ -51,9 +34,9 @@ export default function UnityCaseStudy() {
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate delay={150} as="header" className="mb-0 space-y-10">
-            <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+            <ProjectTitle>
               {headlines.unation}
-            </h1>
+            </ProjectTitle>
 
             <dl className="space-y-2 text-base leading-7 text-foreground">
               <div>
@@ -61,6 +44,15 @@ export default function UnityCaseStudy() {
                 <dd className="inline">Product Design Lead</dd>
               </div>
             </dl>
+
+            <InViewVideo
+              src={caseStudyCovers.unation.coverVideo}
+              poster={caseStudyCovers.unation.coverImage}
+              label={caseStudyCovers.unation.coverImageAlt}
+              width={1280}
+              height={960}
+            />
+
             <div>
               <p className="text-base font-bold text-foreground">
                 Business goals:
@@ -77,8 +69,23 @@ export default function UnityCaseStudy() {
               <p className="text-base font-bold text-foreground">
                 Business impact:
               </p>
-              <div className="mt-2.5">
-                <ImpactBoxes />
+              <div className="mt-8">
+                <Results
+                  lead={{
+                    value: <CountUp from={1} to={2} suffix="x" />,
+                    label: "Faster event creation & fewer support tickets",
+                  }}
+                  rest={[
+                    {
+                      value: <CountUp to={18} prefix="+" suffix="%" />,
+                      label: "Engagement across web/iOS/Android",
+                    },
+                    {
+                      value: <CountUp to={110} />,
+                      label: "‘Experiences’ sold in first few weeks of launch",
+                    },
+                  ]}
+                />
               </div>
             </div>
 
@@ -258,9 +265,9 @@ export default function UnityCaseStudy() {
           </section>
 
           <Reveal>
-            <section className="space-y-4">
+            <section className="space-y-6">
               <SectionHeading>
-                PWA and cross-platform consistency
+                What the system made possible: a PWA and &lsquo;Experiences&rsquo;
               </SectionHeading>
               <Prose>
                 <p>
@@ -269,20 +276,11 @@ export default function UnityCaseStudy() {
                   creation flow feels the same on phone and desktop. This
                   resulted in an 18% lift in engagement in the post-launch window.
                 </p>
-              </Prose>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section className="space-y-4">
-              <SectionHeading>
-                A new revenue surface: &lsquo;Experiences&rsquo;
-              </SectionHeading>
-              <Prose>
                 <p>
                   I also designed Experiences: curated, multi-activity offerings
-                  distinct from one-off events. The first few weeks saw 110 sales,
-                  validating demand and the system&apos;s flexibility.
+                  distinct from one-off events, and a new source of revenue. The
+                  first few weeks saw 110 sales, validating demand and the
+                  system&apos;s flexibility.
                 </p>
               </Prose>
             </section>
@@ -290,22 +288,15 @@ export default function UnityCaseStudy() {
 
           <Reveal>
             <section className="space-y-8">
-              <SectionHeading>Outcomes and measurement</SectionHeading>
-              <ImpactBoxes />
-              <p className="text-base leading-7 text-white/75">
-                Unity Design System adopted by design and engineering, cutting
-                rework, speeding up handoff, and making QA quicker.
-              </p>
-              <LabeledBlock label="How I measured">
-                <ul className="list-disc space-y-2 pl-6 marker:text-white/40">
-                  <li>Post-release window: ~2–4 weeks, all active users.</li>
-                  <li>Baseline: the prior 2–4 weeks.</li>
-                  <li>
-                    No major promos or unrelated product changes during this
-                    period.
-                  </li>
-                </ul>
-              </LabeledBlock>
+              <SectionHeading>How I measured</SectionHeading>
+              <ul className="list-disc space-y-2 pl-6 text-base leading-7 text-white/75 marker:text-white/40">
+                <li>Post-release window: ~2–4 weeks, all active users.</li>
+                <li>Baseline: the prior 2–4 weeks.</li>
+                <li>
+                  No major promos or unrelated product changes during this
+                  period.
+                </li>
+              </ul>
             </section>
           </Reveal>
 

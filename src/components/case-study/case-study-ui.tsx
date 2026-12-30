@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { displayFont } from "@/components/ui/display-font";
 
 export function StepImage({
   src,
@@ -84,23 +85,35 @@ export function Metric({
   );
 }
 
-export function ImpactBox({
-  value,
-  label,
-}: {
-  value: React.ReactNode;
-  label: React.ReactNode;
-}) {
+type Result = { value: React.ReactNode; label: React.ReactNode };
+
+/** A project's results: one leads, and the rest read as plain lines below it. */
+export function Results({ lead, rest }: { lead: Result; rest: Result[] }) {
   return (
-    <div className="glass-card flex flex-col gap-5 rounded-2xl p-5">
-      <p
-        className="font-bold text-foreground"
-        style={{ fontSize: "2.75rem", lineHeight: "100%" }}
-      >
-        {value}
-      </p>
-      <p className="text-base leading-6 text-white/75">{label}</p>
-    </div>
+    <dl>
+      <div className="flex flex-col-reverse gap-x-6 gap-y-2 sm:flex-row-reverse sm:items-end sm:justify-end">
+        <dt className="max-w-[16rem] text-lg leading-[1.35] text-white/75 sm:pb-3">
+          {lead.label}
+        </dt>
+        <dd
+          className={`${displayFont.className} text-[min(5rem,21vw)] leading-[0.85] tracking-[-0.03em] text-foreground sm:text-[7.5rem]`}
+        >
+          {lead.value}
+        </dd>
+      </div>
+      <div className="mt-10 max-w-[38rem] divide-y divide-white/15 border-y border-white/15">
+        {rest.map((result, index) => (
+          <div key={index} className="flex flex-wrap items-baseline gap-x-6 py-4">
+            <dt className="order-last min-w-0 flex-[1_1_12rem] text-base leading-6 text-white/75">
+              {result.label}
+            </dt>
+            <dd className="min-w-[5.5rem] text-2xl leading-8 font-medium tracking-tight text-foreground">
+              {result.value}
+            </dd>
+          </div>
+        ))}
+      </div>
+    </dl>
   );
 }
 
@@ -112,7 +125,7 @@ export function Divider() {
 
 export function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
+    <h2 className="text-[1.75rem] leading-[1.15] font-medium tracking-tight sm:text-4xl">
       {children}
     </h2>
   );
@@ -120,7 +133,7 @@ export function SectionHeading({ children }: { children: React.ReactNode }) {
 
 export function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-2xl font-medium tracking-tight sm:text-3xl">
+    <h3 className="text-2xl leading-[1.2] font-medium tracking-tight sm:text-3xl">
       {children}
     </h3>
   );
@@ -251,7 +264,7 @@ export function MoreDetail({
 /** Lets a visual run wider than the text column on larger screens. */
 export function Wide({ children }: { children: React.ReactNode }) {
   return (
-    <div className="md:relative md:left-1/2 md:w-[min(100vw,77rem)] md:-translate-x-1/2 md:px-10">
+    <div className="md:relative md:left-1/2 md:w-[min(100vw,80rem)] md:-translate-x-1/2 md:px-10">
       {children}
     </div>
   );

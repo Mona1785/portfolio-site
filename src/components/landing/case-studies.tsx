@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CardMedia } from "@/components/landing/card-media";
 import { Reveal } from "@/components/landing/reveal";
-import { brandTint } from "@/lib/brand-tint";
+import { displayFont } from "@/components/ui/display-font";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 import { caseStudyCovers, type CardCover } from "@/data/case-study-covers";
 import { otherProjects, type OtherProject } from "@/data/other-projects";
@@ -105,16 +105,16 @@ export function getStudy(href: string): Study {
 
 function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
-    <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+    <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
       {metrics.map((metric) => (
         <div
           key={metric.label}
-          className="flex min-w-min flex-[1_1_5.25rem] flex-col-reverse justify-end"
+          className="flex min-w-min flex-[1_1_6rem] flex-col-reverse justify-end"
         >
-          <dt className="mt-0.5 text-[0.8125rem] leading-[1.35] text-white/60">
+          <dt className="mt-0.5 text-sm leading-[1.35] text-white/65">
             {metric.label}
           </dt>
-          <dd className="text-xl leading-7 font-medium tracking-tight whitespace-nowrap text-white">
+          <dd className="text-2xl leading-8 font-medium tracking-tight whitespace-nowrap text-white">
             {metric.value}
           </dd>
         </div>
@@ -123,11 +123,54 @@ function Metrics({ metrics }: { metrics: Metric[] }) {
   );
 }
 
-function StudyCard({ study }: { study: Study }) {
+function Brand({ study }: { study: Study }) {
   return (
-    <article
-      style={brandTint(study.brandName)}
-      className="glass-card group relative grid grid-cols-1 gap-5 rounded-[1.25rem] p-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:items-center sm:gap-7 sm:p-5">
+    <div className="flex items-center gap-2">
+      <Image
+        src={study.brandLogo}
+        alt=""
+        unoptimized
+        width={20}
+        height={20}
+        className="h-5 w-5 object-contain"
+      />
+      <span className="text-sm text-white/70">{study.brandName}</span>
+    </div>
+  );
+}
+
+/** The link stretches over the whole card, so the video's pause button can sit
+    on top of it instead of inside it. */
+function StudyLink({ study }: { study: Study }) {
+  return (
+    <Link
+      href={study.href}
+      className="after:absolute after:inset-0 after:z-10 after:rounded-[1.25rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[#888FFF]"
+    >
+      {study.title}
+    </Link>
+  );
+}
+
+function ViewProject() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex items-center gap-1 text-sm text-white/90 transition-colors group-hover:text-[#A5AAFF]"
+    >
+      View project
+      <MaskedChevron
+        direction="right"
+        className="inline-block h-3.5 w-3.5 bg-current transition-transform duration-200 group-hover:translate-x-0.5"
+      />
+    </span>
+  );
+}
+
+/** The strongest work: the clip fills the card's width, with the story below. */
+function FeaturedCard({ study }: { study: Study }) {
+  return (
+    <article className="card group relative rounded-[1.25rem]">
       <CardMedia
         href={study.href}
         name={study.brandName}
@@ -135,79 +178,93 @@ function StudyCard({ study }: { study: Study }) {
         imageAlt={study.coverImageAlt}
         video={study.coverVideo}
         shape={study.shape}
-        className={`rounded-xl ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
-        sizes="(max-width: 640px) 100vw, 320px"
-        outline
+        className={`rounded-t-[1.25rem] ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
+        sizes="(max-width: 1023px) 100vw, 800px"
       />
 
-      <div className="px-1 pb-2 sm:px-0 sm:py-1 sm:pr-2">
-        <div className="flex items-center gap-2">
-          <Image
-            src={study.brandLogo}
-            alt=""
-            unoptimized
-            width={20}
-            height={20}
-            className="h-5 w-5 object-contain"
-          />
-          <span className="text-sm text-white/70">{study.brandName}</span>
-        </div>
-
-        <h3 className="mt-3 text-xl leading-[1.25] font-medium tracking-[-0.015em] text-pretty text-white">
-          {/* The link stretches over the whole card, so the video's pause
-              button can sit on top of it instead of inside it. */}
-          <Link
-            href={study.href}
-            className="after:absolute after:inset-0 after:z-10 after:rounded-[1.25rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[#888FFF]"
-          >
-            {study.title}
-          </Link>
+      <div className="px-5 pt-5 pb-6 sm:px-8 sm:pt-7 sm:pb-8">
+        <Brand study={study} />
+        <h3 className={`${displayFont.className} mt-3 max-w-[40rem] text-[1.75rem] leading-[1.12] tracking-[-0.01em] text-pretty text-white sm:text-[2.25rem]`}>
+          <StudyLink study={study} />
         </h3>
-
-        <p className="mt-2 text-[0.9375rem] leading-[1.5] text-pretty text-white/65">
+        <p className="mt-3 max-w-[38rem] text-base leading-[1.5] text-pretty text-white/70">
           {study.description}
         </p>
-
         {study.metrics ? <Metrics metrics={study.metrics} /> : null}
-
-        <span
-          aria-hidden="true"
-          className="mt-4 inline-flex items-center gap-1 text-sm text-white/90 transition-colors group-hover:text-[#888FFF]"
-        >
-          View project
-          <MaskedChevron
-            direction="right"
-            className="inline-block h-3.5 w-3.5 bg-current transition-transform duration-200 group-hover:translate-x-0.5"
-          />
-        </span>
+        <div className="mt-5">
+          <ViewProject />
+        </div>
       </div>
     </article>
   );
 }
 
-function StudyList({ id, studies }: { id?: string; studies: Study[] }) {
+function CompactCard({ study }: { study: Study }) {
   return (
-    <ul id={id} className="space-y-5">
-      {studies.map((study, index) => (
-        <li key={study.href}>
-          <Reveal immediate={!id && index < 2} delay={index < 2 ? 100 : 0}>
-            <StudyCard study={study} />
-          </Reveal>
-        </li>
-      ))}
-    </ul>
+    <article className="card group relative flex h-full flex-col rounded-[1.25rem]">
+      <CardMedia
+        href={study.href}
+        name={study.brandName}
+        image={study.coverImage}
+        imageAlt={study.coverImageAlt}
+        video={study.coverVideo}
+        shape={study.shape}
+        className="aspect-[2/1] rounded-t-[1.25rem]"
+        sizes="(max-width: 639px) 100vw, 400px"
+      />
+      <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
+        <Brand study={study} />
+        <h3 className={`${displayFont.className} mt-2.5 mb-4 text-[1.4375rem] leading-[1.18] tracking-[-0.005em] text-pretty text-white`}>
+          <StudyLink study={study} />
+        </h3>
+        <div className="mt-auto">
+          <ViewProject />
+        </div>
+      </div>
+    </article>
   );
 }
 
 export function CaseStudies() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="min-w-0 space-y-5">
-      <h2 id="work-heading" className="sr-only">
-        Case studies
-      </h2>
-      <StudyList studies={caseStudies} />
+    <div className="min-w-0">
+      <section id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading" className="sr-only">
+          Case studies
+        </h2>
+        <ul className="space-y-6 sm:space-y-8">
+          {caseStudies.map((study, index) => (
+            <li key={study.href}>
+              <Reveal immediate={index === 0} delay={index === 0 ? 100 : 0}>
+                <FeaturedCard study={study} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Project pages link back to this id. */}
-      <StudyList id="other-projects" studies={moreProjects} />
-    </section>
+      <section
+        id="other-projects"
+        aria-labelledby="other-projects-heading"
+        className="pt-12 sm:pt-16"
+      >
+        <h2
+          id="other-projects-heading"
+          className="text-2xl font-medium tracking-tight"
+        >
+          More projects
+        </h2>
+        <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {moreProjects.map((study) => (
+            <li key={study.href}>
+              <Reveal className="h-full">
+                <CompactCard study={study} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }

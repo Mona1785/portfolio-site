@@ -89,13 +89,13 @@ export function ProjectOtherProjectsCarousel({ items }: Props) {
   }, []);
 
   const arrowBtnClass =
-    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-transparent text-foreground transition hover:bg-white/10 active:scale-[0.98]";
+    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-transparent text-foreground transition hover:bg-white/10 active:scale-[0.98]";
 
   return (
     <>
       <TestimonialsCarousel />
       <section className="mt-10 w-full max-w-[100vw] pt-8 md:mt-12 md:pt-10">
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-10">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-10">
           <div className="mb-8 flex items-center justify-between gap-4">
             <Reveal immediate>
               <h2 className="text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
@@ -118,7 +118,7 @@ export function ProjectOtherProjectsCarousel({ items }: Props) {
                   </button>
                 ) : (
                   <span
-                    className="inline-block h-10 w-10 shrink-0"
+                    className="inline-block h-11 w-11 shrink-0"
                     aria-hidden
                   />
                 )}
@@ -136,7 +136,7 @@ export function ProjectOtherProjectsCarousel({ items }: Props) {
                   </button>
                 ) : (
                   <span
-                    className="inline-block h-10 w-10 shrink-0"
+                    className="inline-block h-11 w-11 shrink-0"
                     aria-hidden
                   />
                 )}

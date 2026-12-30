@@ -1,4 +1,3 @@
-import localFont from "next/font/local";
 import { CaseStudies } from "@/components/landing/case-studies";
 import { Industries } from "@/components/landing/industries";
 import { Reveal } from "@/components/landing/reveal";
@@ -6,20 +5,10 @@ import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { TrustedBy } from "@/components/landing/trusted-by";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { displayFont } from "@/components/ui/display-font";
 import { homeMetadata, homeStructuredData } from "@/data/seo";
 
 export const metadata = homeMetadata;
-
-// Headline only. Cut from the variable font at weight 400 and optical size 40,
-// so the browser downloads one small file.
-const newsreader = localFont({
-  src: "./fonts/Newsreader-Display-Regular.woff2",
-  weight: "400",
-  style: "normal",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-  fallback: ["Georgia", "serif"],
-});
 
 export default function Home() {
   return (
@@ -33,24 +22,23 @@ export default function Home() {
       <SmoothScroll />
       <SiteHeader />
 
-      <main className="home-columns mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-14 px-5 pt-8 pb-20 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)] xl:gap-x-20">
-        {/* Stays in view beside the cards, and tightens up in short windows so
-            all of it fits. See `.home-intro` in globals.css. */}
-        <div className="home-intro min-w-0 self-start">
-          <Reveal immediate>
-            <h1
-              className={`${newsreader.className} text-[2.25rem] leading-[1.08] tracking-[-0.015em] text-balance sm:text-[2.75rem] lg:text-[2.125rem] xl:text-[2.5rem]`}
-            >
-              Product designer{" "}
-              <span className="block">helping you ship faster</span>
-            </h1>
-          </Reveal>
+      <main className="home-columns mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-8 px-5 pt-6 pb-20 sm:gap-y-12 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:gap-x-20">
+        <Reveal immediate className="lg:col-span-2">
+          <h1
+            className={`${displayFont.className} text-[2.25rem] leading-[1.05] tracking-[-0.02em] text-balance sm:text-[3.75rem] lg:text-[4.5rem] xl:text-[5.25rem]`}
+          >
+            AI Product Designer{" "}
+            <span className="block">helping you ship faster</span>
+          </h1>
+        </Reveal>
 
-          <Reveal immediate delay={75} className="home-intro-block mt-9">
+        {/* Stays in view beside the cards. See `.home-intro` in globals.css. */}
+        <div className="home-intro min-w-0 space-y-6 self-start sm:space-y-10">
+          <Reveal immediate delay={75}>
             <TrustedBy />
           </Reveal>
 
-          <Reveal immediate delay={150} className="home-intro-block mt-10">
+          <Reveal immediate delay={150}>
             <Industries />
           </Reveal>
         </div>

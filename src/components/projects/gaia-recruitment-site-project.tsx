@@ -3,7 +3,7 @@ import { CountUp } from "@/components/case-study/count-up";
 import { InViewVideo } from "@/components/case-study/in-view-video";
 import {
   Divider,
-  ImpactBox,
+  Results,
   MoreDetail,
   Prose,
   SectionHeading,
@@ -14,6 +14,7 @@ import { Reveal } from "@/components/landing/reveal";
 import { BackToHomeSection } from "@/components/layout/back-to-home-section";
 import { ProjectOtherProjectsCarousel } from "@/components/projects/project-other-projects-carousel";
 import { getGaiaRecruitmentSiteCarouselItems } from "@/data/other-projects-carousel";
+import { ProjectTitle } from "@/components/ui/project-title";
 import { headlines } from "@/data/headlines";
 
 const FACTS = [
@@ -62,9 +63,9 @@ export function GaiaRecruitmentSiteProject() {
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate as="header" className="space-y-10">
-            <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+            <ProjectTitle>
               {headlines.gaia}
-            </h1>
+            </ProjectTitle>
 
             <p className="max-w-[38rem] text-lg leading-[160%] text-white/75">
               Gaia is a B2B SaaS startup that helps companies find candidates
@@ -84,16 +85,21 @@ export function GaiaRecruitmentSiteProject() {
 
             <div>
               <p className="text-base font-bold">Business impact:</p>
-              <div className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <ImpactBox
-                  value={<CountUp to={3} />}
-                  label="Pilots signed in the first month with the AI sales demo tool"
-                />
-                <ImpactBox
-                  value={
-                    <CountUp from={63.6} to={14.2} decimals={1} suffix="%" />
-                  }
-                  label="Website bounce rate, down from 63.6%"
+              <div className="mt-8">
+                <Results
+                  lead={{
+                    value: <CountUp to={3} />,
+                    label:
+                      "Pilots signed in the first month with the AI sales demo tool",
+                  }}
+                  rest={[
+                    {
+                      value: (
+                        <CountUp from={63.6} to={14.2} decimals={1} suffix="%" />
+                      ),
+                      label: "Website bounce rate, down from 63.6%",
+                    },
+                  ]}
                 />
               </div>
             </div>

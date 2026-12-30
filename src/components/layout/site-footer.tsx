@@ -11,10 +11,10 @@ export function SiteFooter() {
           Crafted in Figma. Built with Claude.
         </p>
 
-        <div className="mt-10 flex flex-col gap-5 text-base">
+        <div className="mt-7 flex flex-col text-base">
           <a
             href="mailto:info@hello-mona.com"
-            className="w-fit transition-colors hover:text-[#D0D3FF] active:font-bold"
+            className="flex min-h-11 w-fit items-center transition-colors hover:text-[#D0D3FF] active:font-bold"
           >
             info@hello-mona.com
           </a>
@@ -22,19 +22,19 @@ export function SiteFooter() {
             href="https://www.linkedin.com/in/mominarehman/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit transition-colors hover:text-[#D0D3FF] active:font-bold"
+            className="flex min-h-11 w-fit items-center transition-colors hover:text-[#D0D3FF] active:font-bold"
           >
             LinkedIn
           </a>
           <Link
             href="/privacy-policy"
-            className="w-fit transition-colors hover:text-[#D0D3FF] active:font-bold"
+            className="flex min-h-11 w-fit items-center transition-colors hover:text-[#D0D3FF] active:font-bold"
           >
             Privacy policy
           </Link>
           <a
             href="#top"
-            className="group flex w-fit items-center gap-2 transition-colors hover:text-[#D0D3FF] active:font-bold"
+            className="group flex min-h-11 w-fit items-center gap-2 transition-colors hover:text-[#D0D3FF] active:font-bold"
           >
             <MaskedChevron
               direction="up"

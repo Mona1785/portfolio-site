@@ -3,6 +3,7 @@ import { Reveal } from "@/components/landing/reveal";
 import { BackToHomeSection } from "@/components/layout/back-to-home-section";
 import { ProjectOtherProjectsCarousel } from "@/components/projects/project-other-projects-carousel";
 import { getOtherProjectPageCarouselItems } from "@/data/other-projects-carousel";
+import { ProjectTitle } from "@/components/ui/project-title";
 import { headlines } from "@/data/headlines";
 
 const OVERVIEW =
@@ -50,12 +51,12 @@ const SHOWCASE_VIDEOS = [
 export function SmartaWorkWebProject() {
   return (
     <>
-      <main className="mx-auto w-full max-w-6xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
-        <Reveal immediate as="section" className="max-w-3xl">
-          <h1 className="text-[1.75rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+      <main className="mx-auto w-full max-w-7xl px-5 pb-10 pt-12 sm:px-8 md:px-10 md:pb-12 md:pt-16">
+        <Reveal immediate as="section" className="max-w-4xl">
+          <ProjectTitle>
             {headlines.smartaWork}
-          </h1>
-          <p className="mt-6 text-base font-normal leading-7 text-foreground sm:text-lg sm:leading-8">
+          </ProjectTitle>
+          <p className="mt-6 max-w-[42rem] text-base font-normal leading-7 text-white/75 sm:text-lg sm:leading-8">
             {OVERVIEW}
           </p>
         </Reveal>

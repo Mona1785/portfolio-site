@@ -136,7 +136,7 @@ export function IndustryPopover({
           if (open && byHover.current) event.preventDefault();
           byHover.current = false;
         }}
-        className={`block w-full cursor-pointer rounded-sm text-left underline decoration-dotted decoration-1 underline-offset-4 transition-colors hover:text-white hover:decoration-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#888FFF] max-sm:py-1.5 ${open ? "text-white decoration-white/70" : "decoration-white/30"}`}
+        className={`block w-full cursor-pointer rounded-sm text-left underline decoration-dotted decoration-1 underline-offset-4 transition-colors hover:text-white hover:decoration-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#888FFF] max-sm:min-h-11 ${open ? "text-white decoration-white/70" : "decoration-white/30"}`}
       >
         {name}
       </button>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CardMedia } from "@/components/landing/card-media";
-import { brandTint } from "@/lib/brand-tint";
+import { displayFont } from "@/components/ui/display-font";
 import { landingPillCtaButtonClass } from "@/components/landing/pill-cta-button";
 
 export type OtherProjectStyleCardProps = {
@@ -59,8 +59,7 @@ export function OtherProjectStyleCard({
 }: OtherProjectStyleCardProps) {
   return (
     <article
-      style={brandTint(brandName)}
-      className="glass-card glass-card-top group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
+      className="card group relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
     >
       <CardMedia
         href={href}
@@ -76,7 +75,7 @@ export function OtherProjectStyleCard({
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-6 pt-7 pb-[30px] sm:px-7 sm:pt-8">
         <div className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden">
           {hideBrand ? null : <BrandChip logo={brandLogo} name={brandName} />}
-          <h3 className="text-lg font-medium leading-snug tracking-tight text-pretty text-foreground">
+          <h3 className={`${displayFont.className} text-[1.4375rem] leading-[1.18] tracking-[-0.005em] text-pretty text-foreground`}>
             {/* The link stretches over the whole card, so the video's pause
                 button can sit on top of it instead of inside it. */}
             <Link

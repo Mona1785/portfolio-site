@@ -9,6 +9,7 @@ import { LitLines } from "@/components/case-study/lit-lines";
 import { MoodSliders } from "@/components/case-study/mood-sliders";
 import { QuizDemo } from "@/components/case-study/quiz-demo";
 import { QuizResults } from "@/components/case-study/quiz-results";
+import { InViewVideo } from "@/components/case-study/in-view-video";
 import { ScreenRow } from "@/components/case-study/screen-row";
 import {
   LabeledBlock,
@@ -18,6 +19,8 @@ import {
   SubHeading,
   Wide,
 } from "@/components/case-study/case-study-ui";
+import { ProjectTitle } from "@/components/ui/project-title";
+import { caseStudyCovers } from "@/data/case-study-covers";
 import { headlines } from "@/data/headlines";
 import { pageMetadata } from "@/data/seo";
 
@@ -135,9 +138,9 @@ export default function ParentifyCaseStudy() {
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 sm:px-8 md:px-10 md:pt-16">
         <article className="space-y-24 md:space-y-32">
           <Reveal immediate delay={150} as="header" className="space-y-10">
-            <h1 className="text-[1.375rem] font-medium leading-[120%] tracking-tight text-balance sm:text-[2.5rem]">
+            <ProjectTitle>
               {headlines.parentify}
-            </h1>
+            </ProjectTitle>
 
             <dl className="space-y-2 text-base leading-7 text-foreground">
               <div>
@@ -145,6 +148,14 @@ export default function ParentifyCaseStudy() {
                 <dd className="inline">Product Designer</dd>
               </div>
             </dl>
+
+            <InViewVideo
+              src={caseStudyCovers.parentify.coverVideo}
+              poster={caseStudyCovers.parentify.coverImage}
+              label={caseStudyCovers.parentify.coverImageAlt}
+              width={1280}
+              height={960}
+            />
           </Reveal>
 
           <LitLines
@@ -192,7 +203,7 @@ export default function ParentifyCaseStudy() {
 
           <section>
             <Reveal>
-              <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
+              <h2 className="text-[1.75rem] leading-[1.15] font-medium tracking-tight sm:text-4xl">
                 I broke this into behaviours:
               </h2>
             </Reveal>
@@ -212,7 +223,7 @@ export default function ParentifyCaseStudy() {
 
           <div className="space-y-16 md:space-y-24">
             <Reveal>
-              <h3 className="text-3xl font-medium tracking-tight sm:text-4xl">
+              <h3 className="text-[1.75rem] leading-[1.15] font-medium tracking-tight sm:text-4xl">
                 Product in three ideas
               </h3>
             </Reveal>

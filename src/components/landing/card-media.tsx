@@ -24,11 +24,14 @@ function EnlargedVideo({
   src,
   name,
   poster,
+  sizes,
   cardVideo,
 }: {
   src: string;
   name: string;
   poster: string;
+  /** Same as on the card, so the picture is already downloaded. */
+  sizes: string;
   cardVideo: VideoRef;
 }) {
   const open = useEnlargedOpen();
@@ -74,7 +77,7 @@ function EnlargedVideo({
 
   return (
     <>
-      <Image src={poster} alt="" fill sizes="320px" className="object-cover" />
+      <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />
       <canvas ref={frameRef} className="absolute inset-0 h-full w-full" />
       <video
         ref={videoRef}
@@ -123,8 +126,6 @@ type Props = {
   /** Size and corners of the picture on the card. */
   className: string;
   sizes: string;
-  /** The thin edge drawn over the picture. */
-  outline?: boolean;
   scroll?: boolean;
 };
 
@@ -138,7 +139,6 @@ export function CardMedia({
   shape,
   className,
   sizes,
-  outline = false,
   scroll,
 }: Props) {
   const cardVideo = useRef<HTMLVideoElement>(null);
@@ -154,12 +154,6 @@ export function CardMedia({
       />
       {video ? (
         <CardVideo src={video} name={name} outline={false} videoRef={cardVideo} />
-      ) : null}
-      {outline ? (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
-        />
       ) : null}
     </>
   );
@@ -178,6 +172,7 @@ export function CardMedia({
           src={video}
           name={name}
           poster={image}
+          sizes={sizes}
           cardVideo={cardVideo}
         />
       }

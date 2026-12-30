@@ -5,11 +5,11 @@ import { Reveal } from "@/components/landing/reveal";
 export function BackToHomeSection() {
   return (
     <section>
-      <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 md:px-10 md:py-12">
+      <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 md:px-10 md:py-12">
         <Reveal>
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-[#888FFF]"
+            className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-[#888FFF]"
           >
             <span
               aria-hidden="true"
