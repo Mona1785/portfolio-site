@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CardVideo } from "@/components/landing/card-video";
 import { getStudy, type Study } from "@/components/landing/case-studies";
 import { IndustryPopover } from "@/components/landing/industry-popover";
+import { displayFont } from "@/components/ui/display-font";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 
 /** Work without a project page, summed up in the pop-up instead. */
@@ -137,7 +138,7 @@ function MiniCard({ study }: { study: Study }) {
           />
           <span className="text-sm text-white/85">{study.brandName}</span>
         </div>
-        <h3 className="mt-2 text-base leading-[1.3] font-medium tracking-[-0.01em] text-pretty">
+        <h3 className={`${displayFont.className} mt-2 text-[1.3125rem] leading-[1.18] text-pretty`}>
           <Link
             href={study.href}
             className="after:absolute after:inset-0 after:z-10 after:rounded-[1.25rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[#888FFF]"

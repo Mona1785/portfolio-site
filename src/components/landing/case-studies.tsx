@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CardMedia } from "@/components/landing/card-media";
 import { Reveal } from "@/components/landing/reveal";
+import { displayFont } from "@/components/ui/display-font";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 import { caseStudyCovers, type CardCover } from "@/data/case-study-covers";
 import { otherProjects, type OtherProject } from "@/data/other-projects";
@@ -183,7 +184,7 @@ function FeaturedCard({ study }: { study: Study }) {
 
       <div className="px-5 pt-5 pb-6 sm:px-8 sm:pt-7 sm:pb-8">
         <Brand study={study} />
-        <h3 className="mt-3 max-w-[34rem] text-[1.375rem] leading-[1.2] font-medium tracking-[-0.015em] text-pretty text-white sm:text-[1.75rem]">
+        <h3 className={`${displayFont.className} mt-3 max-w-[40rem] text-[1.75rem] leading-[1.12] tracking-[-0.01em] text-pretty text-white sm:text-[2.25rem]`}>
           <StudyLink study={study} />
         </h3>
         <p className="mt-3 max-w-[38rem] text-base leading-[1.5] text-pretty text-white/70">
@@ -213,7 +214,7 @@ function CompactCard({ study }: { study: Study }) {
       />
       <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
         <Brand study={study} />
-        <h3 className="mt-2.5 mb-4 text-lg leading-[1.3] font-medium tracking-[-0.01em] text-pretty text-white">
+        <h3 className={`${displayFont.className} mt-2.5 mb-4 text-[1.4375rem] leading-[1.18] tracking-[-0.005em] text-pretty text-white`}>
           <StudyLink study={study} />
         </h3>
         <div className="mt-auto">
