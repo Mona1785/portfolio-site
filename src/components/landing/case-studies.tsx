@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CardMedia } from "@/components/landing/card-media";
 import { Reveal } from "@/components/landing/reveal";
 import { displayFont } from "@/components/ui/display-font";
+import { brandTint } from "@/lib/brand-tint";
 import { MaskedChevron } from "@/components/ui/masked-chevron";
 import { caseStudyCovers, type CardCover } from "@/data/case-study-covers";
 import { otherProjects, type OtherProject } from "@/data/other-projects";
@@ -105,16 +106,16 @@ export function getStudy(href: string): Study {
 
 function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
-    <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+    <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4 lg:mt-5 lg:gap-x-6 lg:gap-y-3">
       {metrics.map((metric) => (
         <div
           key={metric.label}
-          className="flex min-w-min flex-[1_1_6rem] flex-col-reverse justify-end"
+          className="flex min-w-min flex-[1_1_6rem] flex-col-reverse justify-end lg:basis-[5.25rem]"
         >
-          <dt className="mt-0.5 text-sm leading-[1.35] text-white/65">
+          <dt className="mt-0.5 text-sm leading-[1.35] text-white/65 lg:text-[0.8125rem] lg:leading-[1.35]">
             {metric.label}
           </dt>
-          <dd className="text-2xl leading-8 font-medium tracking-tight whitespace-nowrap text-white">
+          <dd className="text-2xl leading-8 font-medium tracking-tight whitespace-nowrap lg:text-xl lg:leading-7 text-white">
             {metric.value}
           </dd>
         </div>
@@ -167,10 +168,18 @@ function ViewProject() {
   );
 }
 
-/** The strongest work: the clip fills the card's width, with the story below. */
-function FeaturedCard({ study }: { study: Study }) {
+/**
+ * On desktop, every card is the same: picture on the left, story on the right,
+ * so several fit on one screen. Below that the picture sits on top, and
+ * `compact` cards leave out the description to keep the page short.
+ */
+function StudyCard({ study, compact = false }: { study: Study; compact?: boolean }) {
+  const shape = study.shape === "4:3" && !compact ? "aspect-[4/3]" : "aspect-[2/1]";
   return (
-    <article className="card group relative rounded-[1.25rem]">
+    <article
+      style={brandTint(study.brandName)}
+      className={`card home-card group relative rounded-[1.25rem] lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-7 lg:p-5 ${compact ? "flex h-full flex-col" : ""}`}
+    >
       <CardMedia
         href={study.href}
         name={study.brandName}
@@ -178,46 +187,31 @@ function FeaturedCard({ study }: { study: Study }) {
         imageAlt={study.coverImageAlt}
         video={study.coverVideo}
         shape={study.shape}
-        className={`rounded-t-[1.25rem] ${study.shape === "4:3" ? "aspect-[4/3]" : "aspect-[2/1]"}`}
-        sizes="(max-width: 1023px) 100vw, 800px"
+        className={`rounded-t-[1.25rem] lg:rounded-xl ${shape}`}
+        sizes={
+          compact
+            ? "(max-width: 639px) 100vw, (max-width: 1023px) 400px, 320px"
+            : "(max-width: 1023px) 100vw, 320px"
+        }
+        outlineOnDesktop
       />
 
-      <div className="px-5 pt-5 pb-6 sm:px-8 sm:pt-7 sm:pb-8">
+      <div
+        className={`lg:block lg:py-1 lg:pr-2 lg:pl-0 ${compact ? "flex flex-1 flex-col px-5 pt-4 pb-5" : "px-5 pt-5 pb-6 sm:px-8 sm:pt-7 sm:pb-8"}`}
+      >
         <Brand study={study} />
-        <h3 className={`${displayFont.className} mt-3 max-w-[40rem] text-[1.75rem] leading-[1.12] tracking-[-0.01em] text-pretty text-white sm:text-[2.25rem]`}>
+        <h3
+          className={`${displayFont.className} text-pretty text-white lg:mt-3 lg:mb-0 lg:font-sans! lg:text-xl lg:leading-[1.25] lg:font-medium! lg:tracking-[-0.015em] ${compact ? "mt-2.5 mb-4 text-[1.4375rem] leading-[1.18] tracking-[-0.005em]" : "mt-3 max-w-[40rem] text-[1.75rem] leading-[1.12] tracking-[-0.01em] sm:text-[2.25rem]"}`}
+        >
           <StudyLink study={study} />
         </h3>
-        <p className="mt-3 max-w-[38rem] text-base leading-[1.5] text-pretty text-white/70">
+        <p
+          className={`text-pretty lg:mt-2 lg:text-[0.9375rem] lg:text-white/65 ${compact ? "hidden leading-[1.5] lg:block" : "mt-3 max-w-[38rem] text-base leading-[1.5] text-white/70"}`}
+        >
           {study.description}
         </p>
         {study.metrics ? <Metrics metrics={study.metrics} /> : null}
-        <div className="mt-5">
-          <ViewProject />
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function CompactCard({ study }: { study: Study }) {
-  return (
-    <article className="card group relative flex h-full flex-col rounded-[1.25rem]">
-      <CardMedia
-        href={study.href}
-        name={study.brandName}
-        image={study.coverImage}
-        imageAlt={study.coverImageAlt}
-        video={study.coverVideo}
-        shape={study.shape}
-        className="aspect-[2/1] rounded-t-[1.25rem]"
-        sizes="(max-width: 639px) 100vw, 400px"
-      />
-      <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
-        <Brand study={study} />
-        <h3 className={`${displayFont.className} mt-2.5 mb-4 text-[1.4375rem] leading-[1.18] tracking-[-0.005em] text-pretty text-white`}>
-          <StudyLink study={study} />
-        </h3>
-        <div className="mt-auto">
+        <div className={`lg:mt-4 ${compact ? "mt-auto" : "mt-5"}`}>
           <ViewProject />
         </div>
       </div>
@@ -232,11 +226,11 @@ export function CaseStudies() {
         <h2 id="work-heading" className="sr-only">
           Case studies
         </h2>
-        <ul className="space-y-6 sm:space-y-8">
+        <ul className="space-y-6 sm:space-y-8 lg:space-y-5">
           {caseStudies.map((study, index) => (
             <li key={study.href}>
-              <Reveal immediate={index === 0} delay={index === 0 ? 100 : 0}>
-                <FeaturedCard study={study} />
+              <Reveal immediate={index < 2} delay={index < 2 ? 100 : 0}>
+                <StudyCard study={study} />
               </Reveal>
             </li>
           ))}
@@ -247,19 +241,19 @@ export function CaseStudies() {
       <section
         id="other-projects"
         aria-labelledby="other-projects-heading"
-        className="pt-12 sm:pt-16"
+        className="pt-12 sm:pt-16 lg:pt-5"
       >
         <h2
           id="other-projects-heading"
-          className="text-2xl font-medium tracking-tight"
+          className="text-2xl font-medium tracking-tight lg:sr-only"
         >
           More projects
         </h2>
-        <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-1">
           {moreProjects.map((study) => (
             <li key={study.href}>
               <Reveal className="h-full">
-                <CompactCard study={study} />
+                <StudyCard study={study} compact />
               </Reveal>
             </li>
           ))}
