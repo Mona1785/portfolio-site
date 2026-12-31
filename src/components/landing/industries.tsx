@@ -170,7 +170,7 @@ export function Industries() {
       {/* One row to swipe on phones, so the work starts on the first screen. As
           wide as its longest name on desktop, so every pop-up opens clear of
           the other names. */}
-      <ul className="industries-row -mx-5 flex gap-x-6 overflow-x-auto px-5 whitespace-nowrap sm:mx-0 sm:mt-3 sm:grid sm:gap-x-8 sm:gap-y-1 sm:overflow-visible sm:px-0 sm:whitespace-normal text-base leading-6 text-white/90 sm:grid-cols-2 lg:w-fit lg:grid-cols-1">
+      <ul className="industries-row -mx-5 flex gap-x-6 overflow-x-auto px-5 whitespace-nowrap sm:mx-0 sm:mt-3 sm:grid sm:gap-x-8 sm:gap-y-1 sm:overflow-visible sm:px-0 sm:whitespace-normal text-base leading-6 text-white/90 sm:grid-cols-2 lg:w-fit lg:grid-cols-1 lg:text-xs lg:leading-5">
         {INDUSTRIES.map((industry) => (
           <li key={industry.name}>
             <IndustryPopover name={industry.name}>

@@ -126,6 +126,8 @@ type Props = {
   /** Size and corners of the picture on the card. */
   className: string;
   sizes: string;
+  /** The thin edge drawn over the picture, on desktop only. */
+  outlineOnDesktop?: boolean;
   scroll?: boolean;
 };
 
@@ -139,6 +141,7 @@ export function CardMedia({
   shape,
   className,
   sizes,
+  outlineOnDesktop = false,
   scroll,
 }: Props) {
   const cardVideo = useRef<HTMLVideoElement>(null);
@@ -154,6 +157,12 @@ export function CardMedia({
       />
       {video ? (
         <CardVideo src={video} name={name} outline={false} videoRef={cardVideo} />
+      ) : null}
+      {outlineOnDesktop ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] lg:block"
+        />
       ) : null}
     </>
   );

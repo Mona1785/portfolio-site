@@ -22,23 +22,24 @@ export default function Home() {
       <SmoothScroll />
       <SiteHeader />
 
-      <main className="home-columns mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-8 px-5 pt-6 pb-20 sm:gap-y-12 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:gap-x-20">
-        <Reveal immediate className="lg:col-span-2">
-          <h1
-            className={`${displayFont.className} text-[2.25rem] leading-[1.05] tracking-[-0.02em] text-balance sm:text-[3.75rem] lg:text-[4.5rem] xl:text-[5.25rem]`}
-          >
-            AI Product Designer{" "}
-            <span className="block">helping you ship faster</span>
-          </h1>
-        </Reveal>
+      <main className="home-columns mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-8 px-5 pt-6 pb-20 sm:gap-y-12 sm:px-8 md:px-10 md:pt-12 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)] xl:gap-x-20">
+        {/* Stays in view beside the cards, and tightens up in short windows so
+            all of it fits. See `.home-intro` in globals.css. */}
+        <div className="home-intro min-w-0 self-start">
+          <Reveal immediate>
+            <h1
+              className={`${displayFont.className} text-[2.25rem] leading-[1.05] tracking-[-0.02em] text-balance sm:text-[3.75rem] lg:text-[2.125rem] lg:leading-[1.08] lg:tracking-[-0.015em] xl:text-[2.5rem]`}
+            >
+              AI Product Designer{" "}
+              <span className="block">helping you ship faster</span>
+            </h1>
+          </Reveal>
 
-        {/* Stays in view beside the cards. See `.home-intro` in globals.css. */}
-        <div className="home-intro min-w-0 space-y-6 self-start sm:space-y-10">
-          <Reveal immediate delay={75}>
+          <Reveal immediate delay={75} className="home-intro-block mt-8 sm:mt-12 lg:mt-9">
             <TrustedBy />
           </Reveal>
 
-          <Reveal immediate delay={150}>
+          <Reveal immediate delay={150} className="home-intro-block mt-6 sm:mt-10">
             <Industries />
           </Reveal>
         </div>

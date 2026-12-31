@@ -112,8 +112,9 @@ html {
     );
 }
 
-/* Cards hold content, so they are solid. Glass is kept for what floats above the
-   page: the nav bar and the pop-ups. */
+/* Cards hold content, so they are solid, except on the desktop homepage (see
+   .home-card). Elsewhere, glass is kept for what floats above the page: the nav
+   bar and the pop-ups. */
 .card {
   position: relative;
   background: #16161a;
@@ -139,6 +140,50 @@ html {
 @media (prefers-contrast: more) {
   .card::before {
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  }
+}
+
+/* On desktop, the homepage's own cards are glass: light caught on the rim, and
+   colour that spills in from the picture (--tint, see lib/brand-tint). */
+@media (min-width: 64rem) {
+  .card.home-card,
+  .card.home-card:hover {
+    background:
+      radial-gradient(
+        70% 95% at 12% 50%,
+        color-mix(in srgb, var(--tint, #8896c8) 30%, transparent),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(255 255 255 / 0.1),
+        rgb(255 255 255 / 0.045) 45%,
+        rgb(255 255 255 / 0.07)
+      );
+    box-shadow:
+      inset 0 1px 12px rgb(255 255 255 / 0.05),
+      0 16px 40px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+@media (min-width: 64rem) and (prefers-contrast: no-preference) {
+  .home-card::before {
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.45),
+      rgb(255 255 255 / 0.1) 28%,
+      rgb(255 255 255 / 0.06) 65%,
+      rgb(255 255 255 / 0.3)
+    );
+    box-shadow: none;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
   }
 }
 
@@ -733,13 +778,48 @@ body:has(> .cookie-banner) .misty-glass {
   }
 }
 
-/* The homepage's left column stays put while the cards scroll. In a window too
-   short for all of it, it scrolls up until its end shows, then stays. */
+/* The homepage's left column stays put while the cards scroll. Browser windows
+   differ in height (Chrome's toolbars take more room than Safari's), so shorter
+   windows get tighter spacing instead of losing the effect. */
 @media (min-width: 64rem) {
+  .home-columns {
+    --intro-padding: 3rem;
+    /* The column's tallest height at this spacing. Update it if the headline,
+       logos or industries list grow. */
+    --intro-height: 597px;
+    padding-top: var(--intro-padding);
+  }
+
   .home-intro {
-    /* The column's height. Update it if the logos or industries list grow. */
-    --intro-height: 432px;
     position: sticky;
-    top: min(88px + 1.5rem, 100vh - var(--intro-height) - 0.75rem);
+    /* Rests where it starts, below the 88px header space. In a window too short
+       for all of it, it scrolls up until its end shows, then stays. */
+    top: min(88px + var(--intro-padding), 100vh - var(--intro-height) - 0.75rem);
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 789.98px) {
+  .home-columns {
+    --intro-padding: 1.5rem;
+    --intro-height: 569px;
+  }
+
+  .home-intro-block {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 739.98px) {
+  .home-columns {
+    --intro-padding: 1rem;
+    --intro-height: 501px;
+  }
+
+  .home-intro h1 {
+    font-size: 2.125rem;
+  }
+
+  .home-intro-block {
+    margin-top: 1.25rem;
   }
 }
