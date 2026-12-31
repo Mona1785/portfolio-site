@@ -201,7 +201,7 @@ function StudyCard({ study, compact = false }: { study: Study; compact?: boolean
       >
         <Brand study={study} />
         <h3
-          className={`${displayFont.className} text-pretty text-white lg:mt-3 lg:mb-0 lg:font-sans! lg:text-xl lg:leading-[1.25] lg:font-medium! lg:tracking-[-0.015em] ${compact ? "mt-2.5 mb-4 text-[1.4375rem] leading-[1.18] tracking-[-0.005em]" : "mt-3 max-w-[40rem] text-[1.75rem] leading-[1.12] tracking-[-0.01em] sm:text-[2.25rem]"}`}
+          className={`${displayFont.className} text-pretty text-white lg:mt-3 lg:mb-0 lg:text-2xl lg:leading-[1.15] lg:tracking-[-0.005em] ${compact ? "mt-2.5 mb-4 text-[1.4375rem] leading-[1.18] tracking-[-0.005em]" : "mt-3 max-w-[40rem] text-[1.75rem] leading-[1.12] tracking-[-0.01em] sm:text-[2.25rem]"}`}
         >
           <StudyLink study={study} />
         </h3>

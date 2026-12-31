@@ -786,7 +786,7 @@ body:has(> .cookie-banner) .misty-glass {
     --intro-padding: 3rem;
     /* The column's tallest height at this spacing. Update it if the headline,
        logos or industries list grow. */
-    --intro-height: 641px;
+    --intro-height: 597px;
     padding-top: var(--intro-padding);
   }
 
@@ -801,7 +801,7 @@ body:has(> .cookie-banner) .misty-glass {
 @media (min-width: 64rem) and (max-height: 789.98px) {
   .home-columns {
     --intro-padding: 1.5rem;
-    --intro-height: 613px;
+    --intro-height: 569px;
   }
 
   .home-intro-block {
@@ -812,7 +812,7 @@ body:has(> .cookie-banner) .misty-glass {
 @media (min-width: 64rem) and (max-height: 739.98px) {
   .home-columns {
     --intro-padding: 1rem;
-    --intro-height: 481px;
+    --intro-height: 501px;
   }
 
   .home-intro h1 {
@@ -821,14 +821,5 @@ body:has(> .cookie-banner) .misty-glass {
 
   .home-intro-block {
     margin-top: 1.25rem;
-  }
-
-  .home-intro li {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  .home-intro ul {
-    row-gap: 0.125rem;
   }
 }
